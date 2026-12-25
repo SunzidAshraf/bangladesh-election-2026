@@ -50,15 +50,21 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const num = n => Number(n).toLocaleString('en-US');
 const color = s => colors[s.party] || other;
 
-const map = L.map('map', { zoomSnap: 0.25, attributionControl: true, minZoom: 6 });
+const map = L.map('map', { zoomSnap: 0.25, attributionControl: true, minZoom: 6, inertia: false });
 map.attributionControl.setPrefix('Leaflet').addAttribution('Boundaries: BBS / OCHA (CC BY-IGO)');
 const base = s => ({ fillColor: color(s), fillOpacity: s.unverified ? 0.35 : 0.85, color: '#0e1117', weight: 0.8, dashArray: null });
 
 // The hover outline sits on its own layer, so the seat under the mouse is never redrawn mid-click.
 const hover = L.geoJSON(null, { interactive: false, style: { fill: false, color: '#ffffff', weight: 2.5 } });
 
-// Without this, pressing on a seat focuses it, the page scrolls to fit the map, and the click is lost.
+// Pressing on the map can make the page scroll to fit it, so the button is released over another place and the click
+// is lost. Remember the seat that was pressed, and measure movement on the screen, which scrolling does not change.
+let pressed = null, opened = 0;
 map.getContainer().addEventListener('mousedown', e => { if (e.target.closest('path')) e.preventDefault(); }, true);
+document.addEventListener('mouseup', e => {
+  if (pressed && e.button === 0 && Math.hypot(e.screenX - pressed.x, e.screenY - pressed.y) < 5) { opened = Date.now(); showSeat(pressed.no); }
+  pressed = null;
+}, true);
 
 const layer = L.geoJSON(geo, {
   style: f => base(seats[f.properties.seat]),
@@ -67,7 +73,8 @@ const layer = L.geoJSON(geo, {
     l.bindTooltip(`<b>${esc(s.name)}</b> <span class="muted">Seat ${no}</span><br>${esc(s.winner)}<br><span class="muted">${esc(s.party)}, by ${num(s.margin)} votes${s.unverified ? ' (unverified)' : ''}</span>`,
                   { sticky: true, className: 'tip' });
     l.on({
-      click: () => showSeat(no),
+      mousedown: e => { pressed = { no, x: e.originalEvent.screenX, y: e.originalEvent.screenY }; },
+      click: () => { if (Date.now() - opened > 500) showSeat(no); },
       mouseover: () => { hover.clearLayers(); hover.addData(f); },
       mouseout: () => hover.clearLayers(),
     });
