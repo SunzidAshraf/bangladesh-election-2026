@@ -1,0 +1,130 @@
+[
+ {
+  "Target": "Turnout",
+  "Test": "Random seats",
+  "Model": "Division only",
+  "R2": 0.582,
+  "Typical error": 4.739,
+  "Error of guessing the average": 7.664
+ },
+ {
+  "Target": "Turnout",
+  "Test": "Random seats",
+  "Model": "Census, linear",
+  "R2": 0.64,
+  "Typical error": 4.446,
+  "Error of guessing the average": 7.664
+ },
+ {
+  "Target": "Turnout",
+  "Test": "Random seats",
+  "Model": "Census, random forest",
+  "R2": 0.709,
+  "Typical error": 3.863,
+  "Error of guessing the average": 7.664
+ },
+ {
+  "Target": "Turnout",
+  "Test": "Random seats",
+  "Model": "Census and division, linear",
+  "R2": 0.725,
+  "Typical error": 3.825,
+  "Error of guessing the average": 7.664
+ },
+ {
+  "Target": "Turnout",
+  "Test": "Whole districts",
+  "Model": "Division only",
+  "R2": 0.528,
+  "Typical error": 5.082,
+  "Error of guessing the average": 7.664
+ },
+ {
+  "Target": "Turnout",
+  "Test": "Whole districts",
+  "Model": "Census, linear",
+  "R2": 0.518,
+  "Typical error": 5.049,
+  "Error of guessing the average": 7.664
+ },
+ {
+  "Target": "Turnout",
+  "Test": "Whole districts",
+  "Model": "Census, random forest",
+  "R2": 0.635,
+  "Typical error": 4.361,
+  "Error of guessing the average": 7.664
+ },
+ {
+  "Target": "Turnout",
+  "Test": "Whole districts",
+  "Model": "Census and division, linear",
+  "R2": 0.662,
+  "Typical error": 4.304,
+  "Error of guessing the average": 7.664
+ },
+ {
+  "Target": "Jamaat-side vote share",
+  "Test": "Random seats",
+  "Model": "Division only",
+  "R2": 0.22,
+  "Typical error": 8.606,
+  "Error of guessing the average": 9.924
+ },
+ {
+  "Target": "Jamaat-side vote share",
+  "Test": "Random seats",
+  "Model": "Census, linear",
+  "R2": 0.144,
+  "Typical error": 8.862,
+  "Error of guessing the average": 9.924
+ },
+ {
+  "Target": "Jamaat-side vote share",
+  "Test": "Random seats",
+  "Model": "Census, random forest",
+  "R2": 0.125,
+  "Typical error": 9.17,
+  "Error of guessing the average": 9.924
+ },
+ {
+  "Target": "Jamaat-side vote share",
+  "Test": "Random seats",
+  "Model": "Census and division, linear",
+  "R2": 0.272,
+  "Typical error": 8.056,
+  "Error of guessing the average": 9.924
+ },
+ {
+  "Target": "Jamaat-side vote share",
+  "Test": "Whole districts",
+  "Model": "Division only",
+  "R2": 0.099,
+  "Typical error": 9.237,
+  "Error of guessing the average": 9.924
+ },
+ {
+  "Target": "Jamaat-side vote share",
+  "Test": "Whole districts",
+  "Model": "Census, linear",
+  "R2": 0.105,
+  "Typical error": 9.164,
+  "Error of guessing the average": 9.924
+ },
+ {
+  "Target": "Jamaat-side vote share",
+  "Test": "Whole districts",
+  "Model": "Census, random forest",
+  "R2": 0.01,
+  "Typical error": 9.769,
+  "Error of guessing the average": 9.924
+ },
+ {
+  "Target": "Jamaat-side vote share",
+  "Test": "Whole districts",
+  "Model": "Census and division, linear",
+  "R2": 0.16,
+  "Typical error": 8.759,
+  "Error of guessing the average": 9.924
+ }
+]

@@ -1,0 +1,23 @@
+{
+ "Turnout_Pct": {
+  "Youth_Electorate_Pct": [
+   -0.65,
+   -0.33
+  ],
+  "Clean_Fuel_Pct": [
+   -0.52,
+   -0.48
+  ],
+  "Internet_Pct": [
+   -0.56,
+   -0.46
+  ]
+ },
+ "Jamaat_Side_Share": {},
+ "NO_Pct": {
+  "Electricity_Pct": [
+   -0.33,
+   -0.3
+  ]
+ }
+}

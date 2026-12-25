@@ -1,0 +1,555 @@
+﻿District,Area,BBS_Code,Seat_No,Constituency,Polling_Centres,Registered_Voters,Area_Is_Split
+Panchagarh,Atowari,BGD.007.006.001,1,Panchagarh-1,40,112283,no
+Panchagarh,Panchagarh Sadar,BGD.007.006.004,1,Panchagarh-1,78,238126,no
+Panchagarh,Tentulia,BGD.007.006.005,1,Panchagarh-1,37,108393,no
+Panchagarh,Boda,BGD.007.006.002,2,Panchagarh-2,65,207045,no
+Panchagarh,Debiganj,BGD.007.006.003,2,Panchagarh-2,67,207304,no
+Thakurgaon,Thakurgaon Sadar,BGD.007.008.005,3,Thakurgaon-1,185,507200,no
+Thakurgaon,Baliadangi,BGD.007.008.001,4,Thakurgaon-2,54,167133,no
+Thakurgaon,Haripur,BGD.007.008.002,4,Thakurgaon-2,36,127274,no
+Thakurgaon,Ranishankail,BGD.007.008.004,4,Thakurgaon-2,14,42866,yes
+Thakurgaon,Pirganj,BGD.007.008.003,5,Thakurgaon-3,76,212594,no
+Thakurgaon,Ranishankail,BGD.007.008.004,5,Thakurgaon-3,52,148450,yes
+Dinajpur,Birganj,BGD.007.001.002,6,Dinajpur-1,85,276431,no
+Dinajpur,Kaharole,BGD.007.001.009,6,Dinajpur-1,43,137922,no
+Dinajpur,Birol,BGD.007.001.003,7,Dinajpur-2,71,228285,no
+Dinajpur,Bochaganj,BGD.007.001.004,7,Dinajpur-2,45,139852,no
+Dinajpur,Dinajpur Sadar,BGD.007.001.011,8,Dinajpur-3,130,411474,no
+Dinajpur,Chirirbandar,BGD.007.001.005,9,Dinajpur-4,78,264982,no
+Dinajpur,Khansama,BGD.007.001.010,9,Dinajpur-4,52,152780,no
+Dinajpur,Fulbari,BGD.007.001.006,10,Dinajpur-5,52,157135,no
+Dinajpur,Parbatipur,BGD.007.001.013,10,Dinajpur-5,89,316294,no
+Dinajpur,Birampur,BGD.007.001.001,11,Dinajpur-6,62,154947,no
+Dinajpur,Ghoraghat,BGD.007.001.007,11,Dinajpur-6,36,111303,no
+Dinajpur,Hakimpur,BGD.007.001.008,11,Dinajpur-6,28,82612,no
+Dinajpur,Nababganj,BGD.007.001.012,11,Dinajpur-6,73,204349,no
+Nilphamari,Dimla,BGD.007.005.001,12,Nilphamari-1,84,241366,no
+Nilphamari,Domar,BGD.007.005.002,12,Nilphamari-1,70,215237,no
+Nilphamari,Nilphamari Sadar,BGD.007.005.005,13,Nilphamari-2,134,382969,no
+Nilphamari,Jaldhaka,BGD.007.005.003,14,Nilphamari-3,105,292070,no
+Nilphamari,Kishoreganj,BGD.007.005.004,15,Nilphamari-4,78,222553,no
+Nilphamari,Saidpur,BGD.007.005.006,15,Nilphamari-4,91,226093,no
+Lalmonirhat,Hatibandha,BGD.007.004.002,16,Lalmonirhat-1,77,210784,no
+Lalmonirhat,Patgram,BGD.007.004.005,16,Lalmonirhat-1,60,189521,no
+Lalmonirhat,Aditmari,BGD.007.004.001,17,Lalmonirhat-2,72,205621,no
+Lalmonirhat,Kaliganj,BGD.007.004.003,17,Lalmonirhat-2,83,224722,no
+Lalmonirhat,Lalmonirhat Sadar,BGD.007.004.004,18,Lalmonirhat-3,94,305835,no
+Rangpur,Gangachara,BGD.007.007.002,19,Rangpur-1,92,248632,no
+Rangpur,Rangpur City Corporation,BGD.007.007.009,19,Rangpur-1,47,123336,yes
+Rangpur,Badarganj,BGD.007.007.001,20,Rangpur-2,94,252407,no
+Rangpur,Taraganj,BGD.007.007.008,20,Rangpur-2,43,125395,no
+Rangpur,Rangpur City Corporation,BGD.007.007.009,21,Rangpur-3,123,358249,yes
+Rangpur,Rangpur Sadar,BGD.007.007.004,21,Rangpur-3,46,144743,no
+Rangpur,Kaunia,BGD.007.007.003,22,Rangpur-4,73,212566,no
+Rangpur,Pirgachha,BGD.007.007.006,22,Rangpur-4,90,292692,no
+Rangpur,Mithapukur,BGD.007.007.005,23,Rangpur-5,152,464741,no
+Rangpur,Pirganj,BGD.007.007.007,24,Rangpur-6,113,352852,no
+Kurigram,Bhurungamari,BGD.007.003.001,25,Kurigram-1,92,210579,no
+Kurigram,Nageshwari,BGD.007.003.006,25,Kurigram-1,139,349687,no
+Kurigram,Kurigram Sadar,BGD.007.003.005,26,Kurigram-2,92,274975,no
+Kurigram,Phulbari,BGD.007.003.004,26,Kurigram-2,50,152092,no
+Kurigram,Rajarhat,BGD.007.003.007,26,Kurigram-2,63,173739,no
+Kurigram,Ulipur,BGD.007.003.009,27,Kurigram-3,140,366368,no
+Kurigram,Chilmari,BGD.007.003.003,28,Kurigram-4,42,113166,no
+Kurigram,Rajibpur,BGD.007.003.002,28,Kurigram-4,27,68702,no
+Kurigram,Roumari,BGD.007.003.008,28,Kurigram-4,61,177099,no
+Gaibandha,Sundarganj,BGD.007.002.007,29,Gaibandha-1,123,415903,no
+Gaibandha,Gaibandha Sadar,BGD.007.002.002,30,Gaibandha-2,118,408000,no
+Gaibandha,Palashbari,BGD.007.002.004,31,Gaibandha-3,71,232234,no
+Gaibandha,Sadullapur,BGD.007.002.005,31,Gaibandha-3,75,269709,no
+Gaibandha,Gobindaganj,BGD.007.002.003,32,Gaibandha-4,142,464871,no
+Gaibandha,Fulchhari,BGD.007.002.001,33,Gaibandha-5,57,132289,no
+Gaibandha,Saghata,BGD.007.002.006,33,Gaibandha-5,89,249462,no
+Joypurhat,Joypurhat Sadar,BGD.006.002.002,34,Joypurhat-1,82,252459,no
+Joypurhat,Panchbibi,BGD.006.002.005,34,Joypurhat-1,69,209799,no
+Joypurhat,Akkelpur,BGD.006.002.001,35,Joypurhat-2,36,125028,no
+Joypurhat,Kalai,BGD.006.002.003,35,Joypurhat-2,38,125939,no
+Joypurhat,Khetlal,BGD.006.002.004,35,Joypurhat-2,30,97134,no
+Bogura,Sariakandi,BGD.006.001.008,36,Bogura-1,72,200967,no
+Bogura,Sonatala,BGD.006.001.012,36,Bogura-1,54,171827,no
+Bogura,Shibganj,BGD.006.001.011,37,Bogura-2,114,339340,no
+Bogura,Adamdighi,BGD.006.001.001,38,Bogura-3,61,175472,no
+Bogura,Dupchachia,BGD.006.001.004,38,Bogura-3,57,159890,no
+Bogura,Kahaloo,BGD.006.001.006,39,Bogura-4,65,195964,no
+Bogura,Nandigram,BGD.006.001.007,39,Bogura-4,49,161029,no
+Bogura,Dhunat,BGD.006.001.003,40,Bogura-5,89,263914,no
+Bogura,Sherpur,BGD.006.001.010,40,Bogura-5,99,305251,no
+Bogura,Bogura Sadar,BGD.006.001.002,41,Bogura-6,150,450307,no
+Bogura,Gabtali,BGD.006.001.005,42,Bogura-7,98,289859,no
+Bogura,Shajahanpur,BGD.006.001.009,42,Bogura-7,75,243604,no
+Chapainababganj,Shibganj,BGD.006.005.005,43,Chapai Nawabganj-1,159,493816,no
+Chapainababganj,Bholahat,BGD.006.005.001,44,Chapai Nawabganj-2,37,90903,no
+Chapainababganj,Gomastapur,BGD.006.005.002,44,Chapai Nawabganj-2,90,234456,no
+Chapainababganj,Nachole,BGD.006.005.003,44,Chapai Nawabganj-2,57,131008,no
+Chapainababganj,Chapainawabganj Sadar,BGD.006.005.004,45,Chapai Nawabganj-3,172,460802,no
+Naogaon,Niamatpur,BGD.006.003.007,46,Naogaon-1,75,216736,no
+Naogaon,Porsha,BGD.006.003.009,46,Naogaon-1,39,112766,no
+Naogaon,Sapahar,BGD.006.003.011,46,Naogaon-1,52,141520,no
+Naogaon,Dhamoirhat,BGD.006.003.003,47,Naogaon-2,53,163855,no
+Naogaon,Patnitala,BGD.006.003.008,47,Naogaon-2,71,206404,no
+Naogaon,Badalgachhi,BGD.006.003.002,48,Naogaon-3,61,179788,no
+Naogaon,Mahadebpur,BGD.006.003.005,48,Naogaon-3,81,257114,no
+Naogaon,Manda,BGD.006.003.004,49,Naogaon-4,117,331418,no
+Naogaon,Naogaon Sadar,BGD.006.003.006,50,Naogaon-5,118,359360,no
+Naogaon,Atrai,BGD.006.003.001,51,Naogaon-6,60,175056,no
+Naogaon,Raninagar,BGD.006.003.010,51,Naogaon-6,55,166400,no
+Rajshahi,Godagari,BGD.006.007.005,52,Rajshahi-1,98,294300,no
+Rajshahi,Tanore,BGD.006.007.009,52,Rajshahi-1,61,170401,no
+Rajshahi,Rajshahi City Corporation,BGD.006.007.010,53,Rajshahi-2,115,364330,no
+Rajshahi,Mohanpur,BGD.006.007.006,54,Rajshahi-3,47,149364,no
+Rajshahi,Paba,BGD.006.007.007,54,Rajshahi-3,84,271473,no
+Rajshahi,Bagmara,BGD.006.007.002,55,Rajshahi-4,122,316521,no
+Rajshahi,Durgapur,BGD.006.007.004,56,Rajshahi-5,64,163115,no
+Rajshahi,Puthia,BGD.006.007.008,56,Rajshahi-5,68,187097,no
+Rajshahi,Bagha,BGD.006.007.001,57,Rajshahi-6,61,167995,no
+Rajshahi,Charghat,BGD.006.007.003,57,Rajshahi-6,58,184881,no
+Natore,Bagatipara,BGD.006.004.001,58,Natore-1,41,118251,no
+Natore,Lalpur,BGD.006.004.004,58,Natore-1,84,247231,no
+Natore,Naldanga,BGD.006.004.005,59,Natore-2,51,120002,no
+Natore,Natore Sadar,BGD.006.004.006,59,Natore-2,105,283548,no
+Natore,Singra,BGD.006.004.007,60,Natore-3,118,324773,no
+Natore,Baraigram,BGD.006.004.002,61,Natore-4,99,253367,no
+Natore,Gurudaspur,BGD.006.004.003,61,Natore-4,68,188925,no
+Sirajganj,Kazipur,BGD.006.008.004,62,Sirajganj-1,117,241278,no
+Sirajganj,Sirajganj Sadar,BGD.006.008.007,62,Sirajganj-1,48,141650,yes
+Sirajganj,Kamarkhanda,BGD.006.008.003,63,Sirajganj-2,50,126455,no
+Sirajganj,Sirajganj Sadar,BGD.006.008.007,63,Sirajganj-2,112,339578,yes
+Sirajganj,Rayganj,BGD.006.008.005,64,Sirajganj-3,98,274088,no
+Sirajganj,Tarash,BGD.006.008.008,64,Sirajganj-3,60,167464,no
+Sirajganj,Ullapara,BGD.006.008.009,65,Sirajganj-4,147,471626,no
+Sirajganj,Belkuchi,BGD.006.008.001,66,Sirajganj-5,88,300704,no
+Sirajganj,Chouhali,BGD.006.008.002,66,Sirajganj-5,43,121968,no
+Sirajganj,Shahjadpur,BGD.006.008.006,67,Sirajganj-6,160,480905,no
+Pabna,Santhia,BGD.006.006.008,68,Pabna-1,94,337720,no
+Pabna,Bera,BGD.006.006.002,69,Pabna-2,68,236580,no
+Pabna,Sujanagar,BGD.006.006.009,69,Pabna-2,72,255891,no
+Pabna,Bhangura,BGD.006.006.003,70,Pabna-3,45,107710,no
+Pabna,Chatmohar,BGD.006.006.004,70,Pabna-3,87,258498,no
+Pabna,Faridpur,BGD.006.006.005,70,Pabna-3,44,116588,no
+Pabna,Atgharia,BGD.006.006.001,71,Pabna-4,45,145538,no
+Pabna,Ishwardi,BGD.006.006.006,71,Pabna-4,84,291605,no
+Pabna,Pabna Sadar,BGD.006.006.007,72,Pabna-5,163,524173,no
+Meherpur,Meherpur Sadar,BGD.004.008.003,73,Meherpur-1,90,225269,no
+Meherpur,Mujibnagar,BGD.004.008.002,73,Meherpur-1,33,88186,no
+Meherpur,Gangni,BGD.004.008.001,74,Meherpur-2,90,267563,no
+Kushtia,Daulatpur,BGD.004.006.002,75,Kushtia-1,135,400902,no
+Kushtia,Bheramara,BGD.004.006.001,76,Kushtia-2,56,184824,no
+Kushtia,Mirpur,BGD.004.006.006,76,Kushtia-2,114,288531,no
+Kushtia,Kushtia Sadar,BGD.004.006.005,77,Kushtia-3,142,436952,no
+Kushtia,Khoksa,BGD.004.006.003,78,Kushtia-4,50,120285,no
+Kushtia,Kumarkhali,BGD.004.006.004,78,Kushtia-4,102,299773,no
+Chuadanga,Alamdanga,BGD.004.002.001,79,Chuadanga-1,112,304380,no
+Chuadanga,Chuadanga Sadar,BGD.004.002.002,79,Chuadanga-1,68,201953,yes
+Chuadanga,Chuadanga Sadar,BGD.004.002.002,80,Chuadanga-2,24,72489,yes
+Chuadanga,Damurhuda,BGD.004.002.003,80,Chuadanga-2,91,254947,no
+Chuadanga,Jibannagar,BGD.004.002.004,80,Chuadanga-2,59,159767,no
+Jhenaidah,Shailkupa,BGD.004.004.006,81,Jhenaidah-1,117,321214,no
+Jhenaidah,Harinakundu,BGD.004.004.001,82,Jhenaidah-2,65,171759,no
+Jhenaidah,Jhenaidah Sadar,BGD.004.004.002,82,Jhenaidah-2,120,327739,yes
+Jhenaidah,Kotchandpur,BGD.004.004.004,83,Jhenaidah-3,54,127181,no
+Jhenaidah,Maheshpur,BGD.004.004.005,83,Jhenaidah-3,112,298425,no
+Jhenaidah,Jhenaidah Sadar,BGD.004.004.002,84,Jhenaidah-4,30,76512,yes
+Jhenaidah,Kaliganj,BGD.004.004.003,84,Jhenaidah-4,90,252516,no
+Jashore,Sharsha,BGD.004.003.008,85,Jashore-1,102,308417,no
+Jashore,Chaugachha,BGD.004.003.003,86,Jashore-2,81,205886,no
+Jashore,Jhikargachha,BGD.004.003.004,86,Jashore-2,94,271670,no
+Jashore,Jashore Sadar,BGD.004.003.006,87,Jashore-3,190,606630,yes
+Jashore,Abhaynagar,BGD.004.003.001,88,Jashore-4,73,224916,no
+Jashore,Bagharpara,BGD.004.003.002,88,Jashore-4,66,195546,no
+Jashore,Jashore Sadar,BGD.004.003.006,88,Jashore-4,9,33162,yes
+Jashore,Manirampur,BGD.004.003.007,89,Jashore-5,128,369078,no
+Jashore,Keshabpur,BGD.004.003.005,90,Jashore-6,81,226423,no
+Magura,Magura Sadar,BGD.004.007.001,91,Magura-1,98,270074,yes
+Magura,Sreepur,BGD.004.007.004,91,Magura-1,58,155562,no
+Magura,Magura Sadar,BGD.004.007.001,92,Magura-2,26,70680,yes
+Magura,Mohammadpur,BGD.004.007.002,92,Magura-2,64,192073,no
+Magura,Shalikha,BGD.004.007.003,92,Magura-2,55,148802,no
+Narail,Kalia,BGD.004.009.001,93,Narail-1,79,207151,no
+Narail,Narail Sadar,BGD.004.009.003,93,Narail-1,32,83981,yes
+Narail,Lohagara,BGD.004.009.002,94,Narail-2,88,220616,no
+Narail,Narail Sadar,BGD.004.009.003,94,Narail-2,59,165546,yes
+Bagerhat,Chitalmari,BGD.004.001.002,95,Bagerhat-1,49,126238,no
+Bagerhat,Fakirhat,BGD.004.001.003,95,Bagerhat-1,52,128127,no
+Bagerhat,Mollahat,BGD.004.001.005,95,Bagerhat-1,46,117620,no
+Bagerhat,Bagerhat Sadar,BGD.004.001.001,96,Bagerhat-2,103,242194,no
+Bagerhat,Kachua,BGD.004.001.004,96,Bagerhat-2,36,92690,no
+Bagerhat,Mongla,BGD.004.001.006,97,Bagerhat-3,52,122949,no
+Bagerhat,Rampal,BGD.004.001.008,97,Bagerhat-3,54,142371,no
+Bagerhat,Morelganj,BGD.004.001.007,98,Bagerhat-4,117,271087,no
+Bagerhat,Sharankhola,BGD.004.001.009,98,Bagerhat-4,38,106007,no
+Khulna,Batiaghata,BGD.004.005.001,99,Khulna-1,64,168027,no
+Khulna,Dacope,BGD.004.005.002,99,Khulna-1,55,136208,no
+Khulna,Khulna City Corporation,BGD.004.005.010,100,Khulna-2,157,331156,yes
+Khulna,Dighalia,BGD.004.005.004,101,Khulna-3,12,32388,yes
+Khulna,Khulna City Corporation,BGD.004.005.010,101,Khulna-3,103,216814,yes
+Khulna,Dighalia,BGD.004.005.004,102,Khulna-4,40,101670,yes
+Khulna,Rupsa,BGD.004.005.008,102,Khulna-4,66,163824,no
+Khulna,Terokhada,BGD.004.005.009,102,Khulna-4,38,108385,no
+Khulna,Dumuria,BGD.004.005.003,103,Khulna-5,108,280034,no
+Khulna,Phultala,BGD.004.005.007,103,Khulna-5,42,118452,no
+Khulna,Koyra,BGD.004.005.005,104,Khulna-6,67,182745,no
+Khulna,Paikgachha,BGD.004.005.006,104,Khulna-6,88,236709,no
+Satkhira,Kalaroa,BGD.004.010.003,105,Satkhira-1,75,216628,no
+Satkhira,Tala,BGD.004.010.007,105,Satkhira-1,93,274365,no
+Satkhira,Debhata,BGD.004.010.002,106,Satkhira-2,40,114192,no
+Satkhira,Satkhira Sadar,BGD.004.010.005,106,Satkhira-2,140,415218,no
+Satkhira,Ashashuni,BGD.004.010.001,107,Satkhira-3,86,243659,no
+Satkhira,Kaliganj,BGD.004.010.004,107,Satkhira-3,79,254100,no
+Satkhira,Shyamnagar,BGD.004.010.006,108,Satkhira-4,96,295843,no
+Barguna,Amtali,BGD.001.001.001,109,Barguna-1,65,182869,no
+Barguna,Barguna Sadar,BGD.001.001.003,109,Barguna-1,95,244286,no
+Barguna,Taltali,BGD.001.001.006,109,Barguna-1,30,86010,no
+Barguna,Bamna,BGD.001.001.002,110,Barguna-2,22,69093,no
+Barguna,Betagi,BGD.001.001.004,110,Barguna-2,42,114979,no
+Barguna,Patharghata,BGD.001.001.005,110,Barguna-2,58,148668,no
+Patuakhali,Dumki,BGD.001.005.003,111,Patuakhali- 1,24,75280,no
+Patuakhali,Mirzaganj,BGD.001.005.006,111,Patuakhali- 1,43,119254,no
+Patuakhali,Patuakhali Sadar,BGD.001.005.007,111,Patuakhali- 1,96,306547,no
+Patuakhali,Bauphal,BGD.001.005.001,112,Patuakhali- 2,115,312783,no
+Patuakhali,Dashmina,BGD.001.005.002,113,Patuakhali- 3,44,120723,no
+Patuakhali,Galachipa,BGD.001.005.004,113,Patuakhali- 3,80,252679,no
+Patuakhali,Kalapara,BGD.001.005.005,114,Patuakhali- 4,74,215104,no
+Patuakhali,Rangabali,BGD.001.005.008,114,Patuakhali- 4,37,95502,no
+Bhola,Bhola Sadar,BGD.001.003.001,115,Bhola-1,114,402861,no
+Bhola,Borhanuddin,BGD.001.003.002,116,Bhola-2,82,226910,no
+Bhola,Daulatkhan,BGD.001.003.004,116,Bhola-2,56,164371,no
+Bhola,Lalmohan,BGD.001.003.005,117,Bhola-3,83,277722,no
+Bhola,Tazumuddin,BGD.001.003.007,117,Bhola-3,36,107847,no
+Bhola,Charfasson,BGD.001.003.003,118,Bhola-4,130,430457,no
+Bhola,Monpura,BGD.001.003.006,118,Bhola-4,24,67782,no
+Barishal,Agailjhara,BGD.001.002.001,119,Barishal-1,60,139727,no
+Barishal,Gaurnadi,BGD.001.002.005,119,Barishal-1,69,183970,no
+Barishal,Banaripara,BGD.001.002.004,120,Barishal-2,56,147811,no
+Barishal,Ujirpur,BGD.001.002.010,120,Barishal-2,84,232895,no
+Barishal,Babuganj,BGD.001.002.002,121,Barisal-3,54,147133,no
+Barishal,Muladi,BGD.001.002.009,121,Barisal-3,72,180287,no
+Barishal,Hijla,BGD.001.002.006,122,Barishal-4,49,137301,no
+Barishal,Mehendiganj,BGD.001.002.008,122,Barishal-4,100,280216,no
+Barishal,Barishal City Corporation,BGD.001.002.011,123,Barishal-5,108,290554,no
+Barishal,Barishal Sadar (Kotwali),BGD.001.002.007,123,Barishal-5,68,203980,no
+Barishal,Bakerganj,BGD.001.002.003,124,Barishal-6,113,311699,no
+Jhalokati,Kanthalia,BGD.001.004.002,125,Jhalokati-1,40,99517,no
+Jhalokati,Rajapur,BGD.001.004.004,125,Jhalokati-1,50,125824,no
+Jhalokati,Jhalokathi Sadar,BGD.001.004.001,126,Jhalokati-2,77,186519,no
+Jhalokati,Nalchhity,BGD.001.004.003,126,Jhalokati-2,70,174478,no
+Pirojpur,Indurkani,BGD.001.006.007,127,Pirojpur-1,29,74293,no
+Pirojpur,Nazirpur,BGD.001.006.004,127,Pirojpur-1,72,164736,no
+Pirojpur,Pirojpur Sadar,BGD.001.006.005,127,Pirojpur-1,66,148958,no
+Pirojpur,Bhandaria,BGD.001.006.001,128,Pirojpur-2,56,141764,no
+Pirojpur,Kawkhali,BGD.001.006.002,128,Pirojpur-2,33,65534,no
+Pirojpur,Nesarabad (Swarupkathi),BGD.001.006.006,128,Pirojpur-2,77,197999,no
+Pirojpur,Mathbaria,BGD.001.006.003,129,Pirojpur-3,85,237744,no
+Tangail,Dhanbari,BGD.003.013.004,130,Tangail-1,59,167475,no
+Tangail,Madhupur,BGD.003.013.008,130,Tangail-1,89,266218,no
+Tangail,Bhuanpur,BGD.003.013.002,131,Tangail-2,61,175084,no
+Tangail,Gopalpur,BGD.003.013.006,131,Tangail-2,77,238477,no
+Tangail,Ghatail,BGD.003.013.005,132,Tangail-3,122,377365,no
+Tangail,Kalihati,BGD.003.013.007,133,Tangail-4,114,370039,no
+Tangail,Tangail Sadar,BGD.003.013.012,134,Tangail-5,130,457173,no
+Tangail,Delduar,BGD.003.013.003,135,Tangail-6,58,189298,no
+Tangail,Nagarpur,BGD.003.013.010,135,Tangail-6,96,273043,no
+Tangail,Mirzapur,BGD.003.013.009,136,Tangail-7,126,370827,no
+Tangail,Basail,BGD.003.013.001,137,Tangail-8,55,155013,no
+Tangail,Sakhipur,BGD.003.013.011,137,Tangail-8,76,254295,no
+Jamalpur,Bakshiganj,BGD.005.001.001,138,Jamalpur-1,53,194046,no
+Jamalpur,Dewanganj,BGD.005.001.002,138,Jamalpur-1,75,234827,no
+Jamalpur,Islampur,BGD.005.001.003,139,Jamalpur-2,92,280142,no
+Jamalpur,Madarganj,BGD.005.001.005,140,Jamalpur-3,62,236890,no
+Jamalpur,Melandaha,BGD.005.001.006,140,Jamalpur-3,92,297733,no
+Jamalpur,Sarishabari,BGD.005.001.007,141,Jamalpur-4,88,302556,no
+Jamalpur,Jamalpur Sadar,BGD.005.001.004,142,Jamalpur-5,161,572639,no
+Sherpur,Sherpur Sadar,BGD.005.004.004,143,Sherpur-1,145,445941,no
+Sherpur,Nakla,BGD.005.004.002,144,Sherpur-2,71,185873,no
+Sherpur,Nalitabari,BGD.005.004.003,144,Sherpur-2,83,250011,no
+Sherpur,Jhenaigati,BGD.005.004.001,145,Sherpur-3,56,159420,no
+Sherpur,Sreebardi,BGD.005.004.005,145,Sherpur-3,72,250383,no
+Mymensingh,Dhobaura,BGD.005.002.002,146,Mymensingh-1,49,188079,no
+Mymensingh,Haluaghat,BGD.005.002.006,146,Mymensingh-1,94,292159,no
+Mymensingh,Fulpur,BGD.005.002.011,147,Mymensingh-2,90,295968,no
+Mymensingh,Tarakanda,BGD.005.002.012,147,Mymensingh-2,84,275465,no
+Mymensingh,Gouripur,BGD.005.002.005,148,Mymensingh-3,92,295661,no
+Mymensingh,Mymensingh City Corporation,BGD.005.002.014,149,Mymensingh-4,92,353149,no
+Mymensingh,Mymensingh Sadar,BGD.005.002.008,149,Mymensingh-4,87,335820,no
+Mymensingh,Muktagachha,BGD.005.002.009,150,Mymensingh-5,104,384617,no
+Mymensingh,Fulbaria,BGD.005.002.003,151,Mymensingh-6,121,413309,no
+Mymensingh,Trishal,BGD.005.002.013,152,Mymensingh-7,121,399637,no
+Mymensingh,Ishwarganj,BGD.005.002.007,153,Mymensingh-8,92,345746,no
+Mymensingh,Nandail,BGD.005.002.010,154,Mymensingh-9,121,381273,no
+Mymensingh,Gafargaon,BGD.005.002.004,155,Mymensingh-10,111,404099,no
+Mymensingh,Bhaluka,BGD.005.002.001,156,Mymensingh-11,107,355146,no
+Netrakona,Durgapur,BGD.005.003.003,157,Netrokona-1,61,210696,no
+Netrakona,Kalmakanda,BGD.005.003.005,157,Netrokona-1,63,242393,no
+Netrakona,Barhatta,BGD.005.003.002,158,Netrokona-2,49,165387,no
+Netrakona,Netrakona Sadar,BGD.005.003.009,158,Netrokona-2,123,331935,no
+Netrakona,Atpara,BGD.005.003.001,159,Netrokona-3,53,133441,no
+Netrakona,Kendua,BGD.005.003.006,159,Netrokona-3,96,283037,no
+Netrakona,Khaliajuri,BGD.005.003.004,160,Netrokona-4,41,80321,no
+Netrakona,Madan,BGD.005.003.007,160,Netrokona-4,52,138140,no
+Netrakona,Mohanganj,BGD.005.003.008,160,Netrokona-4,56,153847,no
+Netrakona,Purbadhala,BGD.005.003.010,161,Netrokona-5,82,287719,no
+Kishoreganj,Hossainpur,BGD.003.005.004,162,Kishoreganj-1,59,172770,no
+Kishoreganj,Kishoreganj Sadar,BGD.003.005.008,162,Kishoreganj-1,122,375962,no
+Kishoreganj,Katiadi,BGD.003.005.007,163,Kishoreganj-2,91,291806,no
+Kishoreganj,Pakundia,BGD.003.005.012,163,Kishoreganj-2,79,233198,no
+Kishoreganj,Karimganj,BGD.003.005.006,164,Kishoreganj-3,100,289057,no
+Kishoreganj,Tarail,BGD.003.005.013,164,Kishoreganj-3,51,156411,no
+Kishoreganj,Austagram,BGD.003.005.001,165,Kishoreganj-4,54,142604,no
+Kishoreganj,Itna,BGD.003.005.005,165,Kishoreganj-4,55,152642,no
+Kishoreganj,Mithamain,BGD.003.005.010,165,Kishoreganj-4,41,110263,no
+Kishoreganj,Bajitpur,BGD.003.005.002,166,Kishoreganj-5,76,223274,no
+Kishoreganj,Nikli,BGD.003.005.011,166,Kishoreganj-5,43,126827,no
+Kishoreganj,Bhairab,BGD.003.005.003,167,Kishoreganj-6,86,255084,no
+Kishoreganj,Kuliarchar,BGD.003.005.009,167,Kishoreganj-6,56,168563,no
+Manikganj,Daulatpur,BGD.003.007.001,168,Manikganj-1,61,159273,no
+Manikganj,Ghior,BGD.003.007.002,168,Manikganj-1,57,138682,no
+Manikganj,Shibalay,BGD.003.007.006,168,Manikganj-1,61,159324,no
+Manikganj,Harirampur,BGD.003.007.003,169,Manikganj-2,65,143329,no
+Manikganj,Manikganj Sadar,BGD.003.007.004,169,Manikganj-2,19,47927,yes
+Manikganj,Singair,BGD.003.007.007,169,Manikganj-2,101,276231,no
+Manikganj,Manikganj Sadar,BGD.003.007.004,170,Manikganj-3,91,240071,yes
+Manikganj,Saturia,BGD.003.007.005,170,Manikganj-3,60,155781,no
+Munshiganj,Sirajdikhan,BGD.003.008.004,171,Munshiganj-1,90,269989,no
+Munshiganj,Sreenagar,BGD.003.008.005,171,Munshiganj-1,80,266496,no
+Munshiganj,Louhajang,BGD.003.008.002,172,Munshiganj-2,55,174355,no
+Munshiganj,Tongibari,BGD.003.008.006,172,Munshiganj-2,75,198477,no
+Munshiganj,Gazaria,BGD.003.008.001,173,Munshiganj-3,52,150330,no
+Munshiganj,Munshiganj Sadar,BGD.003.008.003,173,Munshiganj-3,117,349700,no
+Dhaka,Dohar,BGD.003.001.002,174,Dhaka-1,78,220720,no
+Dhaka,Nawabganj,BGD.003.001.004,174,Dhaka-1,106,315893,no
+Dhaka,Keraniganj,BGD.003.001.003,175,Dhaka-2,95,285908,yes
+Dhaka,Savar,BGD.003.001.005,175,Dhaka-2,46,129432,yes
+Dhaka,Keraniganj,BGD.003.001.003,176,Dhaka-3,126,359618,yes
+Dhaka,Dhaka South City Corporation,BGD.003.001.006,177,Dhaka-4,115,358685,yes
+Dhaka,Dhaka South City Corporation,BGD.003.001.006,178,Dhaka-5,150,415455,yes
+Dhaka,Dhaka South City Corporation,BGD.003.001.006,179,Dhaka-6,100,289435,yes
+Dhaka,Dhaka South City Corporation,BGD.003.001.006,180,Dhaka-7,164,476167,yes
+Dhaka,Dhaka South City Corporation,BGD.003.001.006,181,Dhaka-8,108,266482,yes
+Dhaka,Dhaka South City Corporation,BGD.003.001.006,182,Dhaka-9,169,463437,yes
+Dhaka,Dhaka South City Corporation,BGD.003.001.006,183,Dhaka-10,136,382208,yes
+Dhaka,Dhaka North City Corporation,BGD.003.001.007,184,Dhaka-11,162,434296,yes
+Dhaka,Dhaka North City Corporation,BGD.003.001.007,185,Dhaka-12,130,328828,yes
+Dhaka,Dhaka North City Corporation,BGD.003.001.007,186,Dhaka-13,138,403173,yes
+Dhaka,Dhaka North City Corporation,BGD.003.001.007,187,Dhaka-14,153,399915,yes
+Dhaka,Savar,BGD.003.001.005,187,Dhaka-14,20,50828,yes
+Dhaka,Dhaka North City Corporation,BGD.003.001.007,188,Dhaka-15,127,344308,yes
+Dhaka,Dhaka North City Corporation,BGD.003.001.007,189,Dhaka-16,137,396190,yes
+Dhaka,Dhaka North City Corporation,BGD.003.001.007,190,Dhaka-17,124,327891,yes
+Dhaka,Dhaka North City Corporation,BGD.003.001.007,191,Dhaka-18,218,605449,yes
+Dhaka,Savar,BGD.003.001.005,192,Dhaka-19,275,741552,yes
+Dhaka,Dhamrai,BGD.003.001.001,193,Dhaka-20,147,370938,no
+Gazipur,Gazipur City Corporation,BGD.003.003.006,194,Gazipur-1,109,343960,yes
+Gazipur,Kaliakair,BGD.003.003.002,194,Gazipur-1,128,372524,no
+Gazipur,Gazipur City Corporation,BGD.003.003.006,195,Gazipur-2,270,794111,yes
+Gazipur,Gazipur Sadar,BGD.003.003.001,195,Gazipur-2,2,4987,yes
+Gazipur,Gazipur Sadar,BGD.003.003.001,196,Gazipur-3,32,106809,yes
+Gazipur,Sreepur,BGD.003.003.005,196,Gazipur-3,148,416413,no
+Gazipur,Kapasia,BGD.003.003.004,197,Gazipur-4,122,325552,no
+Gazipur,Gazipur City Corporation,BGD.003.003.006,198,Gazipur-5,19,62699,yes
+Gazipur,Gazipur Sadar,BGD.003.003.001,198,Gazipur-5,15,31980,yes
+Gazipur,Kaliganj,BGD.003.003.003,198,Gazipur-5,90,256287,no
+Narsingdi,Narsingdi Sadar,BGD.003.010.003,199,Narsingdi-1,142,472691,yes
+Narsingdi,Narsingdi Sadar,BGD.003.010.003,200,Narsingdi-2,30,96054,yes
+Narsingdi,Palash,BGD.003.010.004,200,Narsingdi-2,61,187725,no
+Narsingdi,Shibpur,BGD.003.010.006,201,Narsingdi-3,101,280929,no
+Narsingdi,Belabo,BGD.003.010.001,202,Narsingdi-4,62,173067,no
+Narsingdi,Manohardi,BGD.003.010.002,202,Narsingdi-4,100,249768,no
+Narsingdi,Raipura,BGD.003.010.005,203,Narsingdi-5,167,487713,no
+Narayanganj,Rupganj,BGD.003.009.005,204,Narayanganj- 1,129,405300,no
+Narayanganj,Araihazar,BGD.003.009.001,205,Narayanganj- 2,118,359597,no
+Narayanganj,Narayanganj City Corporation,BGD.003.009.006,206,Narayanganj- 3,67,223802,yes
+Narayanganj,Sonargaon,BGD.003.009.002,206,Narayanganj- 3,143,362961,no
+Narayanganj,Narayanganj Sadar,BGD.003.009.004,207,Narayanganj- 4,177,536086,no
+Narayanganj,Bandar,BGD.003.009.003,208,Narayanganj- 5,52,137813,no
+Narayanganj,Narayanganj City Corporation,BGD.003.009.006,208,Narayanganj- 5,111,342660,yes
+Rajbari,Goalanda,BGD.003.011.002,209,Rajbari-1,41,106203,no
+Rajbari,Rajbari Sadar,BGD.003.011.005,209,Rajbari-1,115,318949,no
+Rajbari,Baliakandi,BGD.003.011.001,210,Rajbari-2,70,187891,no
+Rajbari,Kalukhali,BGD.003.011.003,210,Rajbari-2,51,141418,no
+Rajbari,Pangsha,BGD.003.011.004,210,Rajbari-2,77,222298,no
+Faridpur,Alfadanga,BGD.003.002.001,211,Faridpur-1,40,103773,no
+Faridpur,Boalmari,BGD.003.002.003,211,Faridpur-1,78,217768,no
+Faridpur,Madhukhali,BGD.003.002.006,211,Faridpur-1,79,184138,no
+Faridpur,Nagarkanda,BGD.003.002.007,212,Faridpur-2,65,177281,no
+Faridpur,Saltha,BGD.003.002.009,212,Faridpur-2,52,151209,no
+Faridpur,Faridpur Sadar,BGD.003.002.005,213,Faridpur-3,154,428778,no
+Faridpur,Bhanga,BGD.003.002.002,214,Faridpur-4,99,248815,no
+Faridpur,Char Bhadrasan,BGD.003.002.004,214,Faridpur-4,22,65898,no
+Faridpur,Sadarpur,BGD.003.002.008,214,Faridpur-4,68,176262,no
+Gopalganj,Kashiani,BGD.003.004.002,215,Gopalganj-1,42,124677,yes
+Gopalganj,Muksudpur,BGD.003.004.004,215,Gopalganj-1,96,270987,no
+Gopalganj,Gopalganj Sadar,BGD.003.004.001,216,Gopalganj-2,118,305706,no
+Gopalganj,Kashiani,BGD.003.004.002,216,Gopalganj-2,33,74989,yes
+Gopalganj,Kotalipara,BGD.003.004.003,217,Gopalganj-3,77,212391,no
+Gopalganj,Tungipara,BGD.003.004.005,217,Gopalganj-3,31,93903,no
+Madaripur,Shibchar,BGD.003.006.005,218,Madaripur-1,102,320859,no
+Madaripur,Madaripur Sadar,BGD.003.006.003,219,Madaripur-2,78,220002,yes
+Madaripur,Rajoir,BGD.003.006.004,219,Madaripur-2,67,211001,no
+Madaripur,Dasar,BGD.003.006.001,220,Madaripur-3,25,66520,no
+Madaripur,Kalkini,BGD.003.006.002,220,Madaripur-3,72,197428,no
+Madaripur,Madaripur Sadar,BGD.003.006.003,220,Madaripur-3,37,117739,yes
+Shariatpur,Shariatpur Sadar,BGD.003.012.005,221,Shariatpur-1,73,202896,no
+Shariatpur,Zajira,BGD.003.012.006,221,Shariatpur-1,66,187463,no
+Shariatpur,Bhedarganj,BGD.003.012.001,222,Shariatpur-2,59,175201,yes
+Shariatpur,Naria,BGD.003.012.004,222,Shariatpur-2,77,233254,no
+Shariatpur,Bhedarganj,BGD.003.012.001,223,Shariatpur-3,23,69244,yes
+Shariatpur,Damudya,BGD.003.012.002,223,Shariatpur-3,44,112565,no
+Shariatpur,Gosairhat,BGD.003.012.003,223,Shariatpur-3,50,153317,no
+Sunamganj,Dharmapasha,BGD.008.003.004,224,Sunamganj-1,42,112389,no
+Sunamganj,Jamalganj,BGD.008.003.007,224,Sunamganj-1,49,139889,no
+Sunamganj,Madhyanagar,BGD.008.003.008,224,Sunamganj-1,31,76654,no
+Sunamganj,Tahirpur,BGD.008.003.012,224,Sunamganj-1,55,168787,no
+Sunamganj,Derai,BGD.008.003.003,225,Sunamganj-2,74,206943,no
+Sunamganj,Shalla,BGD.008.003.009,225,Sunamganj-2,37,97384,no
+Sunamganj,Jagannathpur,BGD.008.003.006,226,Sunamganj-3,90,216827,no
+Sunamganj,Shantiganj,BGD.008.003.010,226,Sunamganj-3,57,152970,no
+Sunamganj,Bishwambharpur,BGD.008.003.001,227,Sunamganj-4,38,134626,no
+Sunamganj,Sunamganj Sadar,BGD.008.003.011,227,Sunamganj-4,77,233772,no
+Sunamganj,Chhatak,BGD.008.003.002,228,Sunamganj-5,104,323394,no
+Sunamganj,Dowarabazar,BGD.008.003.005,228,Sunamganj-5,66,198503,no
+Sylhet,Sylhet City Corporation,BGD.008.004.014,229,Sylhet-1,152,475544,yes
+Sylhet,Sylhet Sadar,BGD.008.004.012,229,Sylhet-1,63,192963,no
+Sylhet,Bishwanath,BGD.008.004.003,230,Sylhet-2,74,193682,no
+Sylhet,Osmaninagar,BGD.008.004.011,230,Sylhet-2,54,170419,no
+Sylhet,Balaganj,BGD.008.004.001,231,Sylhet-3,36,100523,no
+Sylhet,Dakkhin Surma,BGD.008.004.005,231,Sylhet-3,63,178367,no
+Sylhet,Fenchuganj,BGD.008.004.006,231,Sylhet-3,36,91961,no
+Sylhet,Sylhet City Corporation,BGD.008.004.014,231,Sylhet-3,16,39022,yes
+Sylhet,Companiganj,BGD.008.004.004,232,Sylhet-4,40,125637,no
+Sylhet,Gowainghat,BGD.008.004.008,232,Sylhet-4,86,242382,no
+Sylhet,Jaintapur,BGD.008.004.009,232,Sylhet-4,46,140091,no
+Sylhet,Kanaighat,BGD.008.004.010,233,Sylhet-5,81,225483,no
+Sylhet,Zakiganj,BGD.008.004.013,233,Sylhet-5,77,195350,no
+Sylhet,Beanibazar,BGD.008.004.002,234,Sylhet-6,89,217412,no
+Sylhet,Golapganj,BGD.008.004.007,234,Sylhet-6,103,282189,no
+Moulvibazar,Baralekha,BGD.008.002.001,235,Moulvibazar-1,69,209590,no
+Moulvibazar,Juri,BGD.008.002.002,235,Moulvibazar-1,44,121663,no
+Moulvibazar,Kulaura,BGD.008.002.004,236,Moulvibazar-2,103,297429,no
+Moulvibazar,Moulvibazar Sadar,BGD.008.002.005,237,Moulvibazar-3,109,285376,no
+Moulvibazar,Rajnagar,BGD.008.002.006,237,Moulvibazar-3,66,194082,no
+Moulvibazar,Kamalganj,BGD.008.002.003,238,Moulvibazar-4,76,218375,no
+Moulvibazar,Sreemangal,BGD.008.002.007,238,Moulvibazar-4,87,264683,no
+Habiganj,Bahubal,BGD.008.001.002,239,Habiganj-1,61,165254,no
+Habiganj,Nabiganj,BGD.008.001.008,239,Habiganj-1,116,297369,no
+Habiganj,Ajmiriganj,BGD.008.001.001,240,Habiganj-2,44,99856,no
+Habiganj,Baniachong,BGD.008.001.003,240,Habiganj-2,106,292061,no
+Habiganj,Habiganj Sadar,BGD.008.001.005,241,Habiganj-3,76,223118,no
+Habiganj,Lakhai,BGD.008.001.006,241,Habiganj-3,43,135146,no
+Habiganj,Shayestaganj,BGD.008.001.009,241,Habiganj-3,18,58058,no
+Habiganj,Chunarughat,BGD.008.001.004,242,Habiganj-4,89,261840,no
+Habiganj,Madhabpur,BGD.008.001.007,242,Habiganj-4,94,285907,no
+Brahmanbaria,Nasirnagar,BGD.002.002.008,243,Brahmanbaria-1,80,273827,no
+Brahmanbaria,Ashuganj,BGD.002.002.005,244,Brahmanbaria-2,50,151051,no
+Brahmanbaria,Bijoynagar,BGD.002.002.003,244,Brahmanbaria-2,16,57196,yes
+Brahmanbaria,Sarail,BGD.002.002.009,244,Brahmanbaria-2,85,285244,no
+Brahmanbaria,Bijoynagar,BGD.002.002.003,245,Brahmanbaria-3,52,165371,yes
+Brahmanbaria,Brahmanbaria Sadar,BGD.002.002.004,245,Brahmanbaria-3,140,449533,no
+Brahmanbaria,Akhaura,BGD.002.002.001,246,Brahmanbaria-4,45,134701,no
+Brahmanbaria,Kasba,BGD.002.002.006,246,Brahmanbaria-4,85,299910,no
+Brahmanbaria,Nabinagar,BGD.002.002.007,247,Brahmanbaria-5,154,466759,no
+Brahmanbaria,Banchharampur,BGD.002.002.002,248,Brahmanbaria-6,98,284531,no
+Cumilla,Daudkandi,BGD.002.005.007,249,Cumilla-1,107,317680,no
+Cumilla,Meghna,BGD.002.005.014,249,Cumilla-1,38,112335,no
+Cumilla,Homna,BGD.002.005.009,250,Cumilla-2,57,194457,no
+Cumilla,Titas,BGD.002.005.017,250,Cumilla-2,53,173318,no
+Cumilla,Muradnagar,BGD.002.005.015,251,Cumilla-3,159,491227,no
+Cumilla,Debidwar,BGD.002.005.008,252,Cumilla-4,116,400454,no
+Cumilla,Brahmanpara,BGD.002.005.002,253,Cumilla-5,59,195149,no
+Cumilla,Burichang,BGD.002.005.003,253,Cumilla-5,83,268690,no
+Cumilla,Adarsha Sadar,BGD.002.005.010,254,Cumilla-6,81,242218,no
+Cumilla,Cumilla City Corporation,BGD.002.005.018,254,Cumilla-6,72,251836,no
+Cumilla,Sadar Dakkhin,BGD.002.005.006,254,Cumilla-6,43,138804,no
+Cumilla,Chandina,BGD.002.005.004,255,Cumilla-7,105,323444,no
+Cumilla,Barura,BGD.002.005.001,256,Cumilla-8,105,372385,no
+Cumilla,Laksam,BGD.002.005.011,257,Cumilla-9,67,243364,no
+Cumilla,Manoharganj,BGD.002.005.013,257,Cumilla-9,67,224008,no
+Cumilla,Lalmai,BGD.002.005.012,258,Cumilla-10,55,170364,no
+Cumilla,Nangalkot,BGD.002.005.016,258,Cumilla-10,97,351925,no
+Cumilla,Chauddagram,BGD.002.005.005,259,Cumilla-11,124,396390,no
+Chandpur,Kachua,BGD.002.003.005,260,Chandpur-1,110,348742,no
+Chandpur,Matlab Dakkhin,BGD.002.003.006,261,Chandpur-2,57,203846,no
+Chandpur,Matlab Uttar,BGD.002.003.007,261,Chandpur-2,98,288531,no
+Chandpur,Chandpur Sadar,BGD.002.003.001,262,Chandpur-3,133,434679,no
+Chandpur,Haimchar,BGD.002.003.003,262,Chandpur-3,32,102811,no
+Chandpur,Faridganj,BGD.002.003.002,263,Chandpur-4,118,391260,no
+Chandpur,Hajiganj,BGD.002.003.004,264,Chandpur-5,90,300583,no
+Chandpur,Shahrasti,BGD.002.003.008,264,Chandpur-5,68,214283,no
+Feni,Chhagalnaiya,BGD.002.007.001,265,Feni-1,54,172436,no
+Feni,Fulgazi,BGD.002.007.004,265,Feni-1,36,109552,no
+Feni,Parashuram,BGD.002.007.005,265,Feni-1,31,92440,no
+Feni,Feni Sadar,BGD.002.007.003,266,Feni-2,146,424331,no
+Feni,Daganbhuiyan,BGD.002.007.002,267,Feni-3,78,242381,no
+Feni,Sonagazi,BGD.002.007.006,267,Feni-3,83,249773,no
+Noakhali,Chatkhil,BGD.002.010.002,268,Noakhali-1,72,220320,no
+Noakhali,Sonaimuri,BGD.002.010.007,268,Noakhali-1,69,218511,yes
+Noakhali,Senbag,BGD.002.010.006,269,Noakhali-2,85,266247,no
+Noakhali,Sonaimuri,BGD.002.010.007,269,Noakhali-2,26,84640,yes
+Noakhali,Begumganj,BGD.002.010.001,270,Noakhali-3,166,498976,no
+Noakhali,Noakhali Sadar,BGD.002.010.009,271,Noakhali-4,131,440919,yes
+Noakhali,Subarnachar,BGD.002.010.008,271,Noakhali-4,67,249111,no
+Noakhali,Companiganj,BGD.002.010.003,272,Noakhali-5,70,237922,no
+Noakhali,Kabirhat,BGD.002.010.005,272,Noakhali-5,66,194065,no
+Noakhali,Noakhali Sadar,BGD.002.010.009,272,Noakhali-5,19,60216,yes
+Noakhali,Hatiya,BGD.002.010.004,273,Noakhali-6,104,335765,no
+Lakshmipur,Ramganj,BGD.002.009.004,274,Lakshmipur-1,93,274261,no
+Lakshmipur,Lakshmipur Sadar,BGD.002.009.002,275,Lakshmipur-2,69,226066,yes
+Lakshmipur,Raipur,BGD.002.009.003,275,Lakshmipur-2,82,257896,no
+Lakshmipur,Lakshmipur Sadar,BGD.002.009.002,276,Lakshmipur-3,130,434605,yes
+Lakshmipur,Kamalnagar,BGD.002.009.001,277,Lakshmipur-4,55,186264,no
+Lakshmipur,Ramgati,BGD.002.009.005,277,Lakshmipur-4,67,226027,no
+Chattogram,Mirsarai,BGD.002.004.009,278,Chattogram-1,106,380099,no
+Chattogram,Fatikchhari,BGD.002.004.005,279,Chattogram-2,140,480777,no
+Chattogram,Sandwip,BGD.002.004.013,280,Chattogram-3,83,255700,no
+Chattogram,Chattogram City Corporation,BGD.002.004.016,281,Chattogram-4,30,107926,yes
+Chattogram,Sitakunda,BGD.002.004.015,281,Chattogram-4,94,335313,no
+Chattogram,Chattogram City Corporation,BGD.002.004.016,282,Chattogram-5,36,117847,yes
+Chattogram,Hathazari,BGD.002.004.006,282,Chattogram-5,107,377298,no
+Chattogram,Raozan,BGD.002.004.012,283,Chattogram-6,95,335990,no
+Chattogram,Rangunia,BGD.002.004.011,284,Chattogram-7,92,313164,no
+Chattogram,Boalkhali,BGD.002.004.003,285,Chattogram-8,82,220391,no
+Chattogram,Chattogram City Corporation,BGD.002.004.016,285,Chattogram-8,97,328742,yes
+Chattogram,Chattogram City Corporation,BGD.002.004.016,286,Chattogram-9,121,412535,yes
+Chattogram,Chattogram City Corporation,BGD.002.004.016,287,Chattogram-10,139,486308,yes
+Chattogram,Chattogram City Corporation,BGD.002.004.016,288,Chattogram-11,143,489336,yes
+Chattogram,Patiya,BGD.002.004.010,289,Chattogram-12,113,349495,no
+Chattogram,Anwara,BGD.002.004.001,290,Chattogram-13,74,257788,no
+Chattogram,Karnaphuli,BGD.002.004.007,290,Chattogram-13,44,134245,no
+Chattogram,Chandanaish,BGD.002.004.004,291,Chattogram-14,64,202724,no
+Chattogram,Satkania,BGD.002.004.014,291,Chattogram-14,36,105516,yes
+Chattogram,Lohagara,BGD.002.004.008,292,Chattogram-15,67,242171,no
+Chattogram,Satkania,BGD.002.004.014,292,Chattogram-15,90,249615,yes
+Chattogram,Banshkhali,BGD.002.004.002,293,Chattogram-16,112,404559,no
+Cox's Bazar,Chakaria,BGD.002.006.001,294,Cox's Bazar-1,130,384800,no
+Cox's Bazar,Pekua,BGD.002.006.006,294,Cox's Bazar-1,47,146055,no
+Cox's Bazar,Kutubdia,BGD.002.006.004,295,Cox's Bazar-2,38,103586,no
+Cox's Bazar,Maheshkhali,BGD.002.006.005,295,Cox's Bazar-2,86,280053,no
+Cox's Bazar,Coxs Bazar Sadar,BGD.002.006.002,296,Cox's Bazar-3,82,236574,no
+Cox's Bazar,Eidgaon,BGD.002.006.003,296,Cox's Bazar-3,36,96142,no
+Cox's Bazar,Ramu,BGD.002.006.007,296,Cox's Bazar-3,64,202330,no
+Cox's Bazar,Teknaf,BGD.002.006.008,297,Cox's Bazar-4,61,200655,no
+Cox's Bazar,Ukhia,BGD.002.006.009,297,Cox's Bazar-4,54,171167,no
+Khagrachhari,Dighinala,BGD.002.008.001,298,Khagrachari,30,94167,no
+Khagrachhari,Guimara,BGD.002.008.002,298,Khagrachari,13,37544,no
+Khagrachhari,Khagrachhari Sadar,BGD.002.008.003,298,Khagrachari,36,96803,no
+Khagrachhari,Lakkhichhari,BGD.002.008.004,298,Khagrachari,12,22321,no
+Khagrachhari,Mahalchhari,BGD.002.008.005,298,Khagrachari,14,37887,no
+Khagrachhari,Manikchhari,BGD.002.008.006,298,Khagrachari,21,59043,no
+Khagrachhari,Matiranga,BGD.002.008.007,298,Khagrachari,32,93900,no
+Khagrachhari,Panchhari,BGD.002.008.008,298,Khagrachari,25,57642,no
+Khagrachhari,Ramgarh,BGD.002.008.009,298,Khagrachari,20,47735,no
+Rangamati,Baghaichhari,BGD.002.011.001,299,Rangamati,39,80596,no
+Rangamati,Barkal,BGD.002.011.002,299,Rangamati,17,41656,no
+Rangamati,Belaichhari,BGD.002.011.004,299,Rangamati,13,24515,no
+Rangamati,Jurachhari,BGD.002.011.006,299,Rangamati,13,20904,no
+Rangamati,Kaptai,BGD.002.011.005,299,Rangamati,22,50289,no
+Rangamati,Kawkhali,BGD.002.011.003,299,Rangamati,20,53054,no
+Rangamati,Langadu,BGD.002.011.007,299,Rangamati,22,67264,no
+Rangamati,Naniarchar,BGD.002.011.008,299,Rangamati,14,40730,no
+Rangamati,Rajasthali,BGD.002.011.009,299,Rangamati,12,21625,no
+Rangamati,Rangamati Sadar,BGD.002.011.010,299,Rangamati,41,103274,no
+Bandarban,Alikadam,BGD.002.001.001,300,Bandarban,20,35818,no
+Bandarban,Bandarban Sadar,BGD.002.001.002,300,Bandarban,45,74137,no
+Bandarban,Lama,BGD.002.001.003,300,Bandarban,42,87554,no
+Bandarban,Naikkhongchhari,BGD.002.001.004,300,Bandarban,26,48274,no
+Bandarban,Rowangchhari,BGD.002.001.005,300,Bandarban,20,22698,no
+Bandarban,Ruma,BGD.002.001.006,300,Bandarban,19,23322,no
+Bandarban,Thanchi,BGD.002.001.007,300,Bandarban,14,18926,no

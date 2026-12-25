@@ -1,0 +1,17 @@
+Target,Test,Model,R2,Typical error,Error of guessing the average
+Turnout,Random seats,Division only,0.5817942718808368,4.738944874181918,7.664331942595721
+Turnout,Random seats,"Census, linear",0.6398416563829781,4.446076764166213,7.664331942595721
+Turnout,Random seats,"Census, random forest",0.7086805927611665,3.8634072051013604,7.664331942595721
+Turnout,Random seats,"Census and division, linear",0.7246602612152138,3.8247437890758667,7.664331942595721
+Turnout,Whole districts,Division only,0.5281754277666556,5.082117614004588,7.664331942595721
+Turnout,Whole districts,"Census, linear",0.5180731717717507,5.049301706000624,7.664331942595721
+Turnout,Whole districts,"Census, random forest",0.6353908323495832,4.360827333135056,7.664331942595721
+Turnout,Whole districts,"Census and division, linear",0.661794387599232,4.303528341015976,7.664331942595721
+Jamaat-side vote share,Random seats,Division only,0.21988445109675758,8.606049551323098,9.924358589321791
+Jamaat-side vote share,Random seats,"Census, linear",0.14421250212306025,8.862304695543248,9.924358589321791
+Jamaat-side vote share,Random seats,"Census, random forest",0.12468781337513091,9.16974260968352,9.924358589321791
+Jamaat-side vote share,Random seats,"Census and division, linear",0.2721491462888782,8.05636843555994,9.924358589321791
+Jamaat-side vote share,Whole districts,Division only,0.09862878874780634,9.237389591466817,9.924358589321791
+Jamaat-side vote share,Whole districts,"Census, linear",0.10494606062238299,9.163766141809452,9.924358589321791
+Jamaat-side vote share,Whole districts,"Census, random forest",0.010026166258327751,9.769468241023194,9.924358589321791
+Jamaat-side vote share,Whole districts,"Census and division, linear",0.15995574427572112,8.758848879423752,9.924358589321791

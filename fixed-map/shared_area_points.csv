@@ -1,0 +1,77 @@
+BBS_Code,Area,Seat_No,Constituency,Lon,Lat
+BGD.007.008.004,Ranishankail,4,Thakurgaon-2,88.19,26.01
+BGD.007.008.004,Ranishankail,5,Thakurgaon-3,88.26,25.93
+BGD.007.007.009,Rangpur City Corporation,19,Rangpur-1,89.22,25.8
+BGD.007.007.009,Rangpur City Corporation,21,Rangpur-3,89.25,25.74
+BGD.006.008.007,Sirajganj Sadar,62,Sirajganj-1,89.68,24.55
+BGD.006.008.007,Sirajganj Sadar,63,Sirajganj-2,89.7,24.44
+BGD.004.002.002,Chuadanga Sadar,79,Chuadanga-1,88.89,23.62
+BGD.004.002.002,Chuadanga Sadar,80,Chuadanga-2,88.88,23.54
+BGD.004.004.002,Jhenaidah Sadar,82,Jhenaidah-2,89.14,23.54
+BGD.004.004.002,Jhenaidah Sadar,84,Jhenaidah-4,89.19,23.47
+BGD.004.003.006,Jashore Sadar,87,Jashore-3,89.18,23.19
+BGD.004.003.006,Jashore Sadar,88,Jashore-4,89.29,23.16
+BGD.004.007.001,Magura Sadar,91,Magura-1,89.39,23.48
+BGD.004.007.001,Magura Sadar,92,Magura-2,89.47,23.37
+BGD.004.009.003,Narail Sadar,93,Narail-1,89.47,23.09
+BGD.004.009.003,Narail Sadar,94,Narail-2,89.51,23.19
+BGD.004.005.010,Khulna City Corporation,100,Khulna-2,89.56,22.81
+BGD.004.005.004,Dighalia,101,Khulna-3,89.49,22.89
+BGD.004.005.010,Khulna City Corporation,101,Khulna-3,89.53,22.86
+BGD.004.005.004,Dighalia,102,Khulna-4,89.56,22.93
+BGD.003.007.004,Manikganj Sadar,169,Manikganj-2,90.04,23.77
+BGD.003.007.004,Manikganj Sadar,170,Manikganj-3,90.03,23.86
+BGD.003.001.003,Keraniganj,175,Dhaka-2,90.3,23.71
+BGD.003.001.005,Savar,175,Dhaka-2,90.28,23.77
+BGD.003.001.003,Keraniganj,176,Dhaka-3,90.41,23.66
+BGD.003.001.006,Dhaka South City Corporation,177,Dhaka-4,90.45,23.69
+BGD.003.001.006,Dhaka South City Corporation,178,Dhaka-5,90.47,23.72
+BGD.003.001.006,Dhaka South City Corporation,179,Dhaka-6,90.42,23.71
+BGD.003.001.006,Dhaka South City Corporation,180,Dhaka-7,90.38,23.72
+BGD.003.001.006,Dhaka South City Corporation,181,Dhaka-8,90.41,23.74
+BGD.003.001.006,Dhaka South City Corporation,182,Dhaka-9,90.45,23.75
+BGD.003.001.006,Dhaka South City Corporation,183,Dhaka-10,90.37,23.74
+BGD.003.001.007,Dhaka North City Corporation,184,Dhaka-11,90.45,23.8
+BGD.003.001.007,Dhaka North City Corporation,185,Dhaka-12,90.39,23.76
+BGD.003.001.007,Dhaka North City Corporation,186,Dhaka-13,90.35,23.76
+BGD.003.001.007,Dhaka North City Corporation,187,Dhaka-14,90.35,23.8
+BGD.003.001.005,Savar,187,Dhaka-14,90.34,23.77
+BGD.003.001.007,Dhaka North City Corporation,188,Dhaka-15,90.38,23.8
+BGD.003.001.007,Dhaka North City Corporation,189,Dhaka-16,90.37,23.83
+BGD.003.001.007,Dhaka North City Corporation,190,Dhaka-17,90.41,23.8
+BGD.003.001.007,Dhaka North City Corporation,191,Dhaka-18,90.41,23.86
+BGD.003.001.005,Savar,192,Dhaka-19,90.28,23.89
+BGD.003.003.006,Gazipur City Corporation,194,Gazipur-1,90.33,23.99
+BGD.003.003.006,Gazipur City Corporation,195,Gazipur-2,90.43,23.99
+BGD.003.003.001,Gazipur Sadar,195,Gazipur-2,90.45,24.0
+BGD.003.003.001,Gazipur Sadar,196,Gazipur-3,90.4,24.13
+BGD.003.003.006,Gazipur City Corporation,198,Gazipur-5,90.45,23.93
+BGD.003.003.001,Gazipur Sadar,198,Gazipur-5,90.48,23.98
+BGD.003.010.003,Narsingdi Sadar,199,Narsingdi-1,90.73,23.86
+BGD.003.010.003,Narsingdi Sadar,200,Narsingdi-2,90.65,23.89
+BGD.003.009.006,Narayanganj City Corporation,206,Narayanganj- 3,90.5,23.68
+BGD.003.009.006,Narayanganj City Corporation,208,Narayanganj- 5,90.52,23.63
+BGD.003.004.002,Kashiani,215,Gopalganj-1,89.78,23.22
+BGD.003.004.002,Kashiani,216,Gopalganj-2,89.82,23.15
+BGD.003.006.003,Madaripur Sadar,219,Madaripur-2,90.17,23.21
+BGD.003.006.003,Madaripur Sadar,220,Madaripur-3,90.27,23.18
+BGD.003.012.001,Bhedarganj,222,Shariatpur-2,90.53,23.26
+BGD.003.012.001,Bhedarganj,223,Shariatpur-3,90.44,23.2
+BGD.008.004.014,Sylhet City Corporation,229,Sylhet-1,91.87,24.9
+BGD.008.004.014,Sylhet City Corporation,231,Sylhet-3,91.84,24.89
+BGD.002.002.003,Bijoynagar,244,Brahmanbaria-2,91.26,24.04
+BGD.002.002.003,Bijoynagar,245,Brahmanbaria-3,91.21,23.96
+BGD.002.010.007,Sonaimuri,268,Noakhali-1,91.06,23.03
+BGD.002.010.007,Sonaimuri,269,Noakhali-2,91.15,23.0
+BGD.002.010.009,Noakhali Sadar,271,Noakhali-4,91.03,22.8
+BGD.002.010.009,Noakhali Sadar,272,Noakhali-5,91.13,22.84
+BGD.002.009.002,Lakshmipur Sadar,275,Lakshmipur-2,90.78,22.91
+BGD.002.009.002,Lakshmipur Sadar,276,Lakshmipur-3,90.9,22.91
+BGD.002.004.016,Chattogram City Corporation,281,Chattogram-4,91.78,22.37
+BGD.002.004.016,Chattogram City Corporation,282,Chattogram-5,91.8,22.42
+BGD.002.004.016,Chattogram City Corporation,285,Chattogram-8,91.86,22.39
+BGD.002.004.016,Chattogram City Corporation,286,Chattogram-9,91.84,22.34
+BGD.002.004.016,Chattogram City Corporation,287,Chattogram-10,91.79,22.34
+BGD.002.004.016,Chattogram City Corporation,288,Chattogram-11,91.8,22.27
+BGD.002.004.014,Satkania,291,Chattogram-14,92.12,22.13
+BGD.002.004.014,Satkania,292,Chattogram-15,92.02,22.09

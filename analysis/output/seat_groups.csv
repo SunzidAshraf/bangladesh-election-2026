@@ -1,0 +1,298 @@
+Seat_No,Constituency,Kind
+1,Panchagarh-1,Older rural
+2,Panchagarh-2,Older rural
+3,Thakurgaon-1,Older rural
+4,Thakurgaon-2,Older rural
+5,Thakurgaon-3,Older rural
+6,Dinajpur-1,Older rural
+7,Dinajpur-2,Older rural
+8,Dinajpur-3,Older rural
+9,Dinajpur-4,Older rural
+10,Dinajpur-5,Older rural
+11,Dinajpur-6,Older rural
+12,Nilphamari-1,Older rural
+13,Nilphamari-2,Older rural
+14,Nilphamari-3,Older rural
+15,Nilphamari-4,Older rural
+16,Lalmonirhat-1,Older rural
+17,Lalmonirhat-2,Older rural
+18,Lalmonirhat-3,Older rural
+19,Rangpur-1,Older rural
+20,Rangpur-2,Older rural
+21,Rangpur-3,"Younger, mostly east"
+22,Rangpur-4,Older rural
+23,Rangpur-5,Older rural
+24,Rangpur-6,Older rural
+25,Kurigram-1,Older rural
+26,Kurigram-2,Older rural
+27,Kurigram-3,Older rural
+28,Kurigram-4,Older rural
+29,Gaibandha-1,Older rural
+30,Gaibandha-2,Older rural
+31,Gaibandha-3,Older rural
+32,Gaibandha-4,Older rural
+33,Gaibandha-5,Older rural
+34,Joypurhat-1,Older rural
+35,Joypurhat-2,Older rural
+36,Bogura-1,Older rural
+37,Bogura-2,Older rural
+38,Bogura-3,Older rural
+39,Bogura-4,Older rural
+40,Bogura-5,Older rural
+41,Bogura-6,Urban
+42,Bogura-7,Older rural
+43,Chapai Nawabganj-1,Older rural
+44,Chapai Nawabganj-2,Older rural
+45,Chapai Nawabganj-3,"Younger, mostly east"
+46,Naogaon-1,Older rural
+47,Naogaon-2,Older rural
+48,Naogaon-3,Older rural
+49,Naogaon-4,Older rural
+50,Naogaon-5,Older rural
+51,Naogaon-6,Older rural
+52,Rajshahi-1,Older rural
+53,Rajshahi-2,Urban
+54,Rajshahi-3,Older rural
+55,Rajshahi-4,Older rural
+56,Rajshahi-5,Older rural
+57,Rajshahi-6,Older rural
+58,Natore-1,Older rural
+59,Natore-2,Older rural
+60,Natore-3,Older rural
+61,Natore-4,Older rural
+62,Sirajganj-1,Older rural
+63,Sirajganj-2,Older rural
+64,Sirajganj-3,Older rural
+65,Sirajganj-4,Older rural
+66,Sirajganj-5,Older rural
+67,Sirajganj-6,Older rural
+68,Pabna-1,Older rural
+69,Pabna-2,Older rural
+70,Pabna-3,Older rural
+71,Pabna-4,Older rural
+72,Pabna-5,Older rural
+73,Meherpur-1,Older rural
+74,Meherpur-2,Older rural
+75,Kushtia-1,Older rural
+76,Kushtia-2,Older rural
+77,Kushtia-3,Older rural
+78,Kushtia-4,Older rural
+79,Chuadanga-1,Older rural
+80,Chuadanga-2,Older rural
+81,Jhenaidah-1,Older rural
+82,Jhenaidah-2,Older rural
+83,Jhenaidah-3,Older rural
+84,Jhenaidah-4,Older rural
+85,Jashore-1,Older rural
+86,Jashore-2,Older rural
+87,Jashore-3,Older rural
+88,Jashore-4,Older rural
+89,Jashore-5,Older rural
+90,Jashore-6,Older rural
+91,Magura-1,Older rural
+92,Magura-2,Older rural
+93,Narail-1,Older rural
+94,Narail-2,Older rural
+95,Bagerhat-1,Older rural
+96,Bagerhat-2,Older rural
+97,Bagerhat-3,Older rural
+98,Bagerhat-4,Older rural
+99,Khulna-1,Older rural
+100,Khulna-2,Urban
+101,Khulna-3,Urban
+102,Khulna-4,Older rural
+103,Khulna-5,Older rural
+104,Khulna-6,Older rural
+105,Satkhira-1,Older rural
+106,Satkhira-2,Older rural
+107,Satkhira-3,Older rural
+108,Satkhira-4,Older rural
+111,Patuakhali-1,Older rural
+112,Patuakhali-2,Older rural
+113,Patuakhali-3,Older rural
+114,Patuakhali-4,Older rural
+115,Bhola-1,Older rural
+116,Bhola-2,"Younger, mostly east"
+117,Bhola-3,Older rural
+118,Bhola-4,"Younger, mostly east"
+119,Barishal-1,Older rural
+120,Barishal-2,Older rural
+121,Barishal-3,Older rural
+122,Barishal-4,Older rural
+123,Barishal-5,"Younger, mostly east"
+124,Barishal-6,Older rural
+125,Jhalokati-1,Older rural
+126,Jhalokati-2,Older rural
+127,Pirojpur-1,Older rural
+128,Pirojpur-2,Older rural
+129,Pirojpur-3,Older rural
+130,Tangail-1,Older rural
+131,Tangail-2,Older rural
+132,Tangail-3,Older rural
+133,Tangail-4,Older rural
+134,Tangail-5,Older rural
+135,Tangail-6,Older rural
+136,Tangail-7,Older rural
+137,Tangail-8,Older rural
+138,Jamalpur-1,Older rural
+139,Jamalpur-2,Older rural
+140,Jamalpur-3,Older rural
+141,Jamalpur-4,Older rural
+142,Jamalpur-5,Older rural
+143,Sherpur-1,Older rural
+144,Sherpur-2,Older rural
+145,Sherpur-3,Older rural
+146,Mymensingh-1,Older rural
+147,Mymensingh-2,Older rural
+148,Mymensingh-3,Older rural
+149,Mymensingh-4,"Younger, mostly east"
+150,Mymensingh-5,Older rural
+151,Mymensingh-6,Older rural
+152,Mymensingh-7,Older rural
+153,Mymensingh-8,Older rural
+154,Mymensingh-9,Older rural
+155,Mymensingh-10,Older rural
+156,Mymensingh-11,Older rural
+157,Netrokona-1,Older rural
+158,Netrokona-2,Older rural
+159,Netrokona-3,Older rural
+160,Netrokona-4,Older rural
+161,Netrokona-5,Older rural
+162,Kishoreganj-1,"Younger, mostly east"
+163,Kishoreganj-2,"Younger, mostly east"
+164,Kishoreganj-3,Older rural
+165,Kishoreganj-4,Older rural
+166,Kishoreganj-5,"Younger, mostly east"
+167,Kishoreganj-6,"Younger, mostly east"
+168,Manikganj-1,Older rural
+169,Manikganj-2,Older rural
+170,Manikganj-3,Older rural
+171,Munshiganj-1,Older rural
+172,Munshiganj-2,Older rural
+173,Munshiganj-3,"Younger, mostly east"
+174,Dhaka-1,Older rural
+175,Dhaka-2,Urban
+176,Dhaka-3,Urban
+177,Dhaka-4,Urban
+178,Dhaka-5,Urban
+179,Dhaka-6,Urban
+180,Dhaka-7,Urban
+181,Dhaka-8,Urban
+182,Dhaka-9,Urban
+183,Dhaka-10,Urban
+184,Dhaka-11,Urban
+185,Dhaka-12,Urban
+186,Dhaka-13,Urban
+187,Dhaka-14,Urban
+188,Dhaka-15,Urban
+189,Dhaka-16,Urban
+190,Dhaka-17,Urban
+191,Dhaka-18,Urban
+192,Dhaka-19,Urban
+193,Dhaka-20,Older rural
+194,Gazipur-1,Urban
+195,Gazipur-2,Urban
+196,Gazipur-3,Urban
+197,Gazipur-4,Older rural
+198,Gazipur-5,Older rural
+199,Narsingdi-1,"Younger, mostly east"
+200,Narsingdi-2,"Younger, mostly east"
+201,Narsingdi-3,"Younger, mostly east"
+202,Narsingdi-4,Older rural
+203,Narsingdi-5,"Younger, mostly east"
+204,Narayanganj-1,Urban
+205,Narayanganj-2,"Younger, mostly east"
+206,Narayanganj-3,Urban
+207,Narayanganj-4,Urban
+208,Narayanganj-5,Urban
+209,Rajbari-1,Older rural
+210,Rajbari-2,Older rural
+211,Faridpur-1,Older rural
+212,Faridpur-2,Older rural
+213,Faridpur-3,Older rural
+214,Faridpur-4,Older rural
+215,Gopalganj-1,Older rural
+216,Gopalganj-2,"Younger, mostly east"
+217,Gopalganj-3,Older rural
+218,Madaripur-1,Older rural
+219,Madaripur-2,Older rural
+220,Madaripur-3,Older rural
+221,Shariatpur-1,Older rural
+222,Shariatpur-2,Older rural
+224,Sunamganj-1,"Younger, mostly east"
+225,Sunamganj-2,"Younger, mostly east"
+226,Sunamganj-3,"Younger, mostly east"
+227,Sunamganj-4,"Younger, mostly east"
+228,Sunamganj-5,"Younger, mostly east"
+229,Sylhet-1,Urban
+230,Sylhet-2,"Younger, mostly east"
+231,Sylhet-3,"Younger, mostly east"
+232,Sylhet-4,"Younger, mostly east"
+233,Sylhet-5,"Younger, mostly east"
+234,Sylhet-6,"Younger, mostly east"
+235,Moulvibazar-1,"Younger, mostly east"
+236,Moulvibazar-2,"Younger, mostly east"
+237,Moulvibazar-3,"Younger, mostly east"
+238,Moulvibazar-4,"Younger, mostly east"
+239,Habiganj-1,"Younger, mostly east"
+240,Habiganj-2,"Younger, mostly east"
+241,Habiganj-3,"Younger, mostly east"
+242,Habiganj-4,"Younger, mostly east"
+243,Brahmanbaria-1,"Younger, mostly east"
+244,Brahmanbaria-2,"Younger, mostly east"
+245,Brahmanbaria-3,"Younger, mostly east"
+246,Brahmanbaria-4,"Younger, mostly east"
+247,Brahmanbaria-5,"Younger, mostly east"
+248,Brahmanbaria-6,"Younger, mostly east"
+249,Cumilla-1,"Younger, mostly east"
+250,Cumilla-2,"Younger, mostly east"
+251,Cumilla-3,"Younger, mostly east"
+252,Cumilla-4,"Younger, mostly east"
+253,Cumilla-5,"Younger, mostly east"
+254,Cumilla-6,Urban
+255,Cumilla-7,"Younger, mostly east"
+256,Cumilla-8,"Younger, mostly east"
+257,Cumilla-9,"Younger, mostly east"
+258,Cumilla-10,"Younger, mostly east"
+259,Cumilla-11,"Younger, mostly east"
+260,Chandpur-1,"Younger, mostly east"
+261,Chandpur-2,Older rural
+262,Chandpur-3,"Younger, mostly east"
+263,Chandpur-4,"Younger, mostly east"
+264,Chandpur-5,"Younger, mostly east"
+265,Feni-1,"Younger, mostly east"
+266,Feni-2,"Younger, mostly east"
+267,Feni-3,"Younger, mostly east"
+268,Noakhali-1,"Younger, mostly east"
+269,Noakhali-2,"Younger, mostly east"
+270,Noakhali-3,"Younger, mostly east"
+271,Noakhali-4,"Younger, mostly east"
+272,Noakhali-5,"Younger, mostly east"
+273,Noakhali-6,"Younger, mostly east"
+274,Lakshmipur-1,"Younger, mostly east"
+275,Lakshmipur-2,"Younger, mostly east"
+276,Lakshmipur-3,"Younger, mostly east"
+277,Lakshmipur-4,"Younger, mostly east"
+278,Chattogram-1,"Younger, mostly east"
+279,Chattogram-2,"Younger, mostly east"
+280,Chattogram-3,"Younger, mostly east"
+281,Chattogram-4,Urban
+282,Chattogram-5,Urban
+283,Chattogram-6,"Younger, mostly east"
+284,Chattogram-7,"Younger, mostly east"
+285,Chattogram-8,Urban
+286,Chattogram-9,Urban
+287,Chattogram-10,Urban
+288,Chattogram-11,Urban
+289,Chattogram-12,"Younger, mostly east"
+290,Chattogram-13,"Younger, mostly east"
+291,Chattogram-14,"Younger, mostly east"
+292,Chattogram-15,"Younger, mostly east"
+293,Chattogram-16,"Younger, mostly east"
+294,Cox's Bazar-1,"Younger, mostly east"
+295,Cox's Bazar-2,"Younger, mostly east"
+296,Cox's Bazar-3,"Younger, mostly east"
+297,Cox's Bazar-4,"Younger, mostly east"
+298,Khagrachari,"Younger, mostly east"
+299,Rangamati,"Younger, mostly east"
+300,Bandarban,"Younger, mostly east"

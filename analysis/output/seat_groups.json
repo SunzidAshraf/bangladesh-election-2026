@@ -1,0 +1,120 @@
+{
+ "choice": [
+  {
+   "Groups": 2,
+   "Silhouette": 0.742,
+   "Stability": 0.974,
+   "Smallest group": 38
+  },
+  {
+   "Groups": 3,
+   "Silhouette": 0.56,
+   "Stability": 0.913,
+   "Smallest group": 37
+  },
+  {
+   "Groups": 4,
+   "Silhouette": 0.554,
+   "Stability": 0.835,
+   "Smallest group": 23
+  },
+  {
+   "Groups": 5,
+   "Silhouette": 0.545,
+   "Stability": 0.623,
+   "Smallest group": 5
+  },
+  {
+   "Groups": 6,
+   "Silhouette": 0.535,
+   "Stability": 0.709,
+   "Smallest group": 8
+  },
+  {
+   "Groups": 7,
+   "Silhouette": 0.416,
+   "Stability": 0.747,
+   "Smallest group": 4
+  }
+ ],
+ "votes": [
+  {
+   "Kind": "Older rural",
+   "Seats": 175,
+   "Turnout_Pct": 65.12,
+   "Turnout_Pct_low": 62.92,
+   "Turnout_Pct_high": 67.36,
+   "Turnout_Pct_seats": 175,
+   "Jamaat_Side_Share": 39.48,
+   "Jamaat_Side_Share_low": 36.53,
+   "Jamaat_Side_Share_high": 42.46,
+   "Jamaat_Side_Share_seats": 175,
+   "BNP_Side_Share": 50.04,
+   "BNP_Side_Share_low": 47.46,
+   "BNP_Side_Share_high": 52.53,
+   "BNP_Side_Share_seats": 175,
+   "Margin_Pct": 16.76,
+   "Margin_Pct_low": 14.4,
+   "Margin_Pct_high": 19.25,
+   "Margin_Pct_seats": 175,
+   "NO_Pct": 32.88,
+   "NO_Pct_low": 30.5,
+   "NO_Pct_high": 35.7,
+   "NO_Pct_seats": 100,
+   "Jamaat_side_wins": 60,
+   "BNP_side_wins": 112
+  },
+  {
+   "Kind": "Younger, mostly east",
+   "Seats": 85,
+   "Turnout_Pct": 55.53,
+   "Turnout_Pct_low": 54.02,
+   "Turnout_Pct_high": 57.27,
+   "Turnout_Pct_seats": 85,
+   "Jamaat_Side_Share": 33.3,
+   "Jamaat_Side_Share_low": 30.03,
+   "Jamaat_Side_Share_high": 36.71,
+   "Jamaat_Side_Share_seats": 85,
+   "BNP_Side_Share": 53.56,
+   "BNP_Side_Share_low": 51.12,
+   "BNP_Side_Share_high": 55.85,
+   "BNP_Side_Share_seats": 85,
+   "Margin_Pct": 22.88,
+   "Margin_Pct_low": 19.42,
+   "Margin_Pct_high": 26.14,
+   "Margin_Pct_seats": 85,
+   "NO_Pct": 35.32,
+   "NO_Pct_low": 31.49,
+   "NO_Pct_high": 39.85,
+   "NO_Pct_seats": 63,
+   "Jamaat_side_wins": 8,
+   "BNP_side_wins": 73
+  },
+  {
+   "Kind": "Urban",
+   "Seats": 37,
+   "Turnout_Pct": 49.9,
+   "Turnout_Pct_low": 47.38,
+   "Turnout_Pct_high": 57.72,
+   "Turnout_Pct_seats": 37,
+   "Jamaat_Side_Share": 40.58,
+   "Jamaat_Side_Share_low": 34.3,
+   "Jamaat_Side_Share_high": 43.65,
+   "Jamaat_Side_Share_seats": 37,
+   "BNP_Side_Share": 52.15,
+   "BNP_Side_Share_low": 49.04,
+   "BNP_Side_Share_high": 59.45,
+   "BNP_Side_Share_seats": 37,
+   "Margin_Pct": 15.01,
+   "Margin_Pct_low": 10.52,
+   "Margin_Pct_high": 25.37,
+   "Margin_Pct_seats": 37,
+   "NO_Pct": 29.7,
+   "NO_Pct_low": 23.43,
+   "NO_Pct_high": 37.13,
+   "NO_Pct_seats": 21,
+   "Jamaat_side_wins": 9,
+   "BNP_side_wins": 28
+  }
+ ]
+}

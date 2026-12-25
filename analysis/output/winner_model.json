@@ -1,0 +1,82 @@
+[
+ {
+  "Test": "Random seats",
+  "Model": "Division only",
+  "AUC": 0.743,
+  "Low": 0.638,
+  "High": 0.815,
+  "Accuracy at 50%": 0.77,
+  "Always guess BNP": 0.735,
+  "Balanced accuracy": 0.71
+ },
+ {
+  "Test": "Random seats",
+  "Model": "Census, logistic",
+  "AUC": 0.696,
+  "Low": 0.619,
+  "High": 0.778,
+  "Accuracy at 50%": 0.735,
+  "Always guess BNP": 0.735,
+  "Balanced accuracy": 0.682
+ },
+ {
+  "Test": "Random seats",
+  "Model": "Census, random forest",
+  "AUC": 0.709,
+  "Low": 0.623,
+  "High": 0.799,
+  "Accuracy at 50%": 0.759,
+  "Always guess BNP": 0.735,
+  "Balanced accuracy": 0.661
+ },
+ {
+  "Test": "Random seats",
+  "Model": "Census and division, logistic",
+  "AUC": 0.75,
+  "Low": 0.65,
+  "High": 0.823,
+  "Accuracy at 50%": 0.753,
+  "Always guess BNP": 0.735,
+  "Balanced accuracy": 0.725
+ },
+ {
+  "Test": "Whole districts",
+  "Model": "Division only",
+  "AUC": 0.719,
+  "Low": 0.599,
+  "High": 0.815,
+  "Accuracy at 50%": 0.78,
+  "Always guess BNP": 0.735,
+  "Balanced accuracy": 0.705
+ },
+ {
+  "Test": "Whole districts",
+  "Model": "Census, logistic",
+  "AUC": 0.705,
+  "Low": 0.622,
+  "High": 0.792,
+  "Accuracy at 50%": 0.753,
+  "Always guess BNP": 0.735,
+  "Balanced accuracy": 0.696
+ },
+ {
+  "Test": "Whole districts",
+  "Model": "Census, random forest",
+  "AUC": 0.712,
+  "Low": 0.627,
+  "High": 0.812,
+  "Accuracy at 50%": 0.78,
+  "Always guess BNP": 0.735,
+  "Balanced accuracy": 0.629
+ },
+ {
+  "Test": "Whole districts",
+  "Model": "Census and division, logistic",
+  "AUC": 0.722,
+  "Low": 0.597,
+  "High": 0.828,
+  "Accuracy at 50%": 0.77,
+  "Always guess BNP": 0.735,
+  "Balanced accuracy": 0.697
+ }
+]
