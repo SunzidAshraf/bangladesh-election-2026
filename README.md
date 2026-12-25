@@ -2,6 +2,8 @@
 
 A seat-by-seat analysis of Bangladesh's 13th general election with Apache Spark, and a dashboard to explore it. The votes were checked against 298 signed result sheets, which corrected the winner in 16 seats.
 
+**[Open the live dashboard](https://bangladesh-election-2026.streamlit.app)** (it may need a minute to wake up).
+
 <img src="docs/dashboard-map.png" width="720" alt="Dashboard map of all 300 seats, coloured by winning party">
 
 *The dashboard's map. Click a seat for every candidate, turnout, the referendum and census figures.*
