@@ -66,6 +66,8 @@ python analysis/run_all.py
 
 ## Credits and licence
 
-This project grew out of group coursework for a university big data course. The data checks, analysis and dashboard in this repository were then redone. The three original hypotheses come from [Bangladesh-Election-2026-PySpark-Analytics](https://github.com/Sadik-Shahriar/Bangladesh-Election-2026-PySpark-Analytics) by Sadik Shahriar (code under the MIT licence).
+The first version of this analysis was a team project at East West University by Md. Sadik Shahriar, Sunzid Ashraf Mahi and Abdullah Saleh Mahmud. After graduating, I (Sunzid) continued it alone: I redid the data checks and the analysis. The dashboard is entirely my own work.
+
+The three original hypotheses come from the team's version, published as [Bangladesh-Election-2026-PySpark-Analytics](https://github.com/Sadik-Shahriar/Bangladesh-Election-2026-PySpark-Analytics) by Sadik Shahriar (code under the MIT licence).
 
 The code here is under the [MIT licence](LICENSE). The data belongs to its [sources](docs/DATA.md). Map boundaries: Bangladesh Bureau of Statistics and OCHA, CC BY-IGO.

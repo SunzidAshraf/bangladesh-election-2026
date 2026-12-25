@@ -45,4 +45,5 @@ This reruns all five notebooks in a few minutes and copies the results to the da
 ## Credit
 The hypotheses and the first version of this analysis come from
 [Bangladesh-Election-2026-PySpark-Analytics](https://github.com/Sadik-Shahriar/Bangladesh-Election-2026-PySpark-Analytics)
-(code under the MIT licence, © Sadik Shahriar). The code here was rewritten.
+(code under the MIT licence, © Sadik Shahriar), a team project by Md. Sadik Shahriar, Sunzid Ashraf Mahi
+and Abdullah Saleh Mahmud. Sunzid later rewrote the code here alone.
