@@ -59,7 +59,7 @@ def map_page(stamp):
         no = r["Seat_No"]
         census = [r[c] for c in ("Youth_Electorate_Pct", "Kancha_Jhupri_Pct", "Electricity_Pct", "Internet_Pct")]
         info[no] = {
-            "name": r["Constituency"], "winner": r["Winner"], "party": r["Winning_Party"], "margin": r["Margin_Votes"],
+            "name": r["Constituency"], "winner": r["Winner"], "party": r["Winning_Party"], "votes": r["Winner_Votes"],
             "check": r["Vote_Check"], "unverified": r["Vote_Check"] == UNVERIFIED, "approx": approx[no],
             "candidates": by_seat[no], "turnout": r["Turnout_Pct"], "cast": r["Votes_Cast"],
             "valid": r["Valid_Votes"], "invalid": r["Invalid_Votes"],
@@ -115,7 +115,7 @@ with tab2:
         st.subheader(f"Winner: {r['Winner']}")
         st.write(f"{r['Winning_Party']}, ahead of {r['Runner_Up']} ({r['Runner_Up_Party']})")
         a, b, c, d = st.columns(4)
-        a.metric("Winning margin", f"{r['Margin_Votes']:,} votes")
+        a.metric("Winner's votes", f"{r['Winner_Votes']:,}")
         b.metric("Turnout", f"{r['Turnout_Pct']:.1f}%")
         c.metric("Valid votes", f"{r['Valid_Votes']:,}")
         d.metric("Referendum Yes", "No data" if pd.isna(r["YES_Pct"]) else f"{r['YES_Pct']:.1f}%")
@@ -273,14 +273,23 @@ with tab7:
     st.markdown("Tested in the Spark notebooks on the corrected votes. Shariatpur-3 is left out. These patterns describe seats, "
                 "not individual voters, and do not show causes.")
     found = json.loads((ANALYSIS / "hypotheses.json").read_text(encoding="utf-8"))
-    pick = st.selectbox("Question", [
-        "1. Did the Jamaat side do best in the poorest and richest seats?",
-        "2. Did young, less connected seats vote No?",
-        "3. Did border districts favour the Jamaat side?",
-        "4. Did the No vote follow the party vote?",
-        "5. Can the census predict the vote?",
-    ])
-    if pick.startswith("1"):
+    more = json.loads((ANALYSIS / "hypotheses_more.json").read_text(encoding="utf-8"))
+    questions = {
+        "1. Did the Jamaat side do best in the poorest and richest seats?": "Only partly, and weakly",
+        "2. Did young, less connected seats vote No?": "Weak link, from internet use and not age",
+        "3. Did border districts favour the Jamaat side?": "No clear difference",
+        "4. Did the No vote follow the party vote?": "Yes, moderately",
+        "5. Can the census predict the vote?": "Turnout yes, party vote hardly",
+        "6. Did closer contests bring more people to vote?": "No clear link",
+        "7. Did higher turnout go with one side?": "Only because of regions",
+        "8. Did seats with more jobless youth favour the Jamaat and NCP side?": "No clear link",
+        "9. Which side lost more votes to independents?": "Neither, for its size",
+        "10. Did the BNP side's lead in seats come from narrow wins?": "No, its wins were larger",
+    }
+    st.markdown("| Question | Short answer |\n|---|---|\n" + "\n".join(f"| {q} | {a} |" for q, a in questions.items()))
+    pick = st.selectbox("Choose a question for its chart and explanation", list(questions))
+    number = int(pick.split(".")[0])
+    if number == 1:
         poor, rich = found["wealth_poorest_inside"], found["wealth_richest_inside"]
         st.markdown(
             "**Answer: only partly, and weakly.** The poorest tenth stands out mainly because many of its seats are in Khulna and "
@@ -301,7 +310,7 @@ with tab7:
             width="stretch", height=380,
         )
         st.caption("Upright lines are 95% intervals. The Jamaat side is Jamaat-e-Islami, the National Citizen Party and their allies.")
-    elif pick.startswith("2"):
+    elif number == 2:
         plain, inside, without = found["youth_no"], found["youth_no_inside"], found["youth_no_without_special"]
         net, young = found["internet_no_inside"], found["young_no_inside"]
         st.markdown(
@@ -326,7 +335,7 @@ with tab7:
             width="stretch", height=420,
         )
         st.caption(f"{len(data)} seats with referendum figures. None are in Rangpur, and few are in Rajshahi and Sylhet.")
-    elif pick.startswith("3"):
+    elif number == 3:
         votes, wins3 = found["border"]["vote_share"], found["border"]["win_rate"]
         st.markdown(
             f"**Answer: no.** The Jamaat side averaged {votes['border']:.1f}% in border districts and {votes['interior']:.1f}% elsewhere. "
@@ -347,7 +356,7 @@ with tab7:
             width="stretch", height=380,
         )
         st.caption("Border means the 32 districts that touch India or Myanmar. The old list included some that do not, such as Natore and Khulna.")
-    elif pick.startswith("4"):
+    elif number == 4:
         plain, inside = found["party_no"], found["party_no_inside"]
         st.markdown(
             f"**Answer: yes, moderately.** This is the clearest referendum pattern: the No vote was lower where the Jamaat side was stronger "
@@ -367,7 +376,7 @@ with tab7:
             width="stretch", height=440,
         )
         st.caption(f"{len(data)} seats with referendum figures.")
-    else:
+    elif number == 5:
         scores = pd.read_csv(ANALYSIS / "regression_scores.csv")
         winner = pd.read_csv(ANALYSIS / "winner_scores.csv").query("Test == 'Whole districts'").set_index("Model")
         hidden = scores[scores["Test"] == "Whole districts"]
@@ -388,3 +397,64 @@ with tab7:
             f"**Which alliance won:** the census forest's AUC is {forest['AUC']:.2f} (95% interval {forest['Low']:.2f} to {forest['High']:.2f}), "
             f"where 0.5 is a coin toss. It is right in {forest['Accuracy at 50%']:.0%} of seats, against {forest['Always guess BNP']:.0%} "
             "for always guessing BNP.")
+    elif number in (6, 7, 8):
+        margin, turnout, jobless, jamaat = "Winning margin (points)", "Turnout (%)", "Youth not in work or school (%)", "Jamaat-side vote share (%)"
+        key, x, y, x_title, y_title, color = {
+            6: ("closeness", "Margin_Pct", "Turnout_Pct", margin, turnout, "#338ced"),
+            7: ("turnout_side", "Turnout_Pct", "Jamaat_Side_Share", turnout, jamaat, "#00a888"),
+            8: ("jobless_youth", "NEET_Youth_Pct", "Jamaat_Side_Share", jobless, jamaat, "#00a888"),
+        }[number]
+        plain, inside = more[key]["all"], more[key]["inside"]
+        st.markdown({
+            6: f"**Answer: no clear link.** People may vote more when the result looks close. Turnout was slightly higher in closer seats "
+               f"(r = {plain['estimate']:.2f}), but this could be chance. Among seats in the same division the link disappears (r = {inside['estimate']:.2f}).",
+            7: f"**Answer: only because of regions.** Seats with higher turnout gave the Jamaat side a larger share (r = {plain['estimate']:.2f}). "
+               f"But Khulna, Rajshahi and Rangpur had both high turnout and more Jamaat-side votes. Among seats in the same division there is no "
+               f"link (r = {inside['estimate']:.2f}), so there is no sign that high turnout itself helped either side.",
+            8: f"**Answer: no clear link.** The 2024 protests began over government jobs, so these seats might have leaned to the Jamaat and NCP side. "
+               f"They did not (r = {plain['estimate']:.2f}, and {inside['estimate']:.2f} inside divisions). Both could be chance.",
+        }[number])
+        points = alt.Chart(pd.read_csv(ANALYSIS / "hypotheses_more_seats.csv")).encode(
+            x=alt.X(f"{x}:Q", title=x_title, scale=alt.Scale(zero=False)), y=alt.Y(f"{y}:Q", title=y_title, scale=alt.Scale(zero=False)))
+        st.altair_chart(
+            points.mark_circle(size=70, opacity=0.85, color=color, stroke="#0e1117", strokeWidth=1).encode(
+                tooltip=["Constituency:N", "Division:N", alt.Tooltip(f"{x}:Q", title=x_title, format=".1f"), alt.Tooltip(f"{y}:Q", title=y_title, format=".1f")])
+            + points.transform_regression(x, y).mark_line(color="#efefef", strokeWidth=2),
+            width="stretch", height=420,
+        )
+        st.caption(f"{plain['seats']} seats." + (" The census count includes young women who run a home, so it is wider than unemployment." if number == 8 else ""))
+    else:
+        sides = ["BNP side", "Jamaat side"]
+        if number == 9:
+            split = more["independents"]
+            paid = split["normal"] + split["independents"]["estimate"]
+            st.markdown(
+                f"**Answer: neither, for its size.** Comparing seats in the same division, of every 100 votes that went to independents, about {paid:.0f} "
+                f"were missing from the BNP side and {100 - paid:.0f} from the Jamaat side. The BNP side normally gets {split['normal']:.0f} of every "
+                "100 votes for the two sides, so both lost about their normal part.")
+            data = pd.read_csv(ANALYSIS / "hypothesis_9_independents.csv").rename(columns={"BNP_side": sides[0], "Jamaat_side": sides[1]})
+            group, x_title, y_title = "Independents", "Vote share of independents in the seat", "Average vote share (%)"
+            note = "The data does not say which independents had left a party."
+        else:
+            wins10 = more["narrow_wins"]
+            st.markdown(
+                f"**Answer: no.** The BNP side's wins were larger: {wins10['bnp_margin']:.0f} points on average, against {wins10['jamaat_margin']:.0f} for the "
+                f"Jamaat side. It won {wins10['bnp_close']} of its {wins10['bnp_seats']} seats by under 5 points. Without them it would still have "
+                f"{wins10['bnp_seats'] - wins10['bnp_close']} seats, and a majority needs 151.")
+            data = pd.read_csv(ANALYSIS / "hypothesis_10_margins.csv")
+            data["Seats"] = data[sides].sum(axis=1)
+            data[sides] = 100 * data[sides] / data[sides].sum()
+            group, x_title, y_title = "Margin", "Winning margin (points)", "Share of the side's wins (%)"
+            note = f"{wins10['bnp_seats']} seats won by the BNP side and {wins10['jamaat_seats']} by the Jamaat side. Shariatpur-3 is left out."
+        long = data.melt([group, "Seats"], sides, "Side", "Share")
+        bars = alt.Chart(long).encode(
+            x=alt.X(f"{group}:N", sort=data[group].tolist(), title=x_title, axis=alt.Axis(labelAngle=0)), xOffset=alt.XOffset("Side:N", sort=sides),
+            y=alt.Y("Share:Q", title=y_title),
+            tooltip=[alt.Tooltip(f"{group}:N", title=x_title), "Side:N", alt.Tooltip("Share:Q", title=y_title, format=".1f"), alt.Tooltip("Seats:Q", title="Seats in this group")])
+        st.altair_chart(
+            bars.mark_bar(cornerRadiusEnd=4, stroke="#0e1117", strokeWidth=2).encode(
+                color=alt.Color("Side:N", title=None, scale=alt.Scale(domain=sides, range=["#338ced", "#00a888"]), legend=alt.Legend(orient="top")))
+            + bars.mark_text(dy=-8, color="#efefef", fontSize=13).encode(text=alt.Text("Share:Q", format=".0f")),
+            width="stretch", height=400,
+        )
+        st.caption(note)

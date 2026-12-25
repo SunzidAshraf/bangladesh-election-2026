@@ -21,7 +21,7 @@
 <section class="summary">
 <p class="front">Summary</p>
 <p>On 12 February 2026 Bangladesh elected its 13th parliament and voted in a referendum on the same day. This project asks one main question: <b>how much of what happened in each seat can be explained by the kind of place it is?</b> It joins three things for all 300 seats: the votes, the 2022 census and, where available, the referendum result.</p>
-<p>Much of the work went into the data. The candidate votes were checked against 298 signed result sheets from the Election Commission, which corrected the winner in 16 seats. The census figures were calculated again for all 300 seats. The analysis was then done with Apache Spark in five notebooks, and the results are shown in a public dashboard.</p>
+<p>Much of the work went into the data. The candidate votes were checked against 298 signed result sheets from the Election Commission, which corrected the winner in 16 seats. The census figures were calculated again for all 300 seats. The analysis was then done with Apache Spark in six notebooks, and the results are shown in a public dashboard.</p>
 <table class="key">
 <tr><td class="big">64%</td><td><b>Turnout follows the census.</b> In districts the model had never seen, census figures explained 64% of the differences in turnout between seats. Turnout was lower where more people are young and more people use the internet.</td></tr>
 <tr><td class="big">10%</td><td><b>The party vote mostly does not.</b> The same census figures explained only about 10% of the differences in the vote share of Jamaat-e-Islami and its allies.</td></tr>
@@ -52,6 +52,7 @@
 <li>Do seats fall into natural groups, and did those groups vote differently?</li>
 <li>Do three popular ideas about this election hold up on corrected data?</li>
 <li>Did the referendum vote follow the party vote?</li>
+<li>Did close contests, turnout, jobless youth, independents or narrow wins shape the result?</li>
 </ol>
 
 <h2>Where this project comes from</h2>
@@ -171,7 +172,7 @@
   <div class="arrow">&darr;</div>
   <div class="row"><div class="strong"><b>Notebook 1, Spark SQL</b><span>one table with 300 seats and 41 columns</span></div></div>
   <div class="arrow">&darr;</div>
-  <div class="row four"><div><b>Notebook 2</b><span>correlations</span></div><div><b>Notebook 3</b><span>regression and classification</span></div><div><b>Notebook 4</b><span>hypotheses</span></div><div><b>Notebook 5</b><span>groups of seats</span></div></div>
+  <div class="row three"><div><b>Notebook 2</b><span>correlations</span></div><div><b>Notebook 3</b><span>regression and classification</span></div><div><b>Notebook 4</b><span>hypotheses</span></div><div><b>Notebook 5</b><span>groups of seats</span></div><div><b>Notebook 6</b><span>five more questions</span></div></div>
   <div class="arrow">&darr;</div>
   <div class="row"><div><b>Dashboard</b><span>Streamlit app, public on the web</span></div></div>
 </div>
@@ -355,7 +356,7 @@ results = ranked.groupBy("Seat_No").agg(
 <p>The second group is mostly in Chattogram and Sylhet divisions. Its votes may reflect those regions and not only the age of the people there.</p>
 
 <h1>Testing the hypotheses</h1>
-<p>A hypothesis is an idea stated clearly enough to be tested. The first three come from the first version of the project. The fourth is new.</p>
+<p>A hypothesis is an idea stated clearly enough to be tested. The first three come from the first version of the project. The fourth is new. Five more questions follow in Section 12.5.</p>
 <table>
 <tr><th>Idea</th><th>First version</th><th>With corrected data</th></tr>
 <tr><td>1. The Jamaat side did best in the poorest and the richest seats</td><td>Yes</td><td><b>Only weakly,</b> and only the richest fifth</td></tr>
@@ -393,6 +394,17 @@ results = ranked.groupBy("Seat_No").agg(
 <p class="cap"><b>Table 8.</b> Change in the No vote, in points, when a measure is one standard deviation higher and the others stay the same. R&sup2; is 0.35, measured on the same seats the model was fitted to.</p>
 <p>A standard deviation is a typical distance from the average. For the Jamaat-side share it is 13 points. So where the Jamaat side was 13 points stronger, the No vote was about 5 points lower. Internet use keeps its link. The share of young people and electricity do not.</p>
 
+<h2>Five more questions</h2>
+<p>These five were chosen because people often ask them about elections, not because of their answers. Every answer is reported. Notebook 2 had already shown the simple correlations for turnout and for jobless youth.</p>
+<!--TABLE:more-->
+<p class="cap"><b>Table 9.</b> Five more questions. The p-value is for the first test in each row, adjusted for five tests. Independents were compared only inside divisions.</p>
+<p><b>Closer contests.</b> People may vote more when the result looks close. Turnout was slightly higher in closer seats, but this could be chance, and it disappears inside divisions.</p>
+<p><b>Turnout and party.</b> Seats with higher turnout gave the Jamaat side a larger share. But Khulna, Rajshahi and Rangpur had both. Between seats in the same division there is no link, so there is no sign that high turnout itself helped either side. This is a good example of why each link is measured twice.</p>
+<p><b>Jobless youth.</b> The protests of 2024 began over government jobs, so seats with many young people out of work and school might have leaned to the Jamaat and NCP side. They did not. The census count also includes young women who run a home, so it is wider than unemployment.</p>
+<p><b>Independents.</b> Of every 100 votes that went to independents, about 59 were missing from the BNP side. That side normally gets 58 of every 100 votes for the two sides, so both sides lost about their normal part. The data does not say which independents had left a party.</p>
+<figure class="mid"><img src="../../analysis/output/figures/hypothesis_10_margins.png" alt="Bar chart of winning margins for each side"><figcaption><b>Figure 19.</b> Winning margins of the 214 BNP-side and 77 Jamaat-side seats.</figcaption></figure>
+<p><b>Narrow wins.</b> This is the one clear result of the five. The BNP side won by 21 points on average and the Jamaat side by 11. The BNP side won 32 seats by under 5 points. Without them it would still have 182, and a majority needs 151. <b>Its lead in seats did not come from narrow wins.</b></p>
+
 <h1>Results and discussion</h1>
 <h2>What the project shows</h2>
 <ol>
@@ -400,6 +412,7 @@ results = ranked.groupBy("Seat_No").agg(
 <li><b>Younger and more urban seats had lower turnout.</b> This holds across the country, inside divisions and between the three groups of seats.</li>
 <li><b>Region matters for the party vote.</b> The division alone predicts the winner as well as all the census measures do. The census cannot capture local history, candidates and campaigns.</li>
 <li><b>The referendum partly followed the party vote,</b> but most seats on both sides had a Yes majority.</li>
+<li><b>The BNP side&rsquo;s lead in seats did not come from narrow wins.</b> It won by 21 points on average, against 11 for the Jamaat side.</li>
 </ol>
 
 <h2>What changed from the first version</h2>
@@ -418,7 +431,7 @@ results = ranked.groupBy("Seat_No").agg(
 
 <h1>The dashboard</h1>
 <p>The dashboard lets anyone explore the results without writing code. It is a Streamlit app, open to everyone at <a href="https://bangladesh-election-2026.streamlit.app">bangladesh-election-2026.streamlit.app</a>. The free hosting puts it to sleep when nobody visits, so it may need a minute to wake up.</p>
-<figure class="mid"><img src="../../docs/dashboard-map.png" alt="The dashboard's map tab"><figcaption><b>Figure 19.</b> The map tab.</figcaption></figure>
+<figure class="mid"><img src="../../docs/dashboard-map.png" alt="The dashboard's map tab"><figcaption><b>Figure 20.</b> The map tab.</figcaption></figure>
 <table>
 <tr><th>Tab</th><th>What it shows</th></tr>
 <tr><td>1. Interactive Map</td><td>All 300 seats. Click one for its candidates, turnout, referendum and census figures</td></tr>
@@ -427,7 +440,7 @@ results = ranked.groupBy("Seat_No").agg(
 <tr><td>4. Referendum</td><td>Yes and No votes in the 186 seats with data</td></tr>
 <tr><td>5. Data</td><td>Every table, and the notes on how it was made</td></tr>
 <tr><td>6. Data Analysis</td><td>Compare any two measures, see how each is spread, and see how they move together</td></tr>
-<tr><td>7. Hypotheses</td><td>The four tests from Section 12 and the prediction scores, with short answers</td></tr>
+<tr><td>7. Hypotheses</td><td>The nine tests from Section 12 and the prediction scores, with short answers</td></tr>
 </table>
 <p>The dashboard reads the result files that the notebooks write. If the analysis is run again, its numbers change with it.</p>
 
@@ -536,7 +549,7 @@ results = ranked.groupBy("Seat_No").agg(
 <tr><td><code>dashboard/prepare_data.py</code></td><td>Builds the clean tables from the raw files and the corrections</td></tr>
 <tr><td><code>fixed-map/build_map.py</code></td><td>Draws the 300 seats</td></tr>
 <tr><td><code>analysis/election.py</code></td><td>Shared code: starts Spark, bootstrap, shuffle test, folds, chart style</td></tr>
-<tr><td><code>analysis/01</code> to <code>05</code></td><td>The five notebooks</td></tr>
+<tr><td><code>analysis/01</code> to <code>06</code></td><td>The six notebooks</td></tr>
 <tr><td><code>analysis/run_all.py</code></td><td>Runs all notebooks and copies the results to the dashboard</td></tr>
 <tr><td><code>dashboard/app.py</code>, <code>map.html</code></td><td>The dashboard and its map</td></tr>
 </table>

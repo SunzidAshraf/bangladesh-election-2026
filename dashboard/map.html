@@ -72,7 +72,7 @@ const layer = L.geoJSON(geo, {
   style: f => base(seats[f.properties.seat]),
   onEachFeature: (f, l) => {
     const no = f.properties.seat, s = seats[no];
-    l.bindTooltip(`<b>${esc(s.name)}</b> <span class="muted">Seat ${no}</span><br>${esc(s.winner)}<br><span class="muted">${esc(s.party)}, by ${num(s.margin)} votes${s.unverified ? ' (unverified)' : ''}</span>`,
+    l.bindTooltip(`<b>${esc(s.name)}</b> <span class="muted">Seat ${no}</span><br>${esc(s.winner)}<br><span class="muted">${esc(s.party)}, ${num(s.votes)} votes${s.unverified ? ' (unverified)' : ''}</span>`,
                   { sticky: true, className: 'tip' });
     l.on({
       mousedown: e => { pressed = { no, x: e.originalEvent.screenX, y: e.originalEvent.screenY }; },
@@ -101,7 +101,7 @@ const panel = document.getElementById('panel');
 function showSeat(no) {
   const s = seats[no];
   document.getElementById('title').textContent = `${s.name} (Seat ${no})`;
-  let h = `<h3>Winner</h3><div class="box"><span>${esc(s.party)}, by ${num(s.margin)} votes</span><strong>${esc(s.winner)}</strong></div>`;
+  let h = `<h3>Winner</h3><div class="box"><span>${esc(s.party)}, ${num(s.votes)} votes</span><strong>${esc(s.winner)}</strong></div>`;
   h += `<p class="note">Vote check: ${esc(s.check)}.${s.approx ? ' Its straight map lines are sketched, not real boundaries.' : ''}</p>`;
   h += '<h3>Candidates and votes</h3><table><tr><th>Candidate</th><th>Party</th><th>Votes</th></tr>'
      + s.candidates.map(c => `<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td>${num(c[2])}</td></tr>`).join('') + '</table>';

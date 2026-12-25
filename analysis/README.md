@@ -7,6 +7,7 @@ Bangladesh's 2026 election and referendum, analysed seat by seat with the 2022 c
 - **The party vote mostly does not.** Census figures explained about 10% of the differences in the Jamaat side's vote share.
 - **The referendum followed the party vote, moderately.** The No vote was lower where the Jamaat side was stronger (r = -0.39 across 186 seats).
 - **Border districts did not favour the Jamaat side.** The earlier version said they did. Its border list was wrong and 16 winners were later corrected.
+- **The BNP side's lead in seats did not come from narrow wins.** Its average winning margin was 21 points, against 11 for the Jamaat side.
 
 These are patterns between seats. They do not show how any group of people voted, or why.
 
@@ -18,6 +19,7 @@ These are patterns between seats. They do not show how any group of people voted
 | `03_models` | Spark MLlib: turnout, vote share and winning alliance, tested on unseen districts |
 | `04_hypotheses` | The three original hypotheses and one new one |
 | `05_seat_groups` | K-means groups of seats, and how each voted |
+| `06_more_hypotheses` | Five more questions: close contests, turnout and party, jobless youth, independents and narrow wins |
 
 `election.py` holds the shared code. Charts and result tables are saved in `output/`.
 
@@ -27,7 +29,7 @@ You need Python 3.11 or newer and Java 17 or newer. It was run with Python 3.14,
     pip install -r requirements.txt
     python run_all.py
 
-This reruns all five notebooks in a few minutes and copies the results to the dashboard. Spark's warnings about `winutils` and `openblas` are harmless.
+This reruns all six notebooks in a few minutes and copies the results to the dashboard. Spark's warnings about `winutils` and `openblas` are harmless.
 
 ## How the tests were made fair
 - Seats in one district are alike, so intervals and p-values resample or shuffle whole districts.

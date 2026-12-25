@@ -4,7 +4,7 @@ A seat-by-seat analysis of Bangladesh's 13th general election with Apache Spark,
 
 **[Open the live dashboard](https://bangladesh-election-2026.streamlit.app)** (it may need a minute to wake up).
 
-**[Read the full report](report/Bangladesh_Election_2026_Report.pdf)** (PDF, 41 pages, in plain words).
+**[Read the full report](report/Bangladesh_Election_2026_Report.pdf)** (PDF, 43 pages, in plain words).
 
 <img src="docs/dashboard-map.png" width="720" alt="Dashboard map of all 300 seats, coloured by winning party">
 
@@ -16,6 +16,9 @@ A seat-by-seat analysis of Bangladesh's 13th general election with Apache Spark,
 - **The party vote mostly does not.** Census figures explained about 10% of the differences in the vote share of Jamaat-e-Islami and its allies.
 - **The referendum followed the party vote, moderately.** The No vote was lower where Jamaat and its allies were stronger (r = -0.39, 186 seats).
 - **Two of three earlier ideas did not hold up** on the corrected data. Border districts showed no clear lean to Jamaat, and the "poorest and richest seats" pattern is weak and appears only in the richest seats.
+- **The BNP side's lead in seats did not come from narrow wins.** Its average winning margin was 21 points, against 11 for the Jamaat side.
+
+The dashboard's Hypotheses tab answers all ten questions, including the ones where no clear link was found.
 
 These are patterns between seats. They do not show how any group of people voted, or why.
 
@@ -44,7 +47,7 @@ python analysis/run_all.py
 
 | Folder | Contents |
 |---|---|
-| [`analysis`](analysis) | Five notebooks with Spark SQL and MLlib: seat table, exploration, models, hypotheses and seat groups |
+| [`analysis`](analysis) | Six notebooks with Spark SQL and MLlib: seat table, exploration, models, hypotheses and seat groups |
 | [`dashboard`](dashboard) | Streamlit app with a map of all 300 seats |
 | [`corrected-votes`](corrected-votes/NOTES.md) | Votes and parties read from the signed sheets |
 | [`census-fix`](census-fix/NOTES.md) | 2022 census figures calculated for all 300 seats |

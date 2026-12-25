@@ -9,6 +9,7 @@ from nbclient import NotebookClient
 
 HERE = Path(__file__).resolve().parent
 FOR_DASHBOARD = ["hypotheses.json", "hypothesis_1_wealth.csv", "hypothesis_2_youth.csv", "hypothesis_3_border.csv",
+                 "hypotheses_more.json", "hypotheses_more_seats.csv", "hypothesis_9_independents.csv", "hypothesis_10_margins.csv",
                  "seat_shares.csv", "regression_scores.csv", "winner_scores.csv"]
 chosen = sys.argv[1:]
 

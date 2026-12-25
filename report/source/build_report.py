@@ -127,6 +127,16 @@ T["border"] = table(["Jamaat side", "Border districts", "Interior districts", "G
 m = h["no_vote_model"]
 T["novote"] = table(["Measure", "Change in No vote", "95% interval", "p-value"], [[n, num(m[k]["estimate"], 1, True), f"{num(m[k]['low'], 1, True)} to {num(m[k]['high'], 1, True)}", p_value(m[k]["p"])] for n, k in (("Jamaat-side vote share", "Jamaat_Side_Share"), ("Internet use", "Internet_Pct"), ("Aged 15 to 29", "Youth_Electorate_Pct"), ("Electricity", "Electricity_Pct"))], (1, 2, 3))
 
+v = json.loads((OUT / "hypotheses_more.json").read_text(encoding="utf-8"))
+link = lambda k: ("Correlation (r)", num(v[k]["all"]["estimate"], 2, True), num(v[k]["inside"]["estimate"], 2, True), p_value(v[k]["p_adjusted"]))
+split, wins10 = v["independents"], v["narrow_wins"]
+T["more"] = table(["Question", "What is measured", "Whole country", "Inside divisions", "p-value", "Answer"],
+                  [["Did closer contests bring more people to vote?", *link("closeness"), "No clear link"],
+                   ["Did higher turnout go with the Jamaat side?", *link("turnout_side"), "Only because of regions"],
+                   ["Did seats with more jobless youth favour the Jamaat side?", *link("jobless_youth"), "No clear link"],
+                   ["Which side lost more votes to independents?", "BNP side&rsquo;s loss above its normal part, per 100 votes", "", num(split["independents"]["estimate"], 0, True), p_value(split["p_adjusted"]), "Neither, for its size"],
+                   ["Did the BNP side&rsquo;s lead in seats come from narrow wins?", "BNP side&rsquo;s average margin minus the Jamaat side&rsquo;s, in points", num(wins10["all"]["estimate"], 1, True), num(wins10["inside"]["estimate"], 1, True), p_value(wins10["p_adjusted"]), "<b>No, its wins were larger</b>"]], (2, 3, 4))
+
 measures = [("Youth_Electorate_Pct", "Aged 15 to 29"), ("First_Time_Voter_Pct", "Aged 15 to 19"), ("Senior_Electorate_Pct", "Aged 60 and over"), ("Female_Pop_Pct", "Women, share of all people"), ("Pucca_Pct", "Brick (pucca) homes"),
             ("Electricity_Pct", "Electricity"), ("Clean_Fuel_Pct", "Clean cooking fuel"), ("Internet_Pct", "Internet use"), ("NEET_Youth_Pct", "Youth not in work or school"),
             ("Organized_Learning_Pct", "Children in organised learning"), ("Sanitation_Pct", "Sanitation"), ("Financial_Inclusion_Pct", "Financial account"), ("Kancha_Jhupri_Pct", "Kancha and jhupri homes")]
