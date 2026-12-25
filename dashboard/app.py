@@ -30,8 +30,13 @@ FEATURES = {
 st.set_page_config(layout="wide", page_title="Election Dashboard", page_icon="🗳️", initial_sidebar_state="collapsed")
 
 
-@st.cache_data(show_spinner="Loading election data...")
-def load():
+def files_stamp():
+    """Changes when the data or the map page changes, so an update never shows an old saved copy."""
+    return max(f.stat().st_mtime_ns for f in [HERE / "map.html", *DATA.iterdir()])
+
+
+@st.cache_data(show_spinner="Loading election data...", max_entries=1)
+def load(stamp):
     seats, candidates, referendum, census = (
         pd.read_csv(DATA / f"{name}.csv") for name in ("seats", "candidates", "referendum", "census")
     )
@@ -41,9 +46,9 @@ def load():
     return seats, candidates, referendum, census, joined
 
 
-@st.cache_data(show_spinner="Drawing the map...")
-def map_page():
-    _, candidates, _, _, joined = load()
+@st.cache_data(show_spinner="Drawing the map...", max_entries=1)
+def map_page(stamp):
+    _, candidates, _, _, joined = load(stamp)
     geo = json.loads((DATA / "seats_map.geojson").read_text(encoding="utf-8"))
     approx = {f["properties"]["seat"]: f["properties"]["approx"] for f in geo["features"]}
     by_seat = {
@@ -78,7 +83,7 @@ if not (DATA / "seats.csv").exists():
     st.error("The data files are missing. Run `python prepare_data.py` first.")
     st.stop()
 
-seats, candidates, referendum, census, joined = load()
+seats, candidates, referendum, census, joined = load(files_stamp())
 
 st.title("Bangladesh 13th General Election Dashboard")
 st.caption("300 seats. Voting was on 12 February 2026, except Sherpur-3, which voted on 9 April 2026.")
@@ -90,7 +95,7 @@ tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
 
 with tab1:
     st.caption("Hover over a seat for its winner. Click it for every candidate, turnout, the referendum and census figures.")
-    st.iframe(map_page(), height=702)
+    st.iframe(map_page(files_stamp()), height=702)
     st.caption("In 71 seats that share an upazila or city, the straight lines between seats are sketched, not real boundaries.")
 
 with tab2:
