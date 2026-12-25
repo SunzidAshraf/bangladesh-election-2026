@@ -1,0 +1,2161 @@
+{
+ "regression": [
+  {
+   "Target": "Turnout",
+   "Model": "Census, linear",
+   "R2": 0.5180731717717507,
+   "RMSE": 6.416093439905936,
+   "MAE": 5.049301706000625
+  },
+  {
+   "Target": "Turnout",
+   "Model": "Census, random forest",
+   "R2": 0.6353908323495832,
+   "RMSE": 5.580767380171772,
+   "MAE": 4.360827333135056
+  },
+  {
+   "Target": "Jamaat-side vote share",
+   "Model": "Census, linear",
+   "R2": 0.10494606062238299,
+   "RMSE": 11.814986782354625,
+   "MAE": 9.163766141809452
+  },
+  {
+   "Target": "Jamaat-side vote share",
+   "Model": "Census, random forest",
+   "R2": 0.010026166258327751,
+   "RMSE": 12.425689408893554,
+   "MAE": 9.769468241023194
+  }
+ ],
+ "classification": [
+  {
+   "Model": "Census, logistic",
+   "Cut": "50%",
+   "TP": 7,
+   "FP": 2,
+   "FN": 70,
+   "TN": 212
+  },
+  {
+   "Model": "Census, logistic",
+   "Cut": "training share",
+   "TP": 55,
+   "FP": 69,
+   "FN": 22,
+   "TN": 145
+  },
+  {
+   "Model": "Census, random forest",
+   "Cut": "50%",
+   "TP": 18,
+   "FP": 5,
+   "FN": 59,
+   "TN": 209
+  },
+  {
+   "Model": "Census, random forest",
+   "Cut": "training share",
+   "TP": 44,
+   "FP": 67,
+   "FN": 33,
+   "TN": 147
+  }
+ ],
+ "turnout": [
+  {
+   "Seat_No": 1,
+   "Constituency": "Panchagarh-1",
+   "Division": "Rangpur",
+   "Actual": 77.41,
+   "Predicted": 64.28886335725404
+  },
+  {
+   "Seat_No": 2,
+   "Constituency": "Panchagarh-2",
+   "Division": "Rangpur",
+   "Actual": 77.19,
+   "Predicted": 68.12119276612627
+  },
+  {
+   "Seat_No": 3,
+   "Constituency": "Thakurgaon-1",
+   "Division": "Rangpur",
+   "Actual": 76.49,
+   "Predicted": 67.07838521714694
+  },
+  {
+   "Seat_No": 4,
+   "Constituency": "Thakurgaon-2",
+   "Division": "Rangpur",
+   "Actual": 73.04,
+   "Predicted": 69.49131625593695
+  },
+  {
+   "Seat_No": 5,
+   "Constituency": "Thakurgaon-3",
+   "Division": "Rangpur",
+   "Actual": 72.14,
+   "Predicted": 70.15580859378798
+  },
+  {
+   "Seat_No": 6,
+   "Constituency": "Dinajpur-1",
+   "Division": "Rangpur",
+   "Actual": 74.41,
+   "Predicted": 70.2009170837929
+  },
+  {
+   "Seat_No": 7,
+   "Constituency": "Dinajpur-2",
+   "Division": "Rangpur",
+   "Actual": 74.85,
+   "Predicted": 69.49332577078175
+  },
+  {
+   "Seat_No": 8,
+   "Constituency": "Dinajpur-3",
+   "Division": "Rangpur",
+   "Actual": 69.58,
+   "Predicted": 64.98301039249847
+  },
+  {
+   "Seat_No": 9,
+   "Constituency": "Dinajpur-4",
+   "Division": "Rangpur",
+   "Actual": 72.87,
+   "Predicted": 66.62518678672747
+  },
+  {
+   "Seat_No": 10,
+   "Constituency": "Dinajpur-5",
+   "Division": "Rangpur",
+   "Actual": 71.57,
+   "Predicted": 70.14534263226494
+  },
+  {
+   "Seat_No": 11,
+   "Constituency": "Dinajpur-6",
+   "Division": "Rangpur",
+   "Actual": 73.63,
+   "Predicted": 70.20180854991945
+  },
+  {
+   "Seat_No": 12,
+   "Constituency": "Nilphamari-1",
+   "Division": "Rangpur",
+   "Actual": 65.12,
+   "Predicted": 63.26070995689049
+  },
+  {
+   "Seat_No": 13,
+   "Constituency": "Nilphamari-2",
+   "Division": "Rangpur",
+   "Actual": 75.27,
+   "Predicted": 57.84919208736896
+  },
+  {
+   "Seat_No": 14,
+   "Constituency": "Nilphamari-3",
+   "Division": "Rangpur",
+   "Actual": 70.53,
+   "Predicted": 61.244294508397424
+  },
+  {
+   "Seat_No": 15,
+   "Constituency": "Nilphamari-4",
+   "Division": "Rangpur",
+   "Actual": 65.79,
+   "Predicted": 60.16426383475912
+  },
+  {
+   "Seat_No": 16,
+   "Constituency": "Lalmonirhat-1",
+   "Division": "Rangpur",
+   "Actual": 72.16,
+   "Predicted": 62.67370370684022
+  },
+  {
+   "Seat_No": 17,
+   "Constituency": "Lalmonirhat-2",
+   "Division": "Rangpur",
+   "Actual": 64.53,
+   "Predicted": 66.6545797952
+  },
+  {
+   "Seat_No": 18,
+   "Constituency": "Lalmonirhat-3",
+   "Division": "Rangpur",
+   "Actual": 67.07,
+   "Predicted": 65.1516953339297
+  },
+  {
+   "Seat_No": 19,
+   "Constituency": "Rangpur-1",
+   "Division": "Rangpur",
+   "Actual": 60.89,
+   "Predicted": 64.67728953247864
+  },
+  {
+   "Seat_No": 20,
+   "Constituency": "Rangpur-2",
+   "Division": "Rangpur",
+   "Actual": 68.74,
+   "Predicted": 66.62135630468343
+  },
+  {
+   "Seat_No": 21,
+   "Constituency": "Rangpur-3",
+   "Division": "Rangpur",
+   "Actual": 63.91,
+   "Predicted": 55.71363419901951
+  },
+  {
+   "Seat_No": 22,
+   "Constituency": "Rangpur-4",
+   "Division": "Rangpur",
+   "Actual": 66.35,
+   "Predicted": 60.801769860174815
+  },
+  {
+   "Seat_No": 23,
+   "Constituency": "Rangpur-5",
+   "Division": "Rangpur",
+   "Actual": 68.31,
+   "Predicted": 66.36499278091996
+  },
+  {
+   "Seat_No": 24,
+   "Constituency": "Rangpur-6",
+   "Division": "Rangpur",
+   "Actual": 69.55,
+   "Predicted": 65.51412938357942
+  },
+  {
+   "Seat_No": 25,
+   "Constituency": "Kurigram-1",
+   "Division": "Rangpur",
+   "Actual": 64.43,
+   "Predicted": 66.67595332905739
+  },
+  {
+   "Seat_No": 26,
+   "Constituency": "Kurigram-2",
+   "Division": "Rangpur",
+   "Actual": 66.74,
+   "Predicted": 64.05038366030989
+  },
+  {
+   "Seat_No": 27,
+   "Constituency": "Kurigram-3",
+   "Division": "Rangpur",
+   "Actual": 61.86,
+   "Predicted": 63.8873526129702
+  },
+  {
+   "Seat_No": 28,
+   "Constituency": "Kurigram-4",
+   "Division": "Rangpur",
+   "Actual": 62.34,
+   "Predicted": 63.29877100137307
+  },
+  {
+   "Seat_No": 29,
+   "Constituency": "Gaibandha-1",
+   "Division": "Rangpur",
+   "Actual": 59.47,
+   "Predicted": 66.09182677525712
+  },
+  {
+   "Seat_No": 30,
+   "Constituency": "Gaibandha-2",
+   "Division": "Rangpur",
+   "Actual": 60.24,
+   "Predicted": 58.620204412786194
+  },
+  {
+   "Seat_No": 31,
+   "Constituency": "Gaibandha-3",
+   "Division": "Rangpur",
+   "Actual": 63.23,
+   "Predicted": 64.04100305459075
+  },
+  {
+   "Seat_No": 32,
+   "Constituency": "Gaibandha-4",
+   "Division": "Rangpur",
+   "Actual": 63.06,
+   "Predicted": 67.36783908834941
+  },
+  {
+   "Seat_No": 33,
+   "Constituency": "Gaibandha-5",
+   "Division": "Rangpur",
+   "Actual": 57.49,
+   "Predicted": 61.041436991497015
+  },
+  {
+   "Seat_No": 34,
+   "Constituency": "Joypurhat-1",
+   "Division": "Rajshahi",
+   "Actual": 73.25,
+   "Predicted": 71.01252122126894
+  },
+  {
+   "Seat_No": 35,
+   "Constituency": "Joypurhat-2",
+   "Division": "Rajshahi",
+   "Actual": 73.43,
+   "Predicted": 69.39959522735863
+  },
+  {
+   "Seat_No": 36,
+   "Constituency": "Bogura-1",
+   "Division": "Rajshahi",
+   "Actual": 62.45,
+   "Predicted": 67.23381862587507
+  },
+  {
+   "Seat_No": 37,
+   "Constituency": "Bogura-2",
+   "Division": "Rajshahi",
+   "Actual": 72.63,
+   "Predicted": 70.7649329370492
+  },
+  {
+   "Seat_No": 38,
+   "Constituency": "Bogura-3",
+   "Division": "Rajshahi",
+   "Actual": 72.67,
+   "Predicted": 68.73242369071886
+  },
+  {
+   "Seat_No": 39,
+   "Constituency": "Bogura-4",
+   "Division": "Rajshahi",
+   "Actual": 75.89,
+   "Predicted": 71.46264563513382
+  },
+  {
+   "Seat_No": 40,
+   "Constituency": "Bogura-5",
+   "Division": "Rajshahi",
+   "Actual": 71.5,
+   "Predicted": 67.62735563465239
+  },
+  {
+   "Seat_No": 41,
+   "Constituency": "Bogura-6",
+   "Division": "Rajshahi",
+   "Actual": 71.03,
+   "Predicted": 60.81555182078155
+  },
+  {
+   "Seat_No": 42,
+   "Constituency": "Bogura-7",
+   "Division": "Rajshahi",
+   "Actual": 72.49,
+   "Predicted": 70.77439386576052
+  },
+  {
+   "Seat_No": 43,
+   "Constituency": "Chapai Nawabganj-1",
+   "Division": "Rajshahi",
+   "Actual": 76.65,
+   "Predicted": 63.3290831059661
+  },
+  {
+   "Seat_No": 44,
+   "Constituency": "Chapai Nawabganj-2",
+   "Division": "Rajshahi",
+   "Actual": 74.68,
+   "Predicted": 67.98218455036799
+  },
+  {
+   "Seat_No": 45,
+   "Constituency": "Chapai Nawabganj-3",
+   "Division": "Rajshahi",
+   "Actual": 69.0,
+   "Predicted": 60.34821047816179
+  },
+  {
+   "Seat_No": 46,
+   "Constituency": "Naogaon-1",
+   "Division": "Rajshahi",
+   "Actual": 77.52,
+   "Predicted": 71.9514315361547
+  },
+  {
+   "Seat_No": 47,
+   "Constituency": "Naogaon-2",
+   "Division": "Rajshahi",
+   "Actual": 76.81,
+   "Predicted": 71.62772223869156
+  },
+  {
+   "Seat_No": 48,
+   "Constituency": "Naogaon-3",
+   "Division": "Rajshahi",
+   "Actual": 73.04,
+   "Predicted": 68.47641037410753
+  },
+  {
+   "Seat_No": 49,
+   "Constituency": "Naogaon-4",
+   "Division": "Rajshahi",
+   "Actual": 72.44,
+   "Predicted": 67.43030488498202
+  },
+  {
+   "Seat_No": 50,
+   "Constituency": "Naogaon-5",
+   "Division": "Rajshahi",
+   "Actual": 67.95,
+   "Predicted": 72.081053064098
+  },
+  {
+   "Seat_No": 51,
+   "Constituency": "Naogaon-6",
+   "Division": "Rajshahi",
+   "Actual": 67.43,
+   "Predicted": 69.22065260972857
+  },
+  {
+   "Seat_No": 52,
+   "Constituency": "Rajshahi-1",
+   "Division": "Rajshahi",
+   "Actual": 75.06,
+   "Predicted": 68.29426681736577
+  },
+  {
+   "Seat_No": 53,
+   "Constituency": "Rajshahi-2",
+   "Division": "Rajshahi",
+   "Actual": 63.84,
+   "Predicted": 55.18108048980499
+  },
+  {
+   "Seat_No": 54,
+   "Constituency": "Rajshahi-3",
+   "Division": "Rajshahi",
+   "Actual": 77.27,
+   "Predicted": 70.96447834205405
+  },
+  {
+   "Seat_No": 55,
+   "Constituency": "Rajshahi-4",
+   "Division": "Rajshahi",
+   "Actual": 72.27,
+   "Predicted": 72.44897264854228
+  },
+  {
+   "Seat_No": 56,
+   "Constituency": "Rajshahi-5",
+   "Division": "Rajshahi",
+   "Actual": 68.93,
+   "Predicted": 72.56382547117857
+  },
+  {
+   "Seat_No": 57,
+   "Constituency": "Rajshahi-6",
+   "Division": "Rajshahi",
+   "Actual": 70.96,
+   "Predicted": 72.37806084403839
+  },
+  {
+   "Seat_No": 58,
+   "Constituency": "Natore-1",
+   "Division": "Rajshahi",
+   "Actual": 74.51,
+   "Predicted": 71.25016720852024
+  },
+  {
+   "Seat_No": 59,
+   "Constituency": "Natore-2",
+   "Division": "Rajshahi",
+   "Actual": 75.05,
+   "Predicted": 70.42280452736402
+  },
+  {
+   "Seat_No": 60,
+   "Constituency": "Natore-3",
+   "Division": "Rajshahi",
+   "Actual": 71.46,
+   "Predicted": 71.17091410647024
+  },
+  {
+   "Seat_No": 61,
+   "Constituency": "Natore-4",
+   "Division": "Rajshahi",
+   "Actual": 71.69,
+   "Predicted": 70.2035908691538
+  },
+  {
+   "Seat_No": 62,
+   "Constituency": "Sirajganj-1",
+   "Division": "Rajshahi",
+   "Actual": 60.83,
+   "Predicted": 64.72093476473202
+  },
+  {
+   "Seat_No": 63,
+   "Constituency": "Sirajganj-2",
+   "Division": "Rajshahi",
+   "Actual": 69.41,
+   "Predicted": 57.7107572488103
+  },
+  {
+   "Seat_No": 64,
+   "Constituency": "Sirajganj-3",
+   "Division": "Rajshahi",
+   "Actual": 67.51,
+   "Predicted": 71.10665167177403
+  },
+  {
+   "Seat_No": 65,
+   "Constituency": "Sirajganj-4",
+   "Division": "Rajshahi",
+   "Actual": 70.0,
+   "Predicted": 68.5249466576749
+  },
+  {
+   "Seat_No": 66,
+   "Constituency": "Sirajganj-5",
+   "Division": "Rajshahi",
+   "Actual": 59.6,
+   "Predicted": 58.55575242101214
+  },
+  {
+   "Seat_No": 67,
+   "Constituency": "Sirajganj-6",
+   "Division": "Rajshahi",
+   "Actual": 59.48,
+   "Predicted": 60.83685035493916
+  },
+  {
+   "Seat_No": 68,
+   "Constituency": "Pabna-1",
+   "Division": "Rajshahi",
+   "Actual": 70.62,
+   "Predicted": 68.42303531395882
+  },
+  {
+   "Seat_No": 69,
+   "Constituency": "Pabna-2",
+   "Division": "Rajshahi",
+   "Actual": 62.0,
+   "Predicted": 62.40081312430253
+  },
+  {
+   "Seat_No": 70,
+   "Constituency": "Pabna-3",
+   "Division": "Rajshahi",
+   "Actual": 70.22,
+   "Predicted": 69.02900120875697
+  },
+  {
+   "Seat_No": 71,
+   "Constituency": "Pabna-4",
+   "Division": "Rajshahi",
+   "Actual": 70.47,
+   "Predicted": 70.48615858248425
+  },
+  {
+   "Seat_No": 72,
+   "Constituency": "Pabna-5",
+   "Division": "Rajshahi",
+   "Actual": 67.84,
+   "Predicted": 62.77122928668827
+  },
+  {
+   "Seat_No": 73,
+   "Constituency": "Meherpur-1",
+   "Division": "Khulna",
+   "Actual": 74.39,
+   "Predicted": 67.03318270874766
+  },
+  {
+   "Seat_No": 74,
+   "Constituency": "Meherpur-2",
+   "Division": "Khulna",
+   "Actual": 69.93,
+   "Predicted": 67.33727762921293
+  },
+  {
+   "Seat_No": 75,
+   "Constituency": "Kushtia-1",
+   "Division": "Khulna",
+   "Actual": 69.85,
+   "Predicted": 66.94953853856751
+  },
+  {
+   "Seat_No": 76,
+   "Constituency": "Kushtia-2",
+   "Division": "Khulna",
+   "Actual": 72.99,
+   "Predicted": 68.55768306478231
+  },
+  {
+   "Seat_No": 77,
+   "Constituency": "Kushtia-3",
+   "Division": "Khulna",
+   "Actual": 72.92,
+   "Predicted": 67.36740522168718
+  },
+  {
+   "Seat_No": 78,
+   "Constituency": "Kushtia-4",
+   "Division": "Khulna",
+   "Actual": 72.63,
+   "Predicted": 62.91183498930903
+  },
+  {
+   "Seat_No": 79,
+   "Constituency": "Chuadanga-1",
+   "Division": "Khulna",
+   "Actual": 74.51,
+   "Predicted": 71.34211180305961
+  },
+  {
+   "Seat_No": 80,
+   "Constituency": "Chuadanga-2",
+   "Division": "Khulna",
+   "Actual": 78.27,
+   "Predicted": 72.02586139136483
+  },
+  {
+   "Seat_No": 81,
+   "Constituency": "Jhenaidah-1",
+   "Division": "Khulna",
+   "Actual": 72.93,
+   "Predicted": 66.46872487481342
+  },
+  {
+   "Seat_No": 82,
+   "Constituency": "Jhenaidah-2",
+   "Division": "Khulna",
+   "Actual": 75.93,
+   "Predicted": 67.23979780908486
+  },
+  {
+   "Seat_No": 83,
+   "Constituency": "Jhenaidah-3",
+   "Division": "Khulna",
+   "Actual": 77.84,
+   "Predicted": 72.01907717689092
+  },
+  {
+   "Seat_No": 84,
+   "Constituency": "Jhenaidah-4",
+   "Division": "Khulna",
+   "Actual": 74.35,
+   "Predicted": 71.24275404336733
+  },
+  {
+   "Seat_No": 85,
+   "Constituency": "Jashore-1",
+   "Division": "Khulna",
+   "Actual": 70.48,
+   "Predicted": 72.47752130965344
+  },
+  {
+   "Seat_No": 86,
+   "Constituency": "Jashore-2",
+   "Division": "Khulna",
+   "Actual": 70.53,
+   "Predicted": 71.31348725975913
+  },
+  {
+   "Seat_No": 87,
+   "Constituency": "Jashore-3",
+   "Division": "Khulna",
+   "Actual": 67.76,
+   "Predicted": 65.36027609494839
+  },
+  {
+   "Seat_No": 88,
+   "Constituency": "Jashore-4",
+   "Division": "Khulna",
+   "Actual": 72.27,
+   "Predicted": 71.28812512629237
+  },
+  {
+   "Seat_No": 89,
+   "Constituency": "Jashore-5",
+   "Division": "Khulna",
+   "Actual": 76.5,
+   "Predicted": 71.7909880956091
+  },
+  {
+   "Seat_No": 90,
+   "Constituency": "Jashore-6",
+   "Division": "Khulna",
+   "Actual": 77.9,
+   "Predicted": 72.70719333700332
+  },
+  {
+   "Seat_No": 91,
+   "Constituency": "Magura-1",
+   "Division": "Khulna",
+   "Actual": 69.24,
+   "Predicted": 67.27903801915218
+  },
+  {
+   "Seat_No": 92,
+   "Constituency": "Magura-2",
+   "Division": "Khulna",
+   "Actual": 69.0,
+   "Predicted": 63.710583024614635
+  },
+  {
+   "Seat_No": 93,
+   "Constituency": "Narail-1",
+   "Division": "Khulna",
+   "Actual": 64.17,
+   "Predicted": 60.910964060919184
+  },
+  {
+   "Seat_No": 94,
+   "Constituency": "Narail-2",
+   "Division": "Khulna",
+   "Actual": 64.65,
+   "Predicted": 59.79027178210498
+  },
+  {
+   "Seat_No": 95,
+   "Constituency": "Bagerhat-1",
+   "Division": "Khulna",
+   "Actual": 66.44,
+   "Predicted": 67.38085408333146
+  },
+  {
+   "Seat_No": 96,
+   "Constituency": "Bagerhat-2",
+   "Division": "Khulna",
+   "Actual": 71.37,
+   "Predicted": 70.68574873533373
+  },
+  {
+   "Seat_No": 97,
+   "Constituency": "Bagerhat-3",
+   "Division": "Khulna",
+   "Actual": 72.8,
+   "Predicted": 70.58413272329824
+  },
+  {
+   "Seat_No": 98,
+   "Constituency": "Bagerhat-4",
+   "Division": "Khulna",
+   "Actual": 60.11,
+   "Predicted": 61.55948446393885
+  },
+  {
+   "Seat_No": 99,
+   "Constituency": "Khulna-1",
+   "Division": "Khulna",
+   "Actual": 68.67,
+   "Predicted": 67.98749441422392
+  },
+  {
+   "Seat_No": 100,
+   "Constituency": "Khulna-2",
+   "Division": "Khulna",
+   "Actual": 57.59,
+   "Predicted": 53.853424398272885
+  },
+  {
+   "Seat_No": 101,
+   "Constituency": "Khulna-3",
+   "Division": "Khulna",
+   "Actual": 59.84,
+   "Predicted": 55.18461140144208
+  },
+  {
+   "Seat_No": 102,
+   "Constituency": "Khulna-4",
+   "Division": "Khulna",
+   "Actual": 66.72,
+   "Predicted": 68.29461755814488
+  },
+  {
+   "Seat_No": 103,
+   "Constituency": "Khulna-5",
+   "Division": "Khulna",
+   "Actual": 75.66,
+   "Predicted": 69.91091837756227
+  },
+  {
+   "Seat_No": 104,
+   "Constituency": "Khulna-6",
+   "Division": "Khulna",
+   "Actual": 68.08,
+   "Predicted": 70.4330913920353
+  },
+  {
+   "Seat_No": 105,
+   "Constituency": "Satkhira-1",
+   "Division": "Khulna",
+   "Actual": 75.64,
+   "Predicted": 71.36846433981833
+  },
+  {
+   "Seat_No": 106,
+   "Constituency": "Satkhira-2",
+   "Division": "Khulna",
+   "Actual": 73.79,
+   "Predicted": 72.97635162436262
+  },
+  {
+   "Seat_No": 107,
+   "Constituency": "Satkhira-3",
+   "Division": "Khulna",
+   "Actual": 70.99,
+   "Predicted": 71.50924250703757
+  },
+  {
+   "Seat_No": 108,
+   "Constituency": "Satkhira-4",
+   "Division": "Khulna",
+   "Actual": 67.76,
+   "Predicted": 70.98765401907788
+  },
+  {
+   "Seat_No": 109,
+   "Constituency": "Barguna-1",
+   "Division": "Barishal",
+   "Actual": 55.53,
+   "Predicted": 67.58221567216434
+  },
+  {
+   "Seat_No": 110,
+   "Constituency": "Barguna-2",
+   "Division": "Barishal",
+   "Actual": 58.66,
+   "Predicted": 61.73075024621712
+  },
+  {
+   "Seat_No": 111,
+   "Constituency": "Patuakhali-1",
+   "Division": "Barishal",
+   "Actual": 52.3,
+   "Predicted": 63.41874745893361
+  },
+  {
+   "Seat_No": 112,
+   "Constituency": "Patuakhali-2",
+   "Division": "Barishal",
+   "Actual": 61.01,
+   "Predicted": 61.80241268475846
+  },
+  {
+   "Seat_No": 113,
+   "Constituency": "Patuakhali-3",
+   "Division": "Barishal",
+   "Actual": 63.31,
+   "Predicted": 66.09203267333204
+  },
+  {
+   "Seat_No": 114,
+   "Constituency": "Patuakhali-4",
+   "Division": "Barishal",
+   "Actual": 68.08,
+   "Predicted": 67.90693005974153
+  },
+  {
+   "Seat_No": 115,
+   "Constituency": "Bhola-1",
+   "Division": "Barishal",
+   "Actual": 52.43,
+   "Predicted": 56.785579701283815
+  },
+  {
+   "Seat_No": 116,
+   "Constituency": "Bhola-2",
+   "Division": "Barishal",
+   "Actual": 56.04,
+   "Predicted": 55.34380857590527
+  },
+  {
+   "Seat_No": 117,
+   "Constituency": "Bhola-3",
+   "Division": "Barishal",
+   "Actual": 56.08,
+   "Predicted": 63.44054177598986
+  },
+  {
+   "Seat_No": 118,
+   "Constituency": "Bhola-4",
+   "Division": "Barishal",
+   "Actual": 60.48,
+   "Predicted": 60.53112123908822
+  },
+  {
+   "Seat_No": 119,
+   "Constituency": "Barishal-1",
+   "Division": "Barishal",
+   "Actual": 62.11,
+   "Predicted": 60.28916097394815
+  },
+  {
+   "Seat_No": 120,
+   "Constituency": "Barishal-2",
+   "Division": "Barishal",
+   "Actual": 59.82,
+   "Predicted": 61.45416279890603
+  },
+  {
+   "Seat_No": 121,
+   "Constituency": "Barishal-3",
+   "Division": "Barishal",
+   "Actual": 53.51,
+   "Predicted": 56.59749461658998
+  },
+  {
+   "Seat_No": 122,
+   "Constituency": "Barishal-4",
+   "Division": "Barishal",
+   "Actual": 58.06,
+   "Predicted": 56.300520923211316
+  },
+  {
+   "Seat_No": 123,
+   "Constituency": "Barishal-5",
+   "Division": "Barishal",
+   "Actual": 52.36,
+   "Predicted": 57.62903356518281
+  },
+  {
+   "Seat_No": 124,
+   "Constituency": "Barishal-6",
+   "Division": "Barishal",
+   "Actual": 54.23,
+   "Predicted": 60.094253707736264
+  },
+  {
+   "Seat_No": 125,
+   "Constituency": "Jhalokati-1",
+   "Division": "Barishal",
+   "Actual": 57.61,
+   "Predicted": 59.01194499095018
+  },
+  {
+   "Seat_No": 126,
+   "Constituency": "Jhalokati-2",
+   "Division": "Barishal",
+   "Actual": 59.12,
+   "Predicted": 58.425762864328505
+  },
+  {
+   "Seat_No": 127,
+   "Constituency": "Pirojpur-1",
+   "Division": "Barishal",
+   "Actual": 62.52,
+   "Predicted": 65.50409800434511
+  },
+  {
+   "Seat_No": 128,
+   "Constituency": "Pirojpur-2",
+   "Division": "Barishal",
+   "Actual": 57.47,
+   "Predicted": 64.65963077452058
+  },
+  {
+   "Seat_No": 129,
+   "Constituency": "Pirojpur-3",
+   "Division": "Barishal",
+   "Actual": 57.93,
+   "Predicted": 61.56718252366598
+  },
+  {
+   "Seat_No": 130,
+   "Constituency": "Tangail-1",
+   "Division": "Dhaka",
+   "Actual": 65.67,
+   "Predicted": 66.18936637317566
+  },
+  {
+   "Seat_No": 131,
+   "Constituency": "Tangail-2",
+   "Division": "Dhaka",
+   "Actual": 64.56,
+   "Predicted": 64.17669088064862
+  },
+  {
+   "Seat_No": 132,
+   "Constituency": "Tangail-3",
+   "Division": "Dhaka",
+   "Actual": 61.84,
+   "Predicted": 59.517141972046346
+  },
+  {
+   "Seat_No": 133,
+   "Constituency": "Tangail-4",
+   "Division": "Dhaka",
+   "Actual": 61.02,
+   "Predicted": 61.10683197721349
+  },
+  {
+   "Seat_No": 134,
+   "Constituency": "Tangail-5",
+   "Division": "Dhaka",
+   "Actual": 63.25,
+   "Predicted": 60.79102960960911
+  },
+  {
+   "Seat_No": 135,
+   "Constituency": "Tangail-6",
+   "Division": "Dhaka",
+   "Actual": 60.56,
+   "Predicted": 62.96819890693175
+  },
+  {
+   "Seat_No": 136,
+   "Constituency": "Tangail-7",
+   "Division": "Dhaka",
+   "Actual": 59.02,
+   "Predicted": 62.86892790927932
+  },
+  {
+   "Seat_No": 137,
+   "Constituency": "Tangail-8",
+   "Division": "Dhaka",
+   "Actual": 60.81,
+   "Predicted": 60.54554214397324
+  },
+  {
+   "Seat_No": 138,
+   "Constituency": "Jamalpur-1",
+   "Division": "Mymensingh",
+   "Actual": 65.08,
+   "Predicted": 63.42660509930608
+  },
+  {
+   "Seat_No": 139,
+   "Constituency": "Jamalpur-2",
+   "Division": "Mymensingh",
+   "Actual": 57.66,
+   "Predicted": 68.64104304932219
+  },
+  {
+   "Seat_No": 140,
+   "Constituency": "Jamalpur-3",
+   "Division": "Mymensingh",
+   "Actual": 59.82,
+   "Predicted": 64.9312968655137
+  },
+  {
+   "Seat_No": 141,
+   "Constituency": "Jamalpur-4",
+   "Division": "Mymensingh",
+   "Actual": 65.2,
+   "Predicted": 61.98038127287741
+  },
+  {
+   "Seat_No": 142,
+   "Constituency": "Jamalpur-5",
+   "Division": "Mymensingh",
+   "Actual": 57.21,
+   "Predicted": 62.69751972111691
+  },
+  {
+   "Seat_No": 143,
+   "Constituency": "Sherpur-1",
+   "Division": "Mymensingh",
+   "Actual": 61.07,
+   "Predicted": 62.205722283612566
+  },
+  {
+   "Seat_No": 144,
+   "Constituency": "Sherpur-2",
+   "Division": "Mymensingh",
+   "Actual": 54.03,
+   "Predicted": 61.91924991579795
+  },
+  {
+   "Seat_No": 145,
+   "Constituency": "Sherpur-3",
+   "Division": "Mymensingh",
+   "Actual": 52.19,
+   "Predicted": 63.34149528771218
+  },
+  {
+   "Seat_No": 146,
+   "Constituency": "Mymensingh-1",
+   "Division": "Mymensingh",
+   "Actual": 56.46,
+   "Predicted": 60.2960567997613
+  },
+  {
+   "Seat_No": 147,
+   "Constituency": "Mymensingh-2",
+   "Division": "Mymensingh",
+   "Actual": 56.82,
+   "Predicted": 61.02249428645946
+  },
+  {
+   "Seat_No": 148,
+   "Constituency": "Mymensingh-3",
+   "Division": "Mymensingh",
+   "Actual": 58.6,
+   "Predicted": 59.0527143022914
+  },
+  {
+   "Seat_No": 149,
+   "Constituency": "Mymensingh-4",
+   "Division": "Mymensingh",
+   "Actual": 54.5,
+   "Predicted": 57.032885931556685
+  },
+  {
+   "Seat_No": 150,
+   "Constituency": "Mymensingh-5",
+   "Division": "Mymensingh",
+   "Actual": 62.11,
+   "Predicted": 60.05918299729656
+  },
+  {
+   "Seat_No": 151,
+   "Constituency": "Mymensingh-6",
+   "Division": "Mymensingh",
+   "Actual": 57.11,
+   "Predicted": 60.717544001160874
+  },
+  {
+   "Seat_No": 152,
+   "Constituency": "Mymensingh-7",
+   "Division": "Mymensingh",
+   "Actual": 56.77,
+   "Predicted": 58.15008165933708
+  },
+  {
+   "Seat_No": 153,
+   "Constituency": "Mymensingh-8",
+   "Division": "Mymensingh",
+   "Actual": 55.87,
+   "Predicted": 58.573431756832385
+  },
+  {
+   "Seat_No": 154,
+   "Constituency": "Mymensingh-9",
+   "Division": "Mymensingh",
+   "Actual": 51.67,
+   "Predicted": 56.40817905943176
+  },
+  {
+   "Seat_No": 155,
+   "Constituency": "Mymensingh-10",
+   "Division": "Mymensingh",
+   "Actual": 53.63,
+   "Predicted": 61.18441370391058
+  },
+  {
+   "Seat_No": 156,
+   "Constituency": "Mymensingh-11",
+   "Division": "Mymensingh",
+   "Actual": 57.65,
+   "Predicted": 59.41580037271313
+  },
+  {
+   "Seat_No": 157,
+   "Constituency": "Netrokona-1",
+   "Division": "Mymensingh",
+   "Actual": 57.12,
+   "Predicted": 60.00842317770649
+  },
+  {
+   "Seat_No": 158,
+   "Constituency": "Netrokona-2",
+   "Division": "Mymensingh",
+   "Actual": 53.79,
+   "Predicted": 60.06763252157603
+  },
+  {
+   "Seat_No": 159,
+   "Constituency": "Netrokona-3",
+   "Division": "Mymensingh",
+   "Actual": 56.67,
+   "Predicted": 59.78489944579271
+  },
+  {
+   "Seat_No": 160,
+   "Constituency": "Netrokona-4",
+   "Division": "Mymensingh",
+   "Actual": 56.6,
+   "Predicted": 61.81247896699578
+  },
+  {
+   "Seat_No": 161,
+   "Constituency": "Netrokona-5",
+   "Division": "Mymensingh",
+   "Actual": 58.21,
+   "Predicted": 57.76746233205203
+  },
+  {
+   "Seat_No": 162,
+   "Constituency": "Kishoreganj-1",
+   "Division": "Dhaka",
+   "Actual": 49.41,
+   "Predicted": 55.93493000354721
+  },
+  {
+   "Seat_No": 163,
+   "Constituency": "Kishoreganj-2",
+   "Division": "Dhaka",
+   "Actual": 52.58,
+   "Predicted": 55.401752985140035
+  },
+  {
+   "Seat_No": 164,
+   "Constituency": "Kishoreganj-3",
+   "Division": "Dhaka",
+   "Actual": 52.07,
+   "Predicted": 56.565882820961136
+  },
+  {
+   "Seat_No": 165,
+   "Constituency": "Kishoreganj-4",
+   "Division": "Dhaka",
+   "Actual": 50.2,
+   "Predicted": 58.22087092605313
+  },
+  {
+   "Seat_No": 166,
+   "Constituency": "Kishoreganj-5",
+   "Division": "Dhaka",
+   "Actual": 59.73,
+   "Predicted": 56.42305480141665
+  },
+  {
+   "Seat_No": 167,
+   "Constituency": "Kishoreganj-6",
+   "Division": "Dhaka",
+   "Actual": 57.03,
+   "Predicted": 54.23912130718703
+  },
+  {
+   "Seat_No": 168,
+   "Constituency": "Manikganj-1",
+   "Division": "Dhaka",
+   "Actual": 65.75,
+   "Predicted": 66.44309019325135
+  },
+  {
+   "Seat_No": 169,
+   "Constituency": "Manikganj-2",
+   "Division": "Dhaka",
+   "Actual": 57.79,
+   "Predicted": 59.7638043674201
+  },
+  {
+   "Seat_No": 170,
+   "Constituency": "Manikganj-3",
+   "Division": "Dhaka",
+   "Actual": 67.86,
+   "Predicted": 63.15832985914994
+  },
+  {
+   "Seat_No": 171,
+   "Constituency": "Munshiganj-1",
+   "Division": "Dhaka",
+   "Actual": 57.96,
+   "Predicted": 57.75719280245142
+  },
+  {
+   "Seat_No": 172,
+   "Constituency": "Munshiganj-2",
+   "Division": "Dhaka",
+   "Actual": 53.42,
+   "Predicted": 57.529814170415705
+  },
+  {
+   "Seat_No": 173,
+   "Constituency": "Munshiganj-3",
+   "Division": "Dhaka",
+   "Actual": 55.44,
+   "Predicted": 57.72492064545921
+  },
+  {
+   "Seat_No": 174,
+   "Constituency": "Dhaka-1",
+   "Division": "Dhaka",
+   "Actual": 55.99,
+   "Predicted": 58.645004124731464
+  },
+  {
+   "Seat_No": 175,
+   "Constituency": "Dhaka-2",
+   "Division": "Dhaka",
+   "Actual": 60.57,
+   "Predicted": 53.62478158137712
+  },
+  {
+   "Seat_No": 176,
+   "Constituency": "Dhaka-3",
+   "Division": "Dhaka",
+   "Actual": 53.78,
+   "Predicted": 51.0980505488397
+  },
+  {
+   "Seat_No": 177,
+   "Constituency": "Dhaka-4",
+   "Division": "Dhaka",
+   "Actual": 45.41,
+   "Predicted": 52.61115412795225
+  },
+  {
+   "Seat_No": 178,
+   "Constituency": "Dhaka-5",
+   "Division": "Dhaka",
+   "Actual": 48.75,
+   "Predicted": 50.23036067739232
+  },
+  {
+   "Seat_No": 179,
+   "Constituency": "Dhaka-6",
+   "Division": "Dhaka",
+   "Actual": 47.69,
+   "Predicted": 53.24928313818727
+  },
+  {
+   "Seat_No": 180,
+   "Constituency": "Dhaka-7",
+   "Division": "Dhaka",
+   "Actual": 48.16,
+   "Predicted": 49.9002910778252
+  },
+  {
+   "Seat_No": 181,
+   "Constituency": "Dhaka-8",
+   "Division": "Dhaka",
+   "Actual": 43.74,
+   "Predicted": 53.33722281961695
+  },
+  {
+   "Seat_No": 182,
+   "Constituency": "Dhaka-9",
+   "Division": "Dhaka",
+   "Actual": 47.23,
+   "Predicted": 53.3086312686851
+  },
+  {
+   "Seat_No": 183,
+   "Constituency": "Dhaka-10",
+   "Division": "Dhaka",
+   "Actual": 43.39,
+   "Predicted": 52.937995160886786
+  },
+  {
+   "Seat_No": 184,
+   "Constituency": "Dhaka-11",
+   "Division": "Dhaka",
+   "Actual": 44.72,
+   "Predicted": 52.96697488077475
+  },
+  {
+   "Seat_No": 185,
+   "Constituency": "Dhaka-12",
+   "Division": "Dhaka",
+   "Actual": 37.42,
+   "Predicted": 52.723154684696304
+  },
+  {
+   "Seat_No": 186,
+   "Constituency": "Dhaka-13",
+   "Division": "Dhaka",
+   "Actual": 44.51,
+   "Predicted": 52.3483147222903
+  },
+  {
+   "Seat_No": 187,
+   "Constituency": "Dhaka-14",
+   "Division": "Dhaka",
+   "Actual": 46.12,
+   "Predicted": 52.78884135136296
+  },
+  {
+   "Seat_No": 188,
+   "Constituency": "Dhaka-15",
+   "Division": "Dhaka",
+   "Actual": 44.0,
+   "Predicted": 52.9985810735852
+  },
+  {
+   "Seat_No": 189,
+   "Constituency": "Dhaka-16",
+   "Division": "Dhaka",
+   "Actual": 46.08,
+   "Predicted": 53.44475126966364
+  },
+  {
+   "Seat_No": 190,
+   "Constituency": "Dhaka-17",
+   "Division": "Dhaka",
+   "Actual": 44.3,
+   "Predicted": 52.295373732315355
+  },
+  {
+   "Seat_No": 191,
+   "Constituency": "Dhaka-18",
+   "Division": "Dhaka",
+   "Actual": 44.76,
+   "Predicted": 52.18549805562362
+  },
+  {
+   "Seat_No": 192,
+   "Constituency": "Dhaka-19",
+   "Division": "Dhaka",
+   "Actual": 45.6,
+   "Predicted": 52.382095492709034
+  },
+  {
+   "Seat_No": 193,
+   "Constituency": "Dhaka-20",
+   "Division": "Dhaka",
+   "Actual": 63.66,
+   "Predicted": 66.91504758959512
+  },
+  {
+   "Seat_No": 194,
+   "Constituency": "Gazipur-1",
+   "Division": "Dhaka",
+   "Actual": 53.02,
+   "Predicted": 54.662126757753455
+  },
+  {
+   "Seat_No": 195,
+   "Constituency": "Gazipur-2",
+   "Division": "Dhaka",
+   "Actual": 44.69,
+   "Predicted": 50.13555889514683
+  },
+  {
+   "Seat_No": 196,
+   "Constituency": "Gazipur-3",
+   "Division": "Dhaka",
+   "Actual": 57.64,
+   "Predicted": 56.48017439752224
+  },
+  {
+   "Seat_No": 197,
+   "Constituency": "Gazipur-4",
+   "Division": "Dhaka",
+   "Actual": 61.65,
+   "Predicted": 57.03923526677789
+  },
+  {
+   "Seat_No": 198,
+   "Constituency": "Gazipur-5",
+   "Division": "Dhaka",
+   "Actual": 64.83,
+   "Predicted": 64.20890644546012
+  },
+  {
+   "Seat_No": 199,
+   "Constituency": "Narsingdi-1",
+   "Division": "Dhaka",
+   "Actual": 58.37,
+   "Predicted": 58.50776240378568
+  },
+  {
+   "Seat_No": 200,
+   "Constituency": "Narsingdi-2",
+   "Division": "Dhaka",
+   "Actual": 60.96,
+   "Predicted": 59.28014401428827
+  },
+  {
+   "Seat_No": 201,
+   "Constituency": "Narsingdi-3",
+   "Division": "Dhaka",
+   "Actual": 60.08,
+   "Predicted": 56.47546989260615
+  },
+  {
+   "Seat_No": 202,
+   "Constituency": "Narsingdi-4",
+   "Division": "Dhaka",
+   "Actual": 60.46,
+   "Predicted": 57.529181056287435
+  },
+  {
+   "Seat_No": 203,
+   "Constituency": "Narsingdi-5",
+   "Division": "Dhaka",
+   "Actual": 51.07,
+   "Predicted": 54.917232990811065
+  },
+  {
+   "Seat_No": 204,
+   "Constituency": "Narayanganj-1",
+   "Division": "Dhaka",
+   "Actual": 63.96,
+   "Predicted": 54.888033974758066
+  },
+  {
+   "Seat_No": 205,
+   "Constituency": "Narayanganj-2",
+   "Division": "Dhaka",
+   "Actual": 65.07,
+   "Predicted": 55.854694138471224
+  },
+  {
+   "Seat_No": 206,
+   "Constituency": "Narayanganj-3",
+   "Division": "Dhaka",
+   "Actual": 57.41,
+   "Predicted": 50.97076217986937
+  },
+  {
+   "Seat_No": 207,
+   "Constituency": "Narayanganj-4",
+   "Division": "Dhaka",
+   "Actual": 49.76,
+   "Predicted": 49.12309284253889
+  },
+  {
+   "Seat_No": 208,
+   "Constituency": "Narayanganj-5",
+   "Division": "Dhaka",
+   "Actual": 56.51,
+   "Predicted": 52.09080892471456
+  },
+  {
+   "Seat_No": 209,
+   "Constituency": "Rajbari-1",
+   "Division": "Dhaka",
+   "Actual": 63.2,
+   "Predicted": 64.24409745274603
+  },
+  {
+   "Seat_No": 210,
+   "Constituency": "Rajbari-2",
+   "Division": "Dhaka",
+   "Actual": 64.89,
+   "Predicted": 64.25898611931524
+  },
+  {
+   "Seat_No": 211,
+   "Constituency": "Faridpur-1",
+   "Division": "Dhaka",
+   "Actual": 63.78,
+   "Predicted": 60.660760277378785
+  },
+  {
+   "Seat_No": 212,
+   "Constituency": "Faridpur-2",
+   "Division": "Dhaka",
+   "Actual": 65.9,
+   "Predicted": 57.030216207248074
+  },
+  {
+   "Seat_No": 213,
+   "Constituency": "Faridpur-3",
+   "Division": "Dhaka",
+   "Actual": 65.68,
+   "Predicted": 63.672001670633364
+  },
+  {
+   "Seat_No": 214,
+   "Constituency": "Faridpur-4",
+   "Division": "Dhaka",
+   "Actual": 56.57,
+   "Predicted": 58.90423758402927
+  },
+  {
+   "Seat_No": 215,
+   "Constituency": "Gopalganj-1",
+   "Division": "Dhaka",
+   "Actual": 49.67,
+   "Predicted": 57.430549008455586
+  },
+  {
+   "Seat_No": 216,
+   "Constituency": "Gopalganj-2",
+   "Division": "Dhaka",
+   "Actual": 39.83,
+   "Predicted": 59.185681596043786
+  },
+  {
+   "Seat_No": 217,
+   "Constituency": "Gopalganj-3",
+   "Division": "Dhaka",
+   "Actual": 44.2,
+   "Predicted": 61.20498445904034
+  },
+  {
+   "Seat_No": 218,
+   "Constituency": "Madaripur-1",
+   "Division": "Dhaka",
+   "Actual": 56.34,
+   "Predicted": 54.92341481127853
+  },
+  {
+   "Seat_No": 219,
+   "Constituency": "Madaripur-2",
+   "Division": "Dhaka",
+   "Actual": 44.05,
+   "Predicted": 56.06790966417612
+  },
+  {
+   "Seat_No": 220,
+   "Constituency": "Madaripur-3",
+   "Division": "Dhaka",
+   "Actual": 51.89,
+   "Predicted": 55.08471759133706
+  },
+  {
+   "Seat_No": 221,
+   "Constituency": "Shariatpur-1",
+   "Division": "Dhaka",
+   "Actual": 43.6,
+   "Predicted": 56.07491879388931
+  },
+  {
+   "Seat_No": 222,
+   "Constituency": "Shariatpur-2",
+   "Division": "Dhaka",
+   "Actual": 52.07,
+   "Predicted": 55.348836586075414
+  },
+  {
+   "Seat_No": 224,
+   "Constituency": "Sunamganj-1",
+   "Division": "Sylhet",
+   "Actual": 52.22,
+   "Predicted": 58.46359485732759
+  },
+  {
+   "Seat_No": 225,
+   "Constituency": "Sunamganj-2",
+   "Division": "Sylhet",
+   "Actual": 54.73,
+   "Predicted": 58.21891336459148
+  },
+  {
+   "Seat_No": 226,
+   "Constituency": "Sunamganj-3",
+   "Division": "Sylhet",
+   "Actual": 44.07,
+   "Predicted": 54.201569117429656
+  },
+  {
+   "Seat_No": 227,
+   "Constituency": "Sunamganj-4",
+   "Division": "Sylhet",
+   "Actual": 56.3,
+   "Predicted": 54.414131164994345
+  },
+  {
+   "Seat_No": 228,
+   "Constituency": "Sunamganj-5",
+   "Division": "Sylhet",
+   "Actual": 50.01,
+   "Predicted": 53.938939453711384
+  },
+  {
+   "Seat_No": 229,
+   "Constituency": "Sylhet-1",
+   "Division": "Sylhet",
+   "Actual": 47.81,
+   "Predicted": 57.57015112450312
+  },
+  {
+   "Seat_No": 230,
+   "Constituency": "Sylhet-2",
+   "Division": "Sylhet",
+   "Actual": 44.59,
+   "Predicted": 55.925625768284924
+  },
+  {
+   "Seat_No": 231,
+   "Constituency": "Sylhet-3",
+   "Division": "Sylhet",
+   "Actual": 49.2,
+   "Predicted": 55.65085921906365
+  },
+  {
+   "Seat_No": 232,
+   "Constituency": "Sylhet-4",
+   "Division": "Sylhet",
+   "Actual": 52.75,
+   "Predicted": 56.8811753404531
+  },
+  {
+   "Seat_No": 233,
+   "Constituency": "Sylhet-5",
+   "Division": "Sylhet",
+   "Actual": 49.33,
+   "Predicted": 54.01892237720443
+  },
+  {
+   "Seat_No": 234,
+   "Constituency": "Sylhet-6",
+   "Division": "Sylhet",
+   "Actual": 47.87,
+   "Predicted": 55.54214271203848
+  },
+  {
+   "Seat_No": 235,
+   "Constituency": "Moulvibazar-1",
+   "Division": "Sylhet",
+   "Actual": 57.47,
+   "Predicted": 55.83857840331953
+  },
+  {
+   "Seat_No": 236,
+   "Constituency": "Moulvibazar-2",
+   "Division": "Sylhet",
+   "Actual": 56.04,
+   "Predicted": 55.615531253921496
+  },
+  {
+   "Seat_No": 237,
+   "Constituency": "Moulvibazar-3",
+   "Division": "Sylhet",
+   "Actual": 50.71,
+   "Predicted": 56.048365070982406
+  },
+  {
+   "Seat_No": 238,
+   "Constituency": "Moulvibazar-4",
+   "Division": "Sylhet",
+   "Actual": 55.96,
+   "Predicted": 57.459447450434254
+  },
+  {
+   "Seat_No": 239,
+   "Constituency": "Habiganj-1",
+   "Division": "Sylhet",
+   "Actual": 46.08,
+   "Predicted": 54.517548612909835
+  },
+  {
+   "Seat_No": 240,
+   "Constituency": "Habiganj-2",
+   "Division": "Sylhet",
+   "Actual": 50.91,
+   "Predicted": 55.7744467669803
+  },
+  {
+   "Seat_No": 241,
+   "Constituency": "Habiganj-3",
+   "Division": "Sylhet",
+   "Actual": 51.12,
+   "Predicted": 55.1123758299038
+  },
+  {
+   "Seat_No": 242,
+   "Constituency": "Habiganj-4",
+   "Division": "Sylhet",
+   "Actual": 56.1,
+   "Predicted": 55.7535411964076
+  },
+  {
+   "Seat_No": 243,
+   "Constituency": "Brahmanbaria-1",
+   "Division": "Chattogram",
+   "Actual": 54.45,
+   "Predicted": 54.85113011572064
+  },
+  {
+   "Seat_No": 244,
+   "Constituency": "Brahmanbaria-2",
+   "Division": "Chattogram",
+   "Actual": 49.05,
+   "Predicted": 55.58343909252443
+  },
+  {
+   "Seat_No": 245,
+   "Constituency": "Brahmanbaria-3",
+   "Division": "Chattogram",
+   "Actual": 47.37,
+   "Predicted": 54.773231261127684
+  },
+  {
+   "Seat_No": 246,
+   "Constituency": "Brahmanbaria-4",
+   "Division": "Chattogram",
+   "Actual": 54.58,
+   "Predicted": 55.72721625035793
+  },
+  {
+   "Seat_No": 247,
+   "Constituency": "Brahmanbaria-5",
+   "Division": "Chattogram",
+   "Actual": 54.78,
+   "Predicted": 55.35876154253825
+  },
+  {
+   "Seat_No": 248,
+   "Constituency": "Brahmanbaria-6",
+   "Division": "Chattogram",
+   "Actual": 52.83,
+   "Predicted": 55.10752921067417
+  },
+  {
+   "Seat_No": 249,
+   "Constituency": "Cumilla-1",
+   "Division": "Chattogram",
+   "Actual": 57.01,
+   "Predicted": 54.227841070034586
+  },
+  {
+   "Seat_No": 250,
+   "Constituency": "Cumilla-2",
+   "Division": "Chattogram",
+   "Actual": 54.98,
+   "Predicted": 54.297489655843336
+  },
+  {
+   "Seat_No": 251,
+   "Constituency": "Cumilla-3",
+   "Division": "Chattogram",
+   "Actual": 56.59,
+   "Predicted": 54.57281916059202
+  },
+  {
+   "Seat_No": 252,
+   "Constituency": "Cumilla-4",
+   "Division": "Chattogram",
+   "Actual": 54.48,
+   "Predicted": 54.08752603607321
+  },
+  {
+   "Seat_No": 253,
+   "Constituency": "Cumilla-5",
+   "Division": "Chattogram",
+   "Actual": 56.88,
+   "Predicted": 54.1157704400016
+  },
+  {
+   "Seat_No": 254,
+   "Constituency": "Cumilla-6",
+   "Division": "Chattogram",
+   "Actual": 52.84,
+   "Predicted": 52.406874138846554
+  },
+  {
+   "Seat_No": 255,
+   "Constituency": "Cumilla-7",
+   "Division": "Chattogram",
+   "Actual": 56.54,
+   "Predicted": 54.663302265175105
+  },
+  {
+   "Seat_No": 256,
+   "Constituency": "Cumilla-8",
+   "Division": "Chattogram",
+   "Actual": 59.56,
+   "Predicted": 54.87046160681667
+  },
+  {
+   "Seat_No": 257,
+   "Constituency": "Cumilla-9",
+   "Division": "Chattogram",
+   "Actual": 65.01,
+   "Predicted": 54.037376459352025
+  },
+  {
+   "Seat_No": 258,
+   "Constituency": "Cumilla-10",
+   "Division": "Chattogram",
+   "Actual": 57.05,
+   "Predicted": 54.471057598766464
+  },
+  {
+   "Seat_No": 259,
+   "Constituency": "Cumilla-11",
+   "Division": "Chattogram",
+   "Actual": 54.14,
+   "Predicted": 54.2178382673969
+  },
+  {
+   "Seat_No": 260,
+   "Constituency": "Chandpur-1",
+   "Division": "Chattogram",
+   "Actual": 60.19,
+   "Predicted": 55.966645504871074
+  },
+  {
+   "Seat_No": 261,
+   "Constituency": "Chandpur-2",
+   "Division": "Chattogram",
+   "Actual": 50.18,
+   "Predicted": 57.3973650123763
+  },
+  {
+   "Seat_No": 262,
+   "Constituency": "Chandpur-3",
+   "Division": "Chattogram",
+   "Actual": 53.38,
+   "Predicted": 56.45727959648801
+  },
+  {
+   "Seat_No": 263,
+   "Constituency": "Chandpur-4",
+   "Division": "Chattogram",
+   "Actual": 55.49,
+   "Predicted": 56.91152049545772
+  },
+  {
+   "Seat_No": 264,
+   "Constituency": "Chandpur-5",
+   "Division": "Chattogram",
+   "Actual": 55.36,
+   "Predicted": 56.72002140198584
+  },
+  {
+   "Seat_No": 265,
+   "Constituency": "Feni-1",
+   "Division": "Chattogram",
+   "Actual": 56.41,
+   "Predicted": 55.68628731419326
+  },
+  {
+   "Seat_No": 266,
+   "Constituency": "Feni-2",
+   "Division": "Chattogram",
+   "Actual": 52.44,
+   "Predicted": 52.16999280709836
+  },
+  {
+   "Seat_No": 267,
+   "Constituency": "Feni-3",
+   "Division": "Chattogram",
+   "Actual": 55.67,
+   "Predicted": 55.76545691094799
+  },
+  {
+   "Seat_No": 268,
+   "Constituency": "Noakhali-1",
+   "Division": "Chattogram",
+   "Actual": 55.8,
+   "Predicted": 55.098333247380836
+  },
+  {
+   "Seat_No": 269,
+   "Constituency": "Noakhali-2",
+   "Division": "Chattogram",
+   "Actual": 57.79,
+   "Predicted": 55.349260774661055
+  },
+  {
+   "Seat_No": 270,
+   "Constituency": "Noakhali-3",
+   "Division": "Chattogram",
+   "Actual": 55.46,
+   "Predicted": 55.748522205826724
+  },
+  {
+   "Seat_No": 271,
+   "Constituency": "Noakhali-4",
+   "Division": "Chattogram",
+   "Actual": 56.93,
+   "Predicted": 54.9318890518638
+  },
+  {
+   "Seat_No": 272,
+   "Constituency": "Noakhali-5",
+   "Division": "Chattogram",
+   "Actual": 57.83,
+   "Predicted": 53.37599034934282
+  },
+  {
+   "Seat_No": 273,
+   "Constituency": "Noakhali-6",
+   "Division": "Chattogram",
+   "Actual": 51.4,
+   "Predicted": 58.94581055159936
+  },
+  {
+   "Seat_No": 274,
+   "Constituency": "Lakshmipur-1",
+   "Division": "Chattogram",
+   "Actual": 57.93,
+   "Predicted": 54.74288002402497
+  },
+  {
+   "Seat_No": 275,
+   "Constituency": "Lakshmipur-2",
+   "Division": "Chattogram",
+   "Actual": 60.17,
+   "Predicted": 54.8993152689002
+  },
+  {
+   "Seat_No": 276,
+   "Constituency": "Lakshmipur-3",
+   "Division": "Chattogram",
+   "Actual": 61.29,
+   "Predicted": 54.56619385191377
+  },
+  {
+   "Seat_No": 277,
+   "Constituency": "Lakshmipur-4",
+   "Division": "Chattogram",
+   "Actual": 57.63,
+   "Predicted": 56.696554436404334
+  },
+  {
+   "Seat_No": 278,
+   "Constituency": "Chattogram-1",
+   "Division": "Chattogram",
+   "Actual": 57.96,
+   "Predicted": 56.93398023139441
+  },
+  {
+   "Seat_No": 279,
+   "Constituency": "Chattogram-2",
+   "Division": "Chattogram",
+   "Actual": 46.84,
+   "Predicted": 55.69061997267328
+  },
+  {
+   "Seat_No": 280,
+   "Constituency": "Chattogram-3",
+   "Division": "Chattogram",
+   "Actual": 46.43,
+   "Predicted": 55.90098539899705
+  },
+  {
+   "Seat_No": 281,
+   "Constituency": "Chattogram-4",
+   "Division": "Chattogram",
+   "Actual": 56.24,
+   "Predicted": 59.859330750716836
+  },
+  {
+   "Seat_No": 282,
+   "Constituency": "Chattogram-5",
+   "Division": "Chattogram",
+   "Actual": 43.56,
+   "Predicted": 56.44008070870502
+  },
+  {
+   "Seat_No": 283,
+   "Constituency": "Chattogram-6",
+   "Division": "Chattogram",
+   "Actual": 49.05,
+   "Predicted": 57.148912931278645
+  },
+  {
+   "Seat_No": 284,
+   "Constituency": "Chattogram-7",
+   "Division": "Chattogram",
+   "Actual": 56.29,
+   "Predicted": 55.95017910745183
+  },
+  {
+   "Seat_No": 285,
+   "Constituency": "Chattogram-8",
+   "Division": "Chattogram",
+   "Actual": 47.04,
+   "Predicted": 54.17993500311998
+  },
+  {
+   "Seat_No": 286,
+   "Constituency": "Chattogram-9",
+   "Division": "Chattogram",
+   "Actual": 42.02,
+   "Predicted": 49.33659744729345
+  },
+  {
+   "Seat_No": 287,
+   "Constituency": "Chattogram-10",
+   "Division": "Chattogram",
+   "Actual": 43.49,
+   "Predicted": 51.68508407379393
+  },
+  {
+   "Seat_No": 288,
+   "Constituency": "Chattogram-11",
+   "Division": "Chattogram",
+   "Actual": 41.74,
+   "Predicted": 46.91673651705277
+  },
+  {
+   "Seat_No": 289,
+   "Constituency": "Chattogram-12",
+   "Division": "Chattogram",
+   "Actual": 54.86,
+   "Predicted": 58.55101620588409
+  },
+  {
+   "Seat_No": 290,
+   "Constituency": "Chattogram-13",
+   "Division": "Chattogram",
+   "Actual": 55.92,
+   "Predicted": 58.97915751714374
+  },
+  {
+   "Seat_No": 291,
+   "Constituency": "Chattogram-14",
+   "Division": "Chattogram",
+   "Actual": 59.42,
+   "Predicted": 56.009390428783256
+  },
+  {
+   "Seat_No": 292,
+   "Constituency": "Chattogram-15",
+   "Division": "Chattogram",
+   "Actual": 63.33,
+   "Predicted": 55.7323897285131
+  },
+  {
+   "Seat_No": 293,
+   "Constituency": "Chattogram-16",
+   "Division": "Chattogram",
+   "Actual": 58.77,
+   "Predicted": 59.37292104254322
+  },
+  {
+   "Seat_No": 294,
+   "Constituency": "Cox's Bazar-1",
+   "Division": "Chattogram",
+   "Actual": 67.06,
+   "Predicted": 54.67392127088627
+  },
+  {
+   "Seat_No": 295,
+   "Constituency": "Cox's Bazar-2",
+   "Division": "Chattogram",
+   "Actual": 60.0,
+   "Predicted": 55.46898721083998
+  },
+  {
+   "Seat_No": 296,
+   "Constituency": "Cox's Bazar-3",
+   "Division": "Chattogram",
+   "Actual": 65.31,
+   "Predicted": 53.81130579063425
+  },
+  {
+   "Seat_No": 297,
+   "Constituency": "Cox's Bazar-4",
+   "Division": "Chattogram",
+   "Actual": 67.94,
+   "Predicted": 54.51754830277171
+  },
+  {
+   "Seat_No": 298,
+   "Constituency": "Khagrachari",
+   "Division": "Chattogram",
+   "Actual": 62.0,
+   "Predicted": 60.32769987495697
+  },
+  {
+   "Seat_No": 299,
+   "Constituency": "Rangamati",
+   "Division": "Chattogram",
+   "Actual": 53.81,
+   "Predicted": 60.23558076098558
+  },
+  {
+   "Seat_No": 300,
+   "Constituency": "Bandarban",
+   "Division": "Chattogram",
+   "Actual": 57.35,
+   "Predicted": 58.79506470068891
+  }
+ ]
+}

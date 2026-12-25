@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bangladesh Election 2026: Votes, Census and Referendum. Project Report</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<section class="cover">
+  <p class="kind">Project report</p>
+  <p class="title">Bangladesh Election 2026: Votes, Census and Referendum</p>
+  <p class="subtitle">A seat-by-seat analysis with Apache Spark and an interactive dashboard</p>
+  <img src="figures/map_winners.png" alt="Map of the 300 seats coloured by winning alliance">
+  <p class="author">Sunzid Ashraf Mahi</p>
+  <p class="date">December 2026</p>
+  <p class="links">Dashboard: <a href="https://bangladesh-election-2026.streamlit.app">bangladesh-election-2026.streamlit.app</a><br>
+  Code: <a href="https://github.com/SunzidAshraf/bangladesh-election-2026">github.com/SunzidAshraf/bangladesh-election-2026</a></p>
+</section>
+
+<section class="summary">
+<p class="front">Summary</p>
+<p>On 12 February 2026 Bangladesh elected its 13th parliament and voted in a referendum on the same day. This project asks one main question: <b>how much of what happened in each seat can be explained by the kind of place it is?</b> It joins three things for all 300 seats: the votes, the 2022 census and, where available, the referendum result.</p>
+<p>Much of the work went into the data. The candidate votes were checked against 298 signed result sheets from the Election Commission, which corrected the winner in 16 seats. The census figures were calculated again for all 300 seats. The analysis was then done with Apache Spark in five notebooks, and the results are shown in a public dashboard.</p>
+<table class="key">
+<tr><td class="big">64%</td><td><b>Turnout follows the census.</b> In districts the model had never seen, census figures explained 64% of the differences in turnout between seats. Turnout was lower where more people are young and more people use the internet.</td></tr>
+<tr><td class="big">10%</td><td><b>The party vote mostly does not.</b> The same census figures explained only about 10% of the differences in the vote share of Jamaat-e-Islami and its allies.</td></tr>
+<tr><td class="big">78%</td><td><b>Predicting the winner is only slightly better than guessing.</b> The model was right in 78% of seats. Always answering &ldquo;BNP&rdquo; is right in 74%.</td></tr>
+<tr><td class="big">&minus;0.39</td><td><b>The referendum followed the party vote, moderately.</b> The No vote was lower where the Jamaat side was stronger (correlation &minus;0.39, 186 seats).</td></tr>
+<tr><td class="big">2 of 3</td><td><b>Two of the three earlier ideas did not hold up as first stated.</b> Border districts showed no clear lean to Jamaat, and the &ldquo;poorest and richest seats&rdquo; pattern is weak and appears only in the richest seats. The third, about young people without internet, is a weak link that comes from internet use, not age.</td></tr>
+</table>
+<p>These are patterns between <i>seats</i>. They do not show how any group of <i>people</i> voted, or why.</p>
+</section>
+
+<section class="toc"><p class="front">Contents</p><!--TOC--></section>
+
+<h1>Introduction</h1>
+<h2>Background</h2>
+<p>Bangladesh&rsquo;s parliament has 300 directly elected seats. In each seat, the candidate with the most votes wins, even without reaching half. This is called <b>first past the post</b>. On 12 February 2026 voters chose these members of parliament. On the same day they also answered Yes or No in a referendum on the constitutional reforms of the July Charter. One seat, Sherpur-3, voted later, on 9 April 2026.</p>
+<p>Two alliances took nearly all the seats. This report uses short names for them:</p>
+<table>
+<tr><th>Name used here</th><th>Who is in it</th><th class="n">Seats won</th></tr>
+<tr><td><b>BNP side</b></td><td>Bangladesh Nationalist Party (BNP) and its allies, such as Gono Odhikar Parishad and Ganosanhati Andolan</td><td class="n">215</td></tr>
+<tr><td><b>Jamaat side</b></td><td>Bangladesh Jamaat-e-Islami, the National Citizen Party (NCP) and their allies, such as Bangladesh Khelafat Majlish</td><td class="n">77</td></tr>
+<tr><td><b>Others</b></td><td>Independents and parties outside both alliances. Islami Andolan Bangladesh is here because it left the Jamaat-led alliance in January 2026</td><td class="n">8</td></tr>
+</table>
+
+<h2>The questions</h2>
+<ol>
+<li>Which kinds of seats had high or low turnout?</li>
+<li>Can census figures predict turnout, the party vote and the winner in places the model has not seen?</li>
+<li>Do seats fall into natural groups, and did those groups vote differently?</li>
+<li>Do three popular ideas about this election hold up on corrected data?</li>
+<li>Did the referendum vote follow the party vote?</li>
+</ol>
+
+<h2>Where this project comes from</h2>
+<p>The first version was a team project for the course CSE488 (Big Data Analytics) at East West University, by Md. Sadik Shahriar, Sunzid Ashraf Mahi and Abdullah Saleh Mahmud. The three original hypotheses come from that version, which Sadik Shahriar published on GitHub [6].</p>
+<p>This version was made afterwards by Sunzid alone. The votes were checked again, the census was recalculated, and the analysis was rewritten with stricter tests. Some earlier conclusions changed as a result. Section 13.2 lists each change.</p>
+
+<h2>What the project does not do</h2>
+<ul>
+<li>It does not predict future elections. It covers one election.</li>
+<li>It does not say why people voted as they did. The data describes places, not voters.</li>
+<li>It does not judge any party or the fairness of the election.</li>
+</ul>
+
+<h1>Objectives</h1>
+<ol>
+<li><b>Get the data right.</b> Check every seat&rsquo;s votes against an official source and say clearly what could not be checked.</li>
+<li><b>Join different sources.</b> Match census areas, which follow local government, to election seats, which do not.</li>
+<li><b>Use Apache Spark</b> for the main steps: joining tables, correlation, regression, classification and clustering.</li>
+<li><b>Test fairly.</b> Score every model on places it has not seen, and compare it with a simple guess.</li>
+<li><b>Make the results easy to explore</b> in a public dashboard, with the code open for anyone to check.</li>
+</ol>
+
+<h1 class="run">Words to know</h1>
+<p>These words appear on almost every page. Statistical words are explained in Section 7, just before they are needed, and all of them are collected in Appendix D.</p>
+<table>
+<tr><th>Word</th><th>Meaning</th></tr>
+<tr><td><b>Seat</b> (constituency)</td><td>One of the 300 areas that elects one member of parliament. Every row of the main table is one seat.</td></tr>
+<tr><td><b>Division, district, upazila</b></td><td>Local government areas, from large to small. There are 8 divisions and 64 districts. An upazila is a sub-district, made up of unions. Cities are divided into wards.</td></tr>
+<tr><td><b>Turnout</b></td><td>Votes cast as a share of registered voters. Votes cast means valid votes plus rejected votes.</td></tr>
+<tr><td><b>Vote share</b></td><td>A candidate&rsquo;s or alliance&rsquo;s votes as a share of all candidate votes in the seat.</td></tr>
+<tr><td><b>Margin</b></td><td>The gap between the winner and the runner-up, in votes or in percentage points.</td></tr>
+<tr><td><b>Point</b> (percentage point)</td><td>The plain difference between two percentages. From 50% to 55% is 5 points.</td></tr>
+<tr><td><b>Pucca, semi-pucca, kancha, jhupri</b></td><td>Types of housing: brick, partly brick, made of earth or similar materials, and shacks. Brick homes stand in for wealth here, because the data has no incomes.</td></tr>
+<tr><td><b>Referendum</b></td><td>The Yes or No vote held on the same day as the election.</td></tr>
+</table>
+
+<h1>Data sources</h1>
+<table>
+<tr><th>Data</th><th>Source</th><th>What it covers</th></tr>
+<tr><td>Votes, turnout, polling centres</td><td>Election Commission results portal [1]</td><td>298 signed result sheets, marked preliminary; 42,776 polling centres</td></tr>
+<tr><td>Older candidate list and referendum counts</td><td>First version of the project, which lists the Election Commission portal and Dhaka Tribune&rsquo;s election pages [2]</td><td>Referendum figures that can be used for 186 of 300 seats</td></tr>
+<tr><td>Census</td><td>Bangladesh Bureau of Statistics, Population and Housing Census 2022 [3]</td><td>One Excel workbook for each of the 64 districts; 165.2 million people</td></tr>
+<tr><td>Which unions and wards are in each seat</td><td>Wikipedia&rsquo;s list of constituencies [4], corrected with the polling-centre list</td><td>All 300 seats</td></tr>
+<tr><td>Map boundaries</td><td>Bangladesh Bureau of Statistics through OCHA, HDX [5]</td><td>507 upazilas and cities</td></tr>
+</table>
+<p>After cleaning, these become a few small tables:</p>
+<table>
+<tr><th>Table</th><th class="n">Rows</th><th>One row is</th></tr>
+<tr><td><code>candidates.csv</code></td><td class="n">2,031</td><td>one candidate in one seat, with party and votes</td></tr>
+<tr><td><code>seats.csv</code></td><td class="n">300</td><td>one seat, with winner, runner-up, margin, turnout and how its votes were checked</td></tr>
+<tr><td><code>census.csv</code></td><td class="n">300</td><td>one seat, with its census figures</td></tr>
+<tr><td><code>referendum.csv</code></td><td class="n">186</td><td>one seat, with its Yes and No votes</td></tr>
+<tr><td><code>seat_table.csv</code></td><td class="n">300</td><td>one seat, with everything above joined together (41 columns)</td></tr>
+</table>
+<div class="note"><b>Is this &ldquo;big data&rdquo;?</b> The final tables are small, and an ordinary program could handle them. Spark was the tool of the original course. It is used here because the same code would also run on much larger data, such as results from all 42,776 polling centres. The report does not claim that the size of this data needs Spark.</div>
+
+<h1>Data engineering</h1>
+<p>Data engineering means turning raw files into tables that can be trusted. In this project it changed the conclusions more than any choice of model did.</p>
+
+<h2>Votes: checked against the signed sheets</h2>
+<p><b>The problem.</b> The first dataset had been collected from web pages. In some seats the candidate list had been copied from a neighbouring seat, so the wrong person appeared as the winner. In others, votes were missing or swapped.</p>
+<p><b>What was done.</b></p>
+<ol>
+<li>The Election Commission publishes a scanned, signed result sheet for each seat. 298 of them were downloaded.</li>
+<li>Each candidate&rsquo;s votes and party were read from the sheet, with the help of an AI assistant (Claude), because the sheets are scans in Bangla.</li>
+<li>For every seat, the candidates&rsquo; votes were added up and compared with the official total of valid votes. A single misread number would make the sums differ.</li>
+</ol>
+<!--TABLE:checks-->
+<p>So 295 sheets add up exactly to the official totals. The other three sheets are Jashore-1, which lacks one polling centre, and Tangail-7 and Narayanganj-2, which fall 1% to 2% short on the sheet itself.</p>
+<div class="note"><b>Why an exact sum is strong evidence.</b> If a sheet has eight candidates and one number is misread, the sum will be wrong. Two mistakes could cancel out exactly, but that is very unlikely. A sum check would not notice two candidates&rsquo; votes being swapped, which is why the names were also read from the sheet.</div>
+<p><b>What changed.</b> The winner was wrong or missing in 16 seats. In six of them the winning party changed too (shown in bold).</p>
+<!--TABLE:winners-->
+<p class="cap"><b>Table 1.</b> The 16 seats whose winner was corrected. J = Jamaat-e-Islami.</p>
+
+<h2>Census: recalculated for every seat</h2>
+<p><b>The problem.</b> The census reports figures for upazilas, unions and wards, not for election seats. The first dataset lacked 31 seats and used Satkhira&rsquo;s figures for Kushtia-1, because the downloaded Kushtia file was a copy of Satkhira&rsquo;s. It also averaged areas without regard to their size and estimated some missing figures from similar seats.</p>
+<p><b>What was done.</b></p>
+<ol>
+<li><b>List the parts of each seat.</b> Most seats are made of whole upazilas. In 29 upazilas and cities that are shared by several seats, only the seat&rsquo;s own unions or wards are used.</li>
+<li><b>Add up counts,</b> such as people or homes.</li>
+<li><b>Weight percentages by size.</b> A percentage from a large area counts for more than one from a small area.</li>
+</ol>
+<div class="example"><b>Example: why weighting matters.</b> A seat has two upazilas. In one, 20% of 300,000 people use the internet. In the other, 50% of 100,000 people do. The plain average is (20 + 50) &divide; 2 = <b>35%</b>. The right answer counts people: (60,000 + 50,000) &divide; 400,000 = <b>27.5%</b>.</div>
+<p><b>How it was checked.</b> In all 64 districts, the seats add up to the exact number of men and women in the census. If a union had been forgotten or counted twice, this check would fail.</p>
+<p><b>What stays blank.</b> Eleven districts have no figures for children in organised learning, sanitation and financial accounts, so these three measures are blank in 59 seats. Housing is blank in Barguna-1 and Barguna-2, because the housing table in that file contains job figures. The nine measures used by the models do not include the three with many blanks.</p>
+
+<h2>Referendum: kept, but incomplete</h2>
+<p>No public list of the referendum result for all 300 seats was found. The project uses the 186 seats it has. Five rows were removed: one was empty and four were unfinished counts, with far fewer referendum votes than votes cast in the same seat. Dhaka-1 had been given Dhaka-13&rsquo;s figures.</p>
+<p>In these 186 seats the Yes vote was 67.1%. The final national result in the Election Commission&rsquo;s gazette was 68.3% Yes (47,225,980 Yes and 21,960,231 No). The two are close, but the coverage is uneven: Rangpur division has no seats, Sylhet has 3 and Rajshahi has 7. The findings about the referendum apply to these 186 seats only.</p>
+
+<h2>Missing values</h2>
+<p>The first version filled gaps with typical values or with estimates from similar seats. That makes seats look more alike than they really are. Here, a missing value <b>stays blank</b> in the tables. The models need a number in every cell, so they fill a gap with the middle value of the training seats only, and only while training. This affects just one measure used by the models: brick homes, in two seats.</p>
+
+<h2>The map</h2>
+<p>The dashboard needs an outline for each seat. For 229 seats the outline is made of whole upazilas or cities, so it is an official one, slightly simplified. The other 71 seats share an upazila or city with another seat, and no dividing lines with an open licence were found. Those areas are split half-way between the seats&rsquo; rough centre points. <b>These straight lines are a sketch, not real boundaries.</b> The map is only for display. No number in this report depends on it.</p>
+
+<h2 class="new">One seat from start to finish: Dhaka-12</h2>
+<p>This example follows a single seat through every step.</p>
+<table>
+<tr><th>Step</th><th>What happens to Dhaka-12</th></tr>
+<tr><td>1. Old data</td><td>Showed Saiful Haque (Revolutionary Workers Party) as the winner, with 30,963 votes. The real winner was listed with only 9,741 votes.</td></tr>
+<tr><td>2. Signed sheet</td><td>15 candidates. Md. Saiful Alam (Jamaat-e-Islami) has 53,773 votes, Saiful Haque 30,963 and Saiful Alam Nirab (independent) 29,869.</td></tr>
+<tr><td>3. Sum check</td><td>All candidates add up to 122,268, exactly the official number of valid votes.</td></tr>
+<tr><td>4. Results</td><td>Margin: (53,773 &minus; 30,963) &divide; 122,268 = 18.7 points. The winner had 44.0% of the votes. Turnout was 37.4%, the lowest of all seats.</td></tr>
+<tr><td>5. Alliances</td><td>BNP side 26.7%, Jamaat side 44.0%, others 29.3%.</td></tr>
+<tr><td>6. Census</td><td>44.6% aged 15 to 29, 79.8% brick homes, 62.8% use the internet, 96.9% cook with clean fuel.</td></tr>
+<tr><td>7. Kind of seat</td><td>The grouping step puts it with the 37 urban seats.</td></tr>
+<tr><td>8. Turnout model</td><td>Predicts 52.7% from the census alone. The real figure is 15 points lower: one of the model&rsquo;s largest misses.</td></tr>
+</table>
+
+<h1>System design</h1>
+<h2>How the parts fit together</h2>
+<div class="flow">
+  <div class="row three"><div><b>Signed result sheets</b><span>298 scans</span></div><div><b>Census workbooks</b><span>64 districts</span></div><div><b>Referendum counts</b><span>186 usable seats</span></div></div>
+  <div class="arrow">&darr;</div>
+  <div class="row"><div><b>Cleaning in Python</b><span>read, correct, add up and check: <code>corrected-votes</code>, <code>census-fix</code>, <code>prepare_data.py</code></span></div></div>
+  <div class="arrow">&darr;</div>
+  <div class="row"><div class="strong"><b>Notebook 1, Spark SQL</b><span>one table with 300 seats and 41 columns</span></div></div>
+  <div class="arrow">&darr;</div>
+  <div class="row four"><div><b>Notebook 2</b><span>correlations</span></div><div><b>Notebook 3</b><span>regression and classification</span></div><div><b>Notebook 4</b><span>hypotheses</span></div><div><b>Notebook 5</b><span>groups of seats</span></div></div>
+  <div class="arrow">&darr;</div>
+  <div class="row"><div><b>Dashboard</b><span>Streamlit app, public on the web</span></div></div>
+</div>
+<p class="cap"><b>Figure 1.</b> The path from raw files to the dashboard.</p>
+
+<h2>Tools, and why each was used</h2>
+<table>
+<tr><th>Tool</th><th>Used for</th><th>Why</th></tr>
+<tr><td>Apache Spark 4.3 (PySpark)</td><td>Joining tables, correlation, all models, K-means</td><td>Runs the same code on one computer or many</td></tr>
+<tr><td>pandas and NumPy</td><td>Cleaning, intervals and shuffle tests</td><td>Fast and simple for small tables</td></tr>
+<tr><td>Matplotlib</td><td>Charts in the notebooks and this report</td><td>Fixed images that anyone can rebuild</td></tr>
+<tr><td>GeoPandas and Shapely</td><td>Drawing the seat map</td><td>Made for working with map shapes</td></tr>
+<tr><td>Streamlit and Altair</td><td>The dashboard and its charts</td><td>A web app written only in Python</td></tr>
+<tr><td>Leaflet</td><td>The clickable map</td><td>Light, free and works on phones</td></tr>
+</table>
+
+<h2>What Spark does here</h2>
+<p>Spark splits work into tasks and can spread them over many machines. Here it runs on one computer with four workers. Three of its parts are used:</p>
+<ul>
+<li><b>DataFrames and Spark SQL</b> hold the tables. Notebook 1 uses a <i>window</i> to rank the candidates inside each seat, then a <i>group by</i> to get one row per seat, then <i>joins</i> to add the census and referendum.</li>
+<li><b>MLlib pipelines</b> chain the steps of a model: fill gaps, scale the numbers, then train. Because the steps are one unit, everything is learned from the training seats only.</li>
+<li><b>MLlib models</b>: linear regression, logistic regression, random forests, K-means and PCA.</li>
+</ul>
+<p>This is how the winner of each seat is found:</p>
+<pre>by_votes = Window.partitionBy("Seat_No").orderBy(F.desc("Votes"))
+ranked = candidates.withColumn("Place", F.row_number().over(by_votes))
+results = ranked.groupBy("Seat_No").agg(
+    F.max(F.when(F.col("Place") == 1, F.col("Candidate_Name"))).alias("Winner"), ...)</pre>
+<p>In words: put each seat&rsquo;s candidates in order of votes, number them 1, 2, 3 and so on, then keep the name of number 1.</p>
+
+<h1>The statistics, in plain words</h1>
+<p>This section explains every method used later. If you know statistics already, skip to Section 8.</p>
+
+<h2>Correlation (r)</h2>
+<p>Correlation measures how closely two numbers move together across seats. It runs from &minus;1 to +1.</p>
+<ul>
+<li><b>+1:</b> when one is higher, the other is always higher, in a perfect line.</li>
+<li><b>0:</b> no straight-line link.</li>
+<li><b>&minus;1:</b> when one is higher, the other is always lower.</li>
+</ul>
+<figure><img src="figures/reading_correlation.png" alt="Two scatter charts: turnout falls as the share of young people rises; turnout shows no link with electricity"><figcaption><b>Figure 2.</b> Each dot is a seat. Left: a fairly strong negative correlation. Right: none.</figcaption></figure>
+<p>In social data, about 0.1 is weak, 0.3 is moderate and 0.5 or more is strong. These are rough guides, not rules. A correlation never proves that one thing causes the other.</p>
+
+<h2>R&sup2;: how much a model explains</h2>
+<p>Suppose you must guess the turnout of every seat. With no information, the best single guess is the average, about 60%. R&sup2; says how much of that guess&rsquo;s error a model removes. <b>0</b> means no better than the average. <b>1</b> means perfect. An R&sup2; of 0.64 means that 64% of the differences between seats are explained. On hidden seats R&sup2; can fall below 0, which means the model is worse than the average.</p>
+
+<h2>Typical error</h2>
+<p>The average size of the misses, in points. A typical error of 4.4 means the prediction is usually about 4 points too high or too low. This is also called the mean absolute error (MAE). The similar RMSE gives extra weight to large misses.</p>
+
+<h2>Hidden seats and whole districts</h2>
+<p>A model can memorise the seats it was trained on, so its score on those seats means little. The honest test is on seats it has not seen. This project uses <b>five-fold cross-validation</b>: the seats are split into five parts, the model trains on four and predicts the fifth, and this repeats until every seat has been predicted once.</p>
+<p>There is one more trap. Seats in the same district are alike. If Cumilla-1 is hidden but Cumilla-2 is in the training data, the model has nearly seen the answer. So the main scores hide <b>whole districts</b> at a time.</p>
+<div class="folds">
+  <div><b>Random seats: easier</b><p class="cells"><i></i><i class="h"></i><i></i><i></i><i></i><i class="h"></i></p><p class="cells"><i></i><i></i><i class="h"></i><i></i><i></i><i></i></p><p class="cells"><i class="h"></i><i></i><i></i><i></i><i class="h"></i><i></i></p><span>Hidden seats have neighbours in the training data.</span></div>
+  <div><b>Whole districts: fairer</b><p class="cells"><i></i><i></i><i></i><i></i><i></i><i></i></p><p class="cells"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i></p><p class="cells"><i></i><i></i><i></i><i></i><i></i><i></i></p><span>A hidden district is completely new to the model.</span></div>
+</div>
+<p class="cap"><b>Figure 3.</b> Each row is a district and each square is a seat. Orange seats are hidden from the model.</p>
+
+<h2>95% interval</h2>
+<p>Any number calculated from 300 seats could have come out a little differently. The 95% interval shows a range of values that fit the data. A narrow interval means a precise result. If the interval for a difference includes 0, the data does not show clearly that there is any difference.</p>
+<p>The intervals come from the <b>bootstrap</b>: pick 64 districts at random, allowing repeats, calculate the number again, and do this 2,000 times (fewer in some charts). The middle 95% of the answers is the interval. Districts are picked, not seats, because neighbouring seats are not separate pieces of evidence.</p>
+
+<h2>p-value</h2>
+<p>The p-value asks: if there were no real link, how often would a pattern this large appear by luck? A small value, usually under 0.05, means luck is an unlikely explanation. It does <b>not</b> say how large or how important the pattern is.</p>
+<p>For the border question the p-value comes from a <b>shuffle test</b>. The &ldquo;border&rdquo; labels are dealt out to districts at random 5,000 times. If random labels often give a gap as large as the real one, the real gap is not convincing.</p>
+
+<h2>Testing many things at once</h2>
+<p>If you test 27 pairs, one or two will look significant by luck alone. The <b>Benjamini&ndash;Hochberg</b> adjustment makes each test stricter to allow for this. The correlation section uses adjusted p-values.</p>
+
+<h2>Inside divisions</h2>
+<p>Khulna and Rajshahi had high turnout, Sylhet and Dhaka had low turnout. Divisions also differ in many other ways. A link across the country may only reflect these regional differences. So each link is measured a second time after subtracting each division&rsquo;s average. This compares a seat only with others in its own division. <b>A link that survives this is more convincing.</b></p>
+
+<h1>First look at the results</h1>
+<h2>Who won</h2>
+<figure class="mid"><img src="figures/map_winners.png" alt="Map of the winning alliance in each seat"><figcaption><b>Figure 4.</b> Winning alliance in each seat. Shariatpur-3 is included here, but its result could not be verified.</figcaption></figure>
+<!--TABLE:parties-->
+<p>In total, 76.9 million of 127.7 million registered voters voted: a national turnout of <b>60.2%</b>.</p>
+
+<h2>Votes and seats are not the same</h2>
+<figure><img src="figures/votes_and_seats.png" alt="Bar chart of vote share and seat share for each party"><figcaption><b>Figure 5.</b> Share of votes and share of seats.</figcaption></figure>
+<p>BNP won half of the votes but 71% of the seats. This is normal under first past the post: a party that comes first in many seats gets more seats than its share of votes. The winner had less than half of the votes in 97 seats, and in 59 seats the margin was under 5 points. The closest was Madaripur-1, decided by 385 votes.</p>
+<p>This is why the project studies <b>vote share</b> as well as winners. A seat won with 50.1% and one won with 80% count the same on a map of winners, but they are very different places.</p>
+
+<h2>Turnout and regions</h2>
+<!--TABLE:divisions-->
+<p class="cap"><b>Table 2.</b> Averages over the seats in each division, without Shariatpur-3. The last three columns count seats.</p>
+<p>Two regional patterns stand out. Turnout was about 70% in Khulna, Rajshahi and Rangpur, all in the west and north, and close to 50% in Sylhet. The Jamaat side was strongest in Khulna and Rangpur, where it had more votes than the BNP side on average.</p>
+<figure><img src="figures/maps_turnout_kinds.png" alt="Two maps: turnout by seat, and three kinds of seats"><figcaption><b>Figure 6.</b> Left: turnout, darker where higher. Right: the three kinds of seats found in Section 11.</figcaption></figure>
+<div class="keep">
+<p>Turnout ranged from 37% in Dhaka-12 to 78% in Chuadanga-2. Figure 7 shows how the three outcomes are spread. The No vote is mostly between 20% and 45%, with a small group of seats far to the right, above 50%.</p>
+<figure><img src="../../analysis/output/figures/outcomes.png" alt="Three histograms: turnout, Jamaat-side share and No vote"><figcaption><b>Figure 7.</b> How the three outcomes are spread. The black line is the middle seat (the median).</figcaption></figure>
+</div>
+
+<h1>Correlation analysis</h1>
+<h2>Method</h2>
+<p>Three outcomes (turnout, the Jamaat-side vote share and the No vote) were each compared with nine census measures. That makes 27 pairs. A link is said to <b>hold up</b> only if it passes three tests:</p>
+<ol>
+<li>it is significant across the country, after adjusting for 27 tests;</li>
+<li>it is also significant inside divisions;</li>
+<li>it points the same way both times.</li>
+</ol>
+<p>Spark&rsquo;s <code>Correlation</code> function calculates the matrix in Figure 9. The intervals and p-values resample whole districts.</p>
+<h2>Results</h2>
+<p>Only four of the 27 pairs hold up:</p>
+<!--TABLE:holds-->
+<figure><img src="../../analysis/output/figures/correlations.png" alt="Chart of all 27 correlations with intervals"><figcaption><b>Figure 8.</b> All 27 correlations. Dots are the estimates and lines are the 95% intervals. A line that crosses 0 means the link is not clear. Appendix B has the numbers.</figcaption></figure>
+<p><b>Turnout</b> was lower where more people are aged 15 to 29, use the internet or cook with clean fuel.</p>
+<p><b>The Jamaat-side share</b> has no link that passes all the tests. The share of people aged 15 to 19 looked important across the country (r = &minus;0.24), but inside divisions the link disappears (r = 0.04). It was a difference between regions, not between places in the same region.</p>
+<p><b>The No vote</b> was lower where more homes have electricity. Read this one with care. In 285 of the 300 seats the figure is above 98%, so the link rests mostly on a few seats with less electricity. When other measures are included as well (Section 12.4), it is no longer clear.</p>
+
+<h2>The measures overlap</h2>
+<figure class="mid"><img src="../../analysis/output/figures/correlation_matrix.png" alt="Matrix of correlations between the measures"><figcaption><b>Figure 9.</b> How the measures move together. Blue means they rise together and red means they move in opposite directions.</figcaption></figure>
+<p>Brick homes, clean fuel and internet use are strongly linked to each other (r between 0.79 and 0.88). All three mark towns. So the data cannot say whether internet use, clean fuel or simply living in a town goes with lower turnout. It is safest to say: <b>younger and more urban seats had lower turnout.</b></p>
+
+<h1>Prediction</h1>
+<p>Correlation looks at one measure at a time. A model uses all nine together. Two kinds of number are predicted here (this is called <b>regression</b>), and then the winner (<b>classification</b>).</p>
+<h2>The models</h2>
+<table>
+<tr><th>Model</th><th>How it works</th></tr>
+<tr><td><b>Division only</b></td><td>Uses nothing but the division. It is a simple comparison: the census should beat it.</td></tr>
+<tr><td><b>Census, linear</b></td><td>Multiplies each measure by a weight and adds them up. Easy to read, but it can only draw straight lines.</td></tr>
+<tr><td><b>Census, random forest</b></td><td>Averages 100 decision trees. Each tree asks questions such as &ldquo;is the youth share above 40%?&rdquo;. It can find curves and combinations.</td></tr>
+<tr><td><b>Census and division</b></td><td>The linear model with both kinds of information.</td></tr>
+</table>
+<p>The settings were kept modest on purpose, because 299 seats can easily be memorised: trees have at most five levels, and each end point must hold at least five seats. Shariatpur-3 is left out of all models.</p>
+
+<h2>Turnout and vote share</h2>
+<figure><img src="../../analysis/output/figures/regression_scores.png" alt="Bar charts of R squared for four models and two targets"><figcaption><b>Figure 10.</b> R&sup2; on hidden seats. Dark bars, for whole hidden districts, are the fairer test.</figcaption></figure>
+<!--TABLE:regression-->
+<p class="cap"><b>Table 3.</b> The two census-only models, scored on whole hidden districts.</p>
+<p><b>Turnout can be predicted fairly well.</b> The random forest explains 64% of the differences in districts it has never seen. Its typical error is 4.4 points, against 7.7 points for guessing the average. It comes within 5 points in 196 of 299 seats, and within 10 points in 278.</p>
+<p><b>The party vote cannot.</b> The best census-only model explains about 10%, and its typical error (9.2 points) is close to that of guessing the average (9.9). Adding the division helps a little, to 16%.</p>
+<p><b>Easier tests flatter the models.</b> On random seats, the turnout forest scores 0.71 instead of 0.64, and for the vote share the forest falls from 0.12 to 0.01. This is the reason for hiding whole districts.</p>
+<figure class="mid"><img src="figures/predicted_turnout.png" alt="Scatter chart of predicted and real turnout"><figcaption><b>Figure 11.</b> Predicted and real turnout. Dots on the line are perfect predictions. The five largest misses are named.</figcaption></figure>
+<p>The largest misses are useful. Turnout in Gopalganj-2 and Gopalganj-3 was 17 to 19 points <i>lower</i> than the census suggests, and in Nilphamari-2 it was 17 points <i>higher</i>. Something other than the census mattered there. This data cannot say what.</p>
+
+<h2>What the turnout model relies on</h2>
+<figure class="mid"><img src="../../analysis/output/figures/turnout_importance.png" alt="Bar chart of how much each measure matters to the turnout model"><figcaption><b>Figure 12.</b> How much worse the model gets when one measure is shuffled.</figcaption></figure>
+<p>To see what matters, one measure at a time is shuffled between the hidden seats, which destroys its information. If the predictions get much worse, the model was relying on it. <b>Age</b> matters most: the shares aged 15 to 29, 15 to 19, and 60 and over are the top three. Overlapping measures share the credit, so read this as a rough ranking.</p>
+
+<h2>Which alliance won?</h2>
+<p>Here the answer is one of two: BNP side (214 seats) or Jamaat side (77 seats). Seats won by others are left out, as is Shariatpur-3.</p>
+<div class="note"><b>Why accuracy alone is misleading.</b> BNP-side candidates won 214 of these 291 seats. A &ldquo;model&rdquo; that always says BNP is right 73.5% of the time and has learned nothing. So accuracy must be compared with 73.5%, not with 0 or 50%.</div>
+<p>Two other scores are fairer when the groups are uneven:</p>
+<ul>
+<li><b>AUC:</b> take one random Jamaat-side seat and one random BNP-side seat. How often does the model give the Jamaat-side seat the higher chance? 0.5 is a coin toss and 1 is perfect.</li>
+<li><b>Balanced accuracy:</b> the average of the hit rates on each side. Always guessing BNP scores 50%.</li>
+</ul>
+<!--TABLE:winner-->
+<p class="cap"><b>Table 4.</b> Predicting the winner in whole hidden districts. Intervals are for the AUC.</p>
+<figure class="mid"><img src="../../analysis/output/figures/winner_scores.png" alt="AUC of four models with intervals"><figcaption><b>Figure 13.</b> AUC with 95% intervals. The intervals overlap almost completely, so no model is clearly best.</figcaption></figure>
+<p>An AUC of 0.71 means the census does carry some information about the winner. But the gain in accuracy is small, 78% against 74%, and knowing only the division does just as well.</p>
+
+<h3>Precision, recall and F1</h3>
+<p>These show <i>how</i> the random forest is right and wrong. There are two ways to turn its chances into an answer.</p>
+<!--TABLE:confusion-->
+<p class="cap"><b>Table 5.</b> Random forest on whole hidden districts. The measures are for finding Jamaat-side seats.</p>
+<ul>
+<li><b>Precision:</b> when the model says &ldquo;Jamaat side&rdquo;, how often is it right?</li>
+<li><b>Recall:</b> of the 77 seats the Jamaat side really won, how many did the model find?</li>
+<li><b>F1:</b> one number that is high only when both are high.</li>
+</ul>
+<p>With the usual cut at 50%, the model rarely says &ldquo;Jamaat side&rdquo;. It is mostly right when it does, but it finds only 18 of 77. With a lower cut it finds 44 of 77, but it is wrong more often than right when it says so. There is no setting that does both well. <b>Census figures alone cannot reliably say who won a seat.</b></p>
+
+<h1>Groups of seats</h1>
+<h2>Method</h2>
+<p><b>K-means</b> puts similar seats into groups. It places a chosen number of centres, gives each seat to the nearest centre, moves each centre to the middle of its seats, and repeats until nothing changes. It sees only the nine census measures and <b>never the votes</b>, so any difference in how the groups voted was not built in.</p>
+<p>K-means always returns groups, even when there are none. Two checks help to choose the number:</p>
+<ul>
+<li><b>Silhouette:</b> how separate the groups are. Higher is better.</li>
+<li><b>Stability:</b> whether the same groups come back when the method sees only 80% of the seats. 1 means always the same.</li>
+</ul>
+<!--TABLE:choice-->
+<p class="cap"><b>Table 6.</b> Checks for two to seven groups.</p>
+<p>Two groups are the clearest: cities and everywhere else. The project uses <b>three</b>, because they are nearly as stable and split the large rural group in a useful way. Beyond four, the groups start to change with the sample.</p>
+<h2>The three groups</h2>
+<!--TABLE:kinds-->
+<p class="cap"><b>Table 7.</b> Average census figures and votes in each group. Three seats are not grouped: Shariatpur-3, Barguna-1 and Barguna-2.</p>
+<figure><img src="../../analysis/output/figures/seat_groups.png" alt="Scatter of seats in three groups and how each voted"><figcaption><b>Figure 14.</b> Left: the seats, with nine measures squeezed into two axes by a method called PCA. Right: turnout and Jamaat-side share in each group, with 95% intervals.</figcaption></figure>
+<p><b>Turnout falls step by step:</b> 65% in older rural seats, 56% in younger, mostly eastern seats, and 50% in urban seats. The Jamaat side&rsquo;s share was lowest in the younger, mostly eastern group (33%) and similar in the other two (39% and 41%).</p>
+<p>The second group is mostly in Chattogram and Sylhet divisions. Its votes may reflect those regions and not only the age of the people there.</p>
+
+<h1>Testing the hypotheses</h1>
+<p>A hypothesis is an idea stated clearly enough to be tested. The first three come from the first version of the project. The fourth is new.</p>
+<table>
+<tr><th>Idea</th><th>First version</th><th>With corrected data</th></tr>
+<tr><td>1. The Jamaat side did best in the poorest and the richest seats</td><td>Yes</td><td><b>Only weakly,</b> and only the richest fifth</td></tr>
+<tr><td>2. Seats with many young people and little internet voted No</td><td>Yes</td><td><b>Weak,</b> and it comes from internet use, not age</td></tr>
+<tr><td>3. Border districts favoured the Jamaat side</td><td>Yes</td><td><b>No clear difference</b></td></tr>
+<tr><td>4. The No vote followed the party vote</td><td>Yes, described as strong</td><td><b>Yes, moderately</b></td></tr>
+</table>
+
+<h2>The poorest and richest seats</h2>
+<figure class="mid"><img src="../../analysis/output/figures/hypothesis_1_wealth.png" alt="Line chart of Jamaat-side share in ten groups of seats by brick homes"><figcaption><b>Figure 15.</b> Seats in ten equal groups, from fewest to most brick homes.</figcaption></figure>
+<p>If the idea were right, the line would look like a clear U. It has a high point at the left, but the rest is nearly flat. The numbers, compared with the middle three fifths of seats:</p>
+<!--TABLE:wealth-->
+<p>The poorest tenth stands out mainly because 53% of its seats are in Khulna and Rangpur, where the Jamaat side is strong everywhere. Compared with seats in the same division, the poorest fifth is less than 1 point above the middle. The richest fifth is about 5 points above, but its interval almost reaches 0. A separate test, which fits a curve through all seats, does find a slight bend (p&nbsp;=&nbsp;0.014, and 0.048 inside divisions). But the bend comes mostly from the rich end. <b>So the clear U shape of the first version is not there.</b> There is weak evidence that the richest seats leaned a little to the Jamaat side.</p>
+
+<h2>Young people without internet</h2>
+<p>The index multiplies the share of young people by the share of people without internet. A high value means many young people and little internet.</p>
+<figure class="mid"><img src="../../analysis/output/figures/hypothesis_2_youth.png" alt="Scatter chart of the index and the No vote"><figcaption><b>Figure 16.</b> The index and the No vote in 186 seats.</figcaption></figure>
+<!--TABLE:youth-->
+<p>Across all seats the link is weak (0.17). Without six special seats, in Gopalganj and the hill districts, it could be chance, although a weak link remains inside divisions (0.16, p&nbsp;=&nbsp;0.005). Splitting the index in two shows where it comes from. <b>Internet use</b> has a clear link with fewer No votes inside divisions (&minus;0.31). The <b>share of young people</b> does not (&minus;0.11). So the story about &ldquo;young people&rdquo; is not supported.</p>
+
+<h2>Border districts</h2>
+<p>There are 32 districts that touch India or Myanmar. The first version&rsquo;s list was wrong: it included some that do not, such as Natore and Khulna.</p>
+<!--TABLE:border-->
+<figure class="mid"><img src="../../analysis/output/figures/hypothesis_3_border.png" alt="Dot chart of Jamaat-side share in border and interior districts by division"><figcaption><b>Figure 17.</b> Border and interior districts in each division. Dhaka and Barishal have no border districts. Mymensingh and Sylhet have only border districts.</figcaption></figure>
+<p>The gap in vote share is 1 point, and random labels give a gap this large 69% of the time. Inside divisions it even turns slightly the other way. The picture explains why: in Khulna and Rajshahi the border seats leaned to the Jamaat side, but in Rangpur and Chattogram the interior seats did. <b>The division matters far more than the border.</b></p>
+<p>The win rate shows a larger gap, 30% against 23%, but with p = 0.38 this too could easily be chance. &ldquo;No clear difference&rdquo; does not prove that there is none. It means this data does not show one.</p>
+
+<h2>The referendum and the party vote</h2>
+<figure class="mid"><img src="../../analysis/output/figures/referendum_party.png" alt="Scatter chart of Jamaat-side share and No vote"><figcaption><b>Figure 18.</b> The No vote was lower where the Jamaat side was stronger.</figcaption></figure>
+<!--TABLE:party-->
+<p>This is the clearest referendum pattern. It holds across the country, becomes stronger inside divisions, and remains without the six special seats.</p>
+<p>It is a <b>moderate</b> pattern, not a split into two camps. The average No vote was 34.5% in seats won by the BNP side and 29.9% in seats won by the Jamaat side. BNP-side candidates won all 11 seats with a No majority, but the other 130 BNP-side seats in the data did not have one. It would be wrong to say that BNP seats voted No.</p>
+<p><b>All together.</b> One Spark regression explains the No vote with several measures at once, including the division:</p>
+<!--TABLE:novote-->
+<p class="cap"><b>Table 8.</b> Change in the No vote, in points, when a measure is one standard deviation higher and the others stay the same. R&sup2; is 0.35, measured on the same seats the model was fitted to.</p>
+<p>A standard deviation is a typical distance from the average. For the Jamaat-side share it is 13 points. So where the Jamaat side was 13 points stronger, the No vote was about 5 points lower. Internet use keeps its link. The share of young people and electricity do not.</p>
+
+<h1>Results and discussion</h1>
+<h2>What the project shows</h2>
+<ol>
+<li><b>Whether people voted depends on the kind of place. Which side they chose mostly does not.</b> The same nine census measures explain 64% of the differences in turnout but only about 10% for the party vote. This contrast is the main result.</li>
+<li><b>Younger and more urban seats had lower turnout.</b> This holds across the country, inside divisions and between the three groups of seats.</li>
+<li><b>Region matters for the party vote.</b> The division alone predicts the winner as well as all the census measures do. The census cannot capture local history, candidates and campaigns.</li>
+<li><b>The referendum partly followed the party vote,</b> but most seats on both sides had a Yes majority.</li>
+</ol>
+
+<h2>What changed from the first version</h2>
+<table>
+<tr><th>Topic</th><th>First version [6]</th><th>This version</th><th>Why it changed</th></tr>
+<tr><td>Seats in the analysis</td><td>269</td><td>299</td><td>Census calculated for every seat</td></tr>
+<tr><td>Winners</td><td>16 wrong or missing</td><td>Checked with signed sheets</td><td>Lists copied from other seats</td></tr>
+<tr><td>Missing census figures</td><td>Estimated from similar seats</td><td>Calculated, or left blank</td><td>Estimates make seats look alike</td></tr>
+<tr><td>Turnout, R&sup2;</td><td>0.63 on 52 random hidden seats</td><td>0.64 on whole hidden districts</td><td>Similar score, on a harder test</td></tr>
+<tr><td>Winner, accuracy</td><td>77% on 56 seats (always BNP: 73%)</td><td>78% on 291 seats (always BNP: 74%)</td><td>Same small gain, now with an interval</td></tr>
+<tr><td>Poorest and richest seats</td><td>Clear U shape</td><td>Weak, richest only</td><td>Compared inside divisions</td></tr>
+<tr><td>Border</td><td>1.9 times the odds of a Jamaat-side win</td><td>No clear difference</td><td>Border list and winners corrected</td></tr>
+<tr><td>Referendum</td><td>BNP seats &ldquo;overwhelmingly&rdquo; No</td><td>11 of 141 had a No majority</td><td>Seats counted, not only averages</td></tr>
+</table>
+<p>The lesson is general. <b>A small p-value cannot rescue wrong data.</b> The border result looked convincing in the first version, but it rested on a wrong list of districts.</p>
+
+<h1>The dashboard</h1>
+<p>The dashboard lets anyone explore the results without writing code. It is a Streamlit app, open to everyone at <a href="https://bangladesh-election-2026.streamlit.app">bangladesh-election-2026.streamlit.app</a>. The free hosting puts it to sleep when nobody visits, so it may need a minute to wake up.</p>
+<figure class="mid"><img src="../../docs/dashboard-map.png" alt="The dashboard's map tab"><figcaption><b>Figure 19.</b> The map tab.</figcaption></figure>
+<table>
+<tr><th>Tab</th><th>What it shows</th></tr>
+<tr><td>1. Interactive Map</td><td>All 300 seats. Click one for its candidates, turnout, referendum and census figures</td></tr>
+<tr><td>2. Constituency Results</td><td>Choose a seat to see its full result and how its votes were checked</td></tr>
+<tr><td>3. Overall Winners</td><td>Seats by party and division, and the ten closest seats</td></tr>
+<tr><td>4. Referendum</td><td>Yes and No votes in the 186 seats with data</td></tr>
+<tr><td>5. Data</td><td>Every table, and the notes on how it was made</td></tr>
+<tr><td>6. Data Analysis</td><td>Compare any two measures, see how each is spread, and see how they move together</td></tr>
+<tr><td>7. Hypotheses</td><td>The four tests from Section 12 and the prediction scores, with short answers</td></tr>
+</table>
+<p>The dashboard reads the result files that the notebooks write. If the analysis is run again, its numbers change with it.</p>
+
+<h1 class="run">How the results were checked</h1>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>Candidate votes add up to the official total</td><td>Exact for 295 of 298 signed sheets, and the other three are explained</td></tr>
+<tr><td>Census people add up to each district&rsquo;s total</td><td>Exact in all 64 districts</td></tr>
+<tr><td>Spark&rsquo;s table agrees with the tables made separately in plain Python</td><td>Same winners, votes, margins and alliances in all 300 seats</td></tr>
+<tr><td>Spark&rsquo;s correlations agree with pandas</td><td>Yes</td></tr>
+<tr><td>The main model scores were repeated with another library, scikit-learn</td><td>Nearly the same</td></tr>
+<tr><td>Everything was run again from a fresh copy</td><td>Same results</td></tr>
+<tr><td>The tables, errors and predictions added for this report</td><td>Made with the code of notebook 3, giving the same R&sup2; values</td></tr>
+</table>
+
+<h1>Challenges and limits</h1>
+<h2>Limits of the data</h2>
+<ul>
+<li><b>Preliminary results.</b> The signed sheets are marked preliminary and unofficial. Final figures may differ slightly.</li>
+<li><b>Two seats have no signed seat sheet.</b> Shariatpur-3 could not be verified: its votes are about 27% short, more than the winning margin, so it is left out of the analysis. Shariatpur-2 uses the older votes, which are within 2% of the polling-centre totals.</li>
+<li><b>Chattogram-4.</b> The signed sheet is used, but Wikipedia reports that the Supreme Court withheld this result.</li>
+<li><b>Referendum.</b> There are figures for 186 of 300 seats, and only five of them could be compared with news reports.</li>
+<li><b>Time gap.</b> The census is from 2022 and the election from 2026. Places changed in between.</li>
+<li><b>Wealth is not measured.</b> Brick homes stand in for it. They also mark towns.</li>
+</ul>
+<h2>Limits of the method</h2>
+<ul>
+<li><b>Seats are not people.</b> Seats with more young people had lower turnout. This does <i>not</i> prove that young people voted less. Perhaps older people in those seats stayed at home. Mixing up the two is called the <b>ecological fallacy</b>.</li>
+<li><b>Links are not causes.</b> Something not in the data may explain both sides of a link.</li>
+<li><b>One election.</b> These patterns may not repeat.</li>
+<li><b>Small numbers.</b> There are 300 seats but only 64 districts, and districts are the independent units. Weak effects cannot be seen clearly.</li>
+<li><b>Scores depend a little on the split.</b> A different division into hidden districts moves them by a few points.</li>
+</ul>
+<h2>What was difficult</h2>
+<ul>
+<li>The result sheets are scans in Bangla, so every number had to be read and then proved with a sum.</li>
+<li>Election seats and census areas do not match. In 29 shared areas, unions and wards had to be assigned one by one.</li>
+<li>Some official files contain mistakes, such as wrong city rows in six cities. Wards were added up instead.</li>
+</ul>
+
+<h1>Conclusion</h1>
+<p>The kind of place a seat is says a lot about <b>how many</b> people voted in 2026 and little about <b>whom</b> they chose. Younger and more urban seats had lower turnout, and census figures alone explain nearly two thirds of the differences between seats in districts the model had not seen. Knowing only the division predicted the party vote about as well as all nine census measures together, and the referendum followed the party vote only moderately.</p>
+<p>The work also shows how much depends on careful data. Correcting 16 winners, a border list and the census figures was enough to weaken or overturn conclusions that had looked solid.</p>
+<h2>Future work</h2>
+<ul>
+<li><b>Polling-centre results.</b> With results from all 42,776 centres, patterns inside seats could be studied, and Spark&rsquo;s scale would really be needed.</li>
+<li><b>Earlier elections.</b> Comparing with older results would show which patterns last.</li>
+<li><b>The missing 114 referendum seats,</b> if the Election Commission publishes them.</li>
+<li><b>Real boundaries</b> for the 71 seats that share an area.</li>
+</ul>
+
+<h1>Questions you may be asked</h1>
+<div class="qa">
+<p class="q">What is the project in one minute?</p>
+<p>I joined the 2026 election results, the 2022 census and the referendum for all 300 seats of Bangladesh. I checked the votes against signed result sheets and corrected 16 winners. With Spark models I found that census figures explain about 64% of the differences in turnout, but only about 10% of the party vote. The results are in a public dashboard.</p>
+<p class="q">Why did you use Spark for only 300 rows?</p>
+<p>The data does not need it. It was a big data course project, and I kept Spark so that the same code could run on polling-centre results, which are much larger. For 300 rows, pandas would be enough.</p>
+<p class="q">How do you know the votes are right?</p>
+<p>In 295 of 298 sheets the candidates&rsquo; votes add up exactly to the official total. A misread number would break the sum. One seat, Shariatpur-3, could not be verified, and I left it out.</p>
+<p class="q">Did you read 298 sheets by hand?</p>
+<p>No. They were read with an AI assistant, because they are scans in Bangla. The proof is not the reading but the check: every seat&rsquo;s sum was compared with the official total.</p>
+<p class="q">Your winner model has 78% accuracy. Is that good?</p>
+<p>Not really. Always guessing BNP gives 74%. The AUC of 0.71 shows some signal, but the census alone cannot reliably tell who won.</p>
+<p class="q">Why hide whole districts and not random seats?</p>
+<p>Seats in one district are alike. With random seats, the model has often seen the neighbours of a hidden seat, so the score is too optimistic. The turnout model&rsquo;s R&sup2; drops from 0.71 to 0.64 with the fairer test.</p>
+<p class="q">Do young people vote less?</p>
+<p>The data cannot say. It shows that <i>seats</i> with more young people had lower turnout. To say it about people, I would need a survey or individual records.</p>
+<p class="q">Why did some results change from the first version?</p>
+<p>The votes, the census and the border list were corrected, and the tests became stricter. The border effect disappeared, and the U shape became weak.</p>
+<p class="q">Why a random forest and not deep learning?</p>
+<p>With 299 seats, a large neural network would memorise the data. A small forest is a better fit for the size, and its behaviour can be checked by shuffling one measure at a time.</p>
+<p class="q">What does &ldquo;r = &minus;0.39&rdquo; mean?</p>
+<p>Seats where the Jamaat side was stronger tended to have fewer No votes. It is a moderate link with many exceptions.</p>
+<p class="q">What was your part?</p>
+<p>The first version was a team project. Afterwards I continued alone: the data checks, the new analysis and the dashboard. The three original hypotheses came from the team version, and I say so in the repository.</p>
+<p class="q">What would you do next?</p>
+<p>Use polling-centre results and earlier elections, to see patterns inside seats and which of them last.</p>
+</div>
+
+<h1 class="run">References</h1>
+<ol class="refs">
+<li>Bangladesh Election Commission. <i>Results portal, 13th parliamentary election</i>. <a href="http://103.183.38.66:81/">http://103.183.38.66:81/</a></li>
+<li>Dhaka Tribune. <i>Election 2026</i>. <a href="https://election.dhakatribune.com/">https://election.dhakatribune.com/</a></li>
+<li>Bangladesh Bureau of Statistics. <i>Population and Housing Census 2022</i>, district workbooks. <a href="https://bbs.gov.bd/pages/static-pages/6922e073933eb65569e27220">https://bbs.gov.bd/pages/static-pages/6922e073933eb65569e27220</a></li>
+<li>Wikipedia. <i>List of constituencies of the Jatiya Sangsad</i>. <a href="https://en.wikipedia.org/wiki/List_of_constituencies_of_the_Jatiya_Sangsad">https://en.wikipedia.org/wiki/List_of_constituencies_of_the_Jatiya_Sangsad</a></li>
+<li>Bangladesh Bureau of Statistics and OCHA. <i>Bangladesh: subnational administrative boundaries</i>. Humanitarian Data Exchange, CC BY-IGO. <a href="https://data.humdata.org/dataset/cod-ab-bgd">https://data.humdata.org/dataset/cod-ab-bgd</a></li>
+<li>Shahriar, Md. S. <i>Bangladesh-Election-2026-PySpark-Analytics</i>, the first, team version of this project. Code under the MIT licence. <a href="https://github.com/Sadik-Shahriar/Bangladesh-Election-2026-PySpark-Analytics">https://github.com/Sadik-Shahriar/Bangladesh-Election-2026-PySpark-Analytics</a></li>
+<li>Apache Software Foundation. <i>Apache Spark, MLlib guide</i>. <a href="https://spark.apache.org/docs/latest/ml-guide.html">https://spark.apache.org/docs/latest/ml-guide.html</a></li>
+<li>Benjamini, Y. and Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. <i>Journal of the Royal Statistical Society, Series B</i>, 57(1), 289&ndash;300.</li>
+</ol>
+
+<h1 class="app">Appendix A: Census measures</h1>
+<p>Lowest, middle and highest values over the 300 seats. The first nine are used by the models. Ages are shares of people aged 15 and over.</p>
+<!--TABLE:measures-->
+
+<h1 class="app">Appendix B: All 27 correlations</h1>
+<p>p-values are adjusted for 27 tests. &ldquo;Inside&rdquo; means inside divisions.</p>
+<!--TABLE:correlations-->
+
+<h1 class="app">Appendix C: Files and how to run them</h1>
+<table>
+<tr><th>File or folder</th><th>What it does</th></tr>
+<tr><td><code>corrected-votes/</code></td><td>Votes and parties read from the signed sheets</td></tr>
+<tr><td><code>census-fix/read_census.py</code></td><td>Finds the right tables in each district&rsquo;s census workbook</td></tr>
+<tr><td><code>census-fix/census_seats.py</code></td><td>Lists the parts of each seat, does the sums and checks them</td></tr>
+<tr><td><code>dashboard/prepare_data.py</code></td><td>Builds the clean tables from the raw files and the corrections</td></tr>
+<tr><td><code>fixed-map/build_map.py</code></td><td>Draws the 300 seats</td></tr>
+<tr><td><code>analysis/election.py</code></td><td>Shared code: starts Spark, bootstrap, shuffle test, folds, chart style</td></tr>
+<tr><td><code>analysis/01</code> to <code>05</code></td><td>The five notebooks</td></tr>
+<tr><td><code>analysis/run_all.py</code></td><td>Runs all notebooks and copies the results to the dashboard</td></tr>
+<tr><td><code>dashboard/app.py</code>, <code>map.html</code></td><td>The dashboard and its map</td></tr>
+</table>
+<p><b>To run the dashboard</b> (Python 3.11 or newer), from the project folder:</p>
+<pre>pip install -r dashboard/requirements.txt
+streamlit run dashboard/app.py</pre>
+<p><b>To run the analysis</b> (also needs Java 17 or newer):</p>
+<pre>pip install -r analysis/requirements.txt
+python analysis/run_all.py</pre>
+
+<h1 class="app run">Appendix D: Glossary</h1>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Accuracy</td><td>Share of answers that are right</td></tr>
+<tr><td>AUC</td><td>Chance that the model ranks a random Jamaat-side seat above a random BNP-side seat</td></tr>
+<tr><td>Baseline</td><td>A simple guess that a model must beat</td></tr>
+<tr><td>Bootstrap</td><td>Drawing the data again many times to see how much a result varies</td></tr>
+<tr><td>Classification</td><td>Predicting a category, such as the winning side</td></tr>
+<tr><td>Correlation (r)</td><td>How closely two numbers move together, from &minus;1 to +1</td></tr>
+<tr><td>Cross-validation</td><td>Testing a model on parts of the data it was not trained on, in turns</td></tr>
+<tr><td>Ecological fallacy</td><td>Drawing conclusions about people from facts about places</td></tr>
+<tr><td>F1</td><td>Combines precision and recall in one number</td></tr>
+<tr><td>Feature</td><td>A measure given to a model, such as internet use</td></tr>
+<tr><td>K-means</td><td>A method that puts similar items into a chosen number of groups</td></tr>
+<tr><td>Linear regression</td><td>Predicts a number by adding up weighted measures</td></tr>
+<tr><td>Logistic regression</td><td>Like linear regression, but predicts the chance of a yes or no answer</td></tr>
+<tr><td>Median</td><td>The middle value when all are put in order</td></tr>
+<tr><td>Overfitting</td><td>Memorising the training data and failing on new data</td></tr>
+<tr><td>PCA</td><td>Squeezes many measures into a few, mostly for drawing</td></tr>
+<tr><td>p-value</td><td>How often luck alone would give a pattern this large</td></tr>
+<tr><td>Precision, recall</td><td>How often a &ldquo;yes&rdquo; is right; how many real cases are found</td></tr>
+<tr><td>R&sup2;</td><td>Share of the differences that a model explains</td></tr>
+<tr><td>Random forest</td><td>The average of many decision trees</td></tr>
+<tr><td>Regression</td><td>Predicting a number</td></tr>
+<tr><td>Standard deviation</td><td>A typical distance from the average</td></tr>
+<tr><td>Typical error (MAE)</td><td>The average size of a model&rsquo;s misses</td></tr>
+</table>
+
+</body>
+</html>

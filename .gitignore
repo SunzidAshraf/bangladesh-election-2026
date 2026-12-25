@@ -5,3 +5,4 @@ raw-data/
 .streamlit/secrets.toml
 .env
 *.pdf
+!report/Bangladesh_Election_2026_Report.pdf

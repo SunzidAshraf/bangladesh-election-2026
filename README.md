@@ -4,6 +4,8 @@ A seat-by-seat analysis of Bangladesh's 13th general election with Apache Spark,
 
 **[Open the live dashboard](https://bangladesh-election-2026.streamlit.app)** (it may need a minute to wake up).
 
+**[Read the full report](report/Bangladesh_Election_2026_Report.pdf)** (PDF, 41 pages, in plain words).
+
 <img src="docs/dashboard-map.png" width="720" alt="Dashboard map of all 300 seats, coloured by winning party">
 
 *The dashboard's map. Click a seat for every candidate, turnout, the referendum and census figures.*
@@ -47,6 +49,7 @@ python analysis/run_all.py
 | [`corrected-votes`](corrected-votes/NOTES.md) | Votes and parties read from the signed sheets |
 | [`census-fix`](census-fix/NOTES.md) | 2022 census figures calculated for all 300 seats |
 | [`fixed-map`](fixed-map/NOTES.md) | Script that draws the seat map |
+| [`report`](report) | The full report as a PDF, and the files that build it |
 | [`docs/DATA.md`](docs/DATA.md) | Sources, corrections and known limits |
 
 ## How the results were checked
